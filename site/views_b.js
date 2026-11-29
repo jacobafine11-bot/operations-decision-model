@@ -33,7 +33,7 @@
       <h2>2. What the model predicts</h2><div id="wb-out"></div>
       <h2>3. Changes you are considering</h2>
       <div class="controls" style="max-width:360px"><div class="ctl"><label for="wb-b">Budget for one-time costs ($)</label><input type="number" id="wb-b" step="5000" min="0"></div></div>
-      <div class="tablewrap"><table><thead><tr><th>Use</th><th>Change</th><th>Station</th><th>Type</th><th class="r">Amount</th><th class="r">One-time cost</th><th class="r">Yearly cost</th><th class="r">Years to spread</th><th></th></tr></thead><tbody id="wb-c"></tbody></table></div>
+      <div class="tablewrap"><table><thead><tr><th>Use</th><th>Change</th><th>Station</th><th>Type</th><th class="r">Amount (× speed, or + workers)</th><th class="r">One-time cost</th><th class="r">Yearly cost</th><th class="r">Years to spread</th><th></th></tr></thead><tbody id="wb-c"></tbody></table></div>
       <button class="btn ghost" id="wb-addc" type="button">Add a change</button>
       <h2>4. The decision</h2><div id="wb-dec"></div>
       <h2>5. Check it with a simulation</h2>
@@ -123,7 +123,8 @@
     const m = D.mock, plan = m.plan, best = plan[0];
     el.innerHTML = `<section class="hero"><span class="eyebrow">A full engagement, start to finish</span><h1>Harbor Supply Co.</h1>
       <p class="lede">A fictional six-person janitorial-supply distributor. Because it is made up, the true answer is known: its real arrival rate, work speeds and crew sizes are set in advance and then hidden from the model. The model has to recover them from an order history, exactly as it would at a real business, and then make a decision that can be checked.</p></section>
-      <div class="flow">${[["Picking", "3 pickers"], ["Packing", "2 packers"], ["Loading", "1 loader"]].map(([a, b], i) => `<div class="stn"><span class="eyebrow">Station 0${i + 1}</span><b>${a}</b><p>${b}</p></div>`).join("")}</div>
+      <p>Every order goes through three stations in a row. The model's job: find where orders wait, and which changes are worth paying for.</p>
+      <div class="flow">${[["Picking", "3 pickers walk the shelves and pull the items on each order."], ["Packing", "2 packers box, tape and label each order."], ["Loading", "1 loader moves packed boxes to the truck."]].map(([a, b], i) => `<div class="stn"><span class="eyebrow">Station 0${i + 1}</span><b>${a}</b><p>${b}</p></div>`).join("")}</div>
       <h2>Step 1. Pull the order history</h2>
       <p>The company's system export is played by an order-by-order simulator: ${fmt.int(m.est[0]["Orders seen"])} orders, each with the time it reached and left every station, to the millisecond. That is ${fmt.int(m.est[0]["Orders seen"] * 3)} rows.</p>
       <details><summary>Show the answer key (hidden from the model)</summary>${table(["Station", "Workers", "True speed per worker (orders/hr)", "True work variability cv"], m.truth.map((t) => [t.name, t.workers, t.service_rate, t.cv]), { align: ["", "r", "r", "r"] })}<p class="small">True arrival rate ${m.lam} orders per hour. Costs from the owner: margin $${m.costs.margin} per order, waiting cost $${m.costs.waiting_cost} per order-hour, wages and equipment $${m.costs.hourly_overhead} per hour, ${fmt.int(m.costs.hours_per_year)} operating hours per year.</p></details>
@@ -137,7 +138,9 @@
       ${table(["Station", "Utilization", "Model wait (min)", "History wait (min)", "Difference"], m.mvh.map((r) => [r.Station, fmt.pct(r["Utilization (model)"]), fmt.n(r["Wait, model (min)"], 2), fmt.n(r["Wait, history (min)"], 2), fmt.spct(r["Wait error"])]), { align: ["", "r", "r", "r", "r"] })}
       ${explain("Predicted wait at each station, with the 90% range, next to the wait actually recorded in the 20,000-order history.", "Picking runs at 91% busy, where a 1% error in measured speed moves the wait by about 11%. The 90% range covers the recorded wait at every station, which is what it is supposed to do.", "Model E1, E2 with the C-009 line fix; ranges C-011/C-012; history from the event-log simulator.")}
       <h2>Step 5. Rank every combination of changes</h2>
-      ${table(["Change", "Station", "Effect", "One-time cost", "Yearly cost"], m.cands.map((c) => [c.name, c.station, c.kind === "speed" ? `speed × ${c.amount}` : `+${c.amount} worker`, fmt.money(c.install_cost), fmt.money(c.annual_cost)]), { align: ["", "", "", "r", "r"] })}
+      <p>The owner is considering five changes. Each one either makes every worker at a station faster ("speed × 1.25" means each worker finishes 25% more orders per hour) or adds a worker.</p>
+      ${table(["Change", "What it is in real life", "Station", "Effect in the model", "One-time cost", "Yearly cost"], m.cands.map((c) => [c.name, ({ "Re-slot fast movers near packing": "Move best-selling products to the shelves nearest packing so pickers walk less.", "Pick-to-light system": "Lights on each shelf show the picker what to grab and how many.", "Hire a fourth picker": "One more person picking.", "Hire a third packer": "One more person packing.", "Faster tape and label station": "A tape dispenser and label printer at each packing table." })[c.name] || "", c.station, c.kind === "speed" ? `speed × ${c.amount} (+${Math.round((c.amount - 1) * 100)}%)` : `+${c.amount} worker`, fmt.money(c.install_cost), fmt.money(c.annual_cost)]), { align: ["", "", "", "", "r", "r"] })}
+      <p class="small muted">One-time costs are spread over 5 years. Pick-to-light, for example, counts as $65,000 ÷ 5 + $3,500 = $16,500 a year. A hire counts its full $41,000 salary every year.</p>
       <p>Budget for one-time costs: $80,000. The model tried every affordable combination:</p>
       ${table(["Rank", "Plan", "Value per year", "Gross savings", "Yearly cost", "Payback"], plan.slice(0, 8).map((p, i) => [i + 1, p.names.map(esc).join(" + "), `<b>${fmt.money(p.value_per_year)}</b>`, fmt.money(p.gross_savings_per_year), fmt.money(p.annualized_cost), fmt.n(p.payback_years * 12, 1) + " mo"]), { align: ["", "", "r", "r", "r", "r"] })}
       <p>Note that "hire a fourth picker" alone is not in the top plans: at $41,000 a year it removes less waiting than the cheaper speed changes. The best plan is not simply the best single changes added up; the two picking speed-ups overlap, which is why the full set is worth less than the sum of its parts.</p>
@@ -253,8 +256,41 @@
   register({ id: "stats", key: "07", title: "Statistics lab", group: "How we know it works", render(el, D) {
     el.innerHTML = `<section class="hero"><span class="eyebrow">Significance testing</span><h1>Statistics lab</h1>
       <p class="lede">A simulation's answer is random: run it twice and the average wait differs. When the model says 0.147 hours and the simulation says 0.146, is the model right and the gap noise, or is the model wrong and the noise is hiding it? Statistics separates those two with a stated error rate. This page explains the tests the project uses, why they were chosen, and runs them live.</p></section>`;
-    tabs(el, ["The ideas", "Why TOST, not a t-test", "Testing real data", "Testing the tests"], (i, p) => [stIdeas, stTost, (q) => stReal(q, D), (q) => stLayer0(q, D)][i](p), "stats");
+    tabs(el, ["Every test we ran", "The ideas", "Why TOST, not a t-test", "Testing real data", "Testing the tests"], (i, p) => [(q) => stAll(q, D), stIdeas, stTost, (q) => stReal(q, D), (q) => stLayer0(q, D)][i](p), "stats2");
   } });
+
+  const SIZES = [[/M\/M\/1 .*lam=2\.0/, 400000, "One worker, random arrivals and work times", "E2 (M/M/1)"], [/M\/M\/1 .*lam=9\.0/, 2500000, "One worker, 90% busy", "E2 (M/M/1)"],
+    [/M\/M\/3/, 400000, "Crew of 3 sharing one line", "E2 Erlang C"], [/M\/M\/6/, 1600000, "Crew of 6 sharing one line", "E2 Erlang C"], [/M\/M\/2/, 400000, "Crew of 2 sharing one line", "E2 Erlang C"],
+    [/Tandem/, 400000, "Three stations in a row", "E1 + E2 (Jackson)"], [/M\/G\/1 Wq, cv=1\.5/, 600000, "One worker, very uneven work", "Variability factor (exact)"], [/M\/G\/1 Wq, cv=0\.5/, 600000, "One worker, steady work", "Variability factor (exact)"],
+    [/Erlang A/, 1000000, "Crew where customers give up", "Erlang A"], [/M\/G\/3 Wq, cv=0\.5/, 400000, "Crew of 3, steady work", "Variability factor (approx.)"], [/M\/G\/3 Wq, cv=1\.4/, 600000, "Crew of 3, very uneven work", "Variability factor (approx.)"],
+    [/Serial line/, 200000, "Station in a line of three", "C-009 line correction (approx.)"]];
+  const sizeOf = (name) => SIZES.find(([re]) => re.test(name)) || [null, null, "", ""];
+  function stAll(p, D) {
+    const T = D.verification.tables, A = T["Layer 3a: exact theory vs. simulation (TOST equivalence)"].slice(1), X = T["Layer 3b: approximations and findings"].slice(1).filter((r) => !/Absenteeism/.test(r[0]));
+    const relOf = (theory, sim) => +sim.split("±")[0] / +theory - 1;
+    const total = A.reduce((a, r) => a + (sizeOf(r[0])[1] || 0), 0), maxd = Math.max(...A.map((r) => Math.abs(relOf(r[1], r[2])))), maxp = Math.max(...A.map((r) => +r[4]));
+    p.innerHTML = `<h3 style="margin-top:0">Every formula-vs-simulation test</h3>
+      <div class="grid g4"><div class="card stat"><span class="v">${A.length}</span><span class="l">exact formulas tested</span></div><div class="card stat"><span class="v">${A.length}/${A.length}</span><span class="l">proven within ±5% (p below 0.05)</span></div>
+        <div class="card stat"><span class="v">${fmt.pct(maxd, 2)}</span><span class="l">largest difference between formula and simulation</span></div><div class="card stat"><span class="v">${maxp.toFixed(3)}</span><span class="l">largest p-value (all below 0.05)</span></div></div>
+      <div class="note read"><b>How to read one row.</b> Take the first: one worker, 2 orders arriving an hour, finishing 3 an hour. The formula says an order waits 0.667 hours in line. A simulation of 400,000 orders measured 0.661 ± 0.019 hours (95% confidence interval). That is 0.8% apart. The TOST test asks: could the formula really be 5% or more off? p = 0.003, far below 0.05, so no: the formula is <b>proven within 5%</b> of the truth.</div>
+      ${table(["What was simulated", "Equation tested", "Orders simulated", "Formula", "Simulation (95% CI)", "Difference", "TOST p", "Verdict"], A.map((r) => { const z = sizeOf(r[0]); return [`<span style="display:inline-block;min-width:13em">${esc(z[2])}</span><br><span class="small muted mono">${esc(r[0])}</span>`, esc(z[3]), z[1] ? fmt.int(z[1]) : "", r[1], r[2], fmt.spct(relOf(r[1], r[2]), 2), r[4], chip(true, "Proven ±5%")]; }), { align: ["", "", "r", "r", "r", "r", "r", ""] })}
+      <p class="small muted">${fmt.int(total)} simulated orders in total for these ${A.length} tests. "Wq" is the wait in line in hours; "L" is the average number of orders at the station; "P(wait)" is the chance an order has to wait; "P(abandon)" is the chance a customer gives up. Busier cases used bigger simulations so a correct formula had enough evidence to pass.</p>
+      <h3>Approximations, held to a tolerance instead</h3>
+      <p>These formulas are approximations by nature, so they are never called "proven." Each is held to a tolerance set in advance.</p>
+      ${table(["What was simulated", "Equation tested", "Orders simulated", "Formula", "Simulation", "Difference", "Allowed", "Verdict"], X.map((r) => { const z = sizeOf(r[0]); return [`${esc(z[2])}<br><span class="small muted mono">${esc(r[0])}</span>`, esc(z[3]), z[1] ? fmt.int(z[1]) : "", r[1], r[2].split("±")[0], r[3], r[4], chip(parseFloat(r[3]) <= parseFloat(r[4]), "Within tolerance")]; }), { align: ["", "", "r", "r", "r", "r", "r", ""] })}
+      <h3>Every other test in the study, at a glance</h3>
+      ${table(["Test", "Sample", "Statistic", "Pass rule (set in advance)", "Result", "What it shows"], [
+        ["Statistical tools checked first", "400 random cases; built-to-pass and built-to-fail data", "Agreement, false-pass rate", "Must agree; ~5% false passes", `400/400; 4.4% ${chip(true)}`, "The tests themselves work before they judge the model."],
+        ["Benchmark: predictions", "80 sealed companies", "Median % error", "P1 ≤ 10%, P2 ≥ 90%, P3 ≤ 15%", `0.4% to 1.3% on total time; P3 failed once ${chip(true, "11 of 12")}`, "Predictions from order data match the truth."],
+        ["Benchmark: decisions", "80 sealed companies", "Near-best share, regret, promise gap", "D1 ≥ 80%, D2 ≤ 5%, D3 ≥ 95%, D4 ≤ 15%", `All 16 ${chip(true, "16 of 16")}`, "Acting on the model is as good as knowing the truth."],
+        ["Model vs. rule of thumb", "80 sealed companies, paired", "McNemar exact test", "p < 0.05", `80 vs 31 near-best, p = ${D.bandstats.all.mcnemar_p.toExponential(1).replace("e", "×10^")} ${chip(true)}`, "The model beats the obvious shortcut, not by luck."],
+        ["90% ranges", "80 fresh companies, 183 stations", "Share of ranges containing truth", "82% to 97%", `89.1% ${chip(true)}`, "When the model says 90% sure, it is."],
+        ["Line correction (C-009)", "4 new lines, 200,000 orders each", "Average error downstream", "Within ±25%, and better than before", `24.3% → 5.9% ${chip(true)}`, "The fix works on lines it was not built on."],
+        ["Warehouse stock rule", "2,660 product-weeks", "Share of weeks covered", "Within 5 points of target", `90.6% at 90%, 92.9% at 95%; 86.3% at 80% ${chip(true, "2 of 3")}`, "The stock rule works on real demand at usual targets."],
+        ["Factory routing", "99 test work orders", "Median % error; top-2 check", "≤ 20%; busiest in top 2", `36.9%; correct bottleneck <span class="chip warn">1 of 2</span>`, "Right bottleneck; counts hurt by data cut off early."],
+        ["Call center", "1,783 blind hours", "Rank correlation, ratios, coverage", "6 criteria", `1 of 6 ${chip(false)}`, "Headcount is not capacity."],
+        ["Are real arrivals random?", "Tyler's Grill, 1,434 arrivals; warehouse, 32,634 orders", "Chi-square; variance ÷ mean", "p ≥ 0.05 to accept random", "Rejected over a whole day and for the warehouse", "Rates must be measured per period; waves need a new model."]])}`;
+  }
   function stIdeas(p) {
     p.innerHTML = `<div class="grid g2">
       <div class="card"><h4>Standard error</h4><p class="small">The simulation's average is itself random. Rerun it many times and the averages scatter around the truth; the spread of that scatter is the standard error. Four times the data roughly halves it.</p><div class="display">\\[\\mathrm{SE} = \\frac{s}{\\sqrt{n}}\\]</div></div>

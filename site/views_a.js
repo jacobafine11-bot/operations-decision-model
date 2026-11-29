@@ -20,6 +20,7 @@
       <p class="lede">This is a mathematical model that takes the order history of a small distribution or production operation, works out where orders wait and why, and prices every possible change (a process fix, a hire, automation, or doing nothing) in dollars per year. Then it says which set of changes to make.</p>
       <p class="muted small">Jacob Fine · Mathematics Research with Ms. Badalian · Jericho High School · 2026 to 2027</p>
     </section>
+    <div class="note read"><b>New here?</b> Read <a href="#guide">How to read this site</a> first. It shows which math each page uses, what every percentage means, and what the warehouse terms stand for.</div>
 
     <h2 style="margin-top:0">The research question</h2>
     <p>How can a general mathematical model decide whether a change to a small distribution or production operation is worth making, and when is a change in inventory or logistics strategy a better choice than automation?</p>
@@ -40,7 +41,7 @@
     <p class="muted">Every test below had its pass rule written down and committed before the test ran. Failures are kept and shown.</p>
     <div class="tablewrap"><table><thead><tr><th>Test</th><th>What it checked</th><th>Result</th><th>Verdict</th></tr></thead><tbody>
       <tr><td><a href="#verify">Equations vs simulation</a></td><td>Every formula against a separate simulator that shares no code with it</td><td class="num">87 of 87 checks; 19 exact formulas proven within ±5%</td><td>${chip(true)}</td></tr>
-      <tr><td><a href="#benchmark">160-company benchmark</a></td><td>The full pipeline on made-up companies with a known answer key, 2 to 250 workers</td><td class="num">${passC} of ${crit.length} sealed criteria; exact best plan in ${exact} of 80</td><td>${chip(true, "Pass, 1 miss")}</td></tr>
+      <tr><td><a href="#benchmark">Benchmark</a></td><td>The full pipeline on 80 sealed made-up companies with a known answer key, 2 to 250 workers</td><td class="num">${passC} of ${crit.length} sealed criteria; exact best plan in ${exact} of 80</td><td>${chip(true, "Pass, 1 miss")}</td></tr>
       <tr><td><a href="#ranges">Uncertainty ranges</a></td><td>Do the 90% ranges contain the truth about 90% of the time?</td><td class="num">Round 1 failed (73.4%); round 2 ${fmt.pct(c2.c1)}, ${fmt.pct(c2.c2)}, ${fmt.pct(c2.c3)}</td><td>${chip(true)}</td></tr>
       <tr><td><a href="#realdata">Real data, round 1</a></td><td>417,149 real calls at a bank call center, predicted blind</td><td class="num">1 of 6 criteria</td><td>${chip(false)}</td></tr>
       <tr><td><a href="#realdata">Real data, round 2</a></td><td>A real footwear warehouse and a real machining job shop</td><td class="num">3 of 5 criteria</td><td><span class="chip warn">Mixed</span></td></tr>
@@ -60,7 +61,7 @@
       <a class="card" href="#workbench" style="text-decoration:none;color:inherit"><h4>Run the model</h4><p class="small muted">Build an operation, see where orders wait, rank changes, and check the answer with a simulation.</p></a>
       <a class="card" href="#sim" style="text-decoration:none;color:inherit"><h4>Run simulations</h4><p class="small muted">Watch a simulated warehouse settle onto the formula's answer, then test it statistically.</p></a>
       <a class="card" href="#stats" style="text-decoration:none;color:inherit"><h4>See the statistics</h4><p class="small muted">Why the project uses an equivalence test, with live experiments and real data.</p></a>
-      <a class="card" href="#benchmark" style="text-decoration:none;color:inherit"><h4>See the proof</h4><p class="small muted">160 companies, real warehouse and factory data, and every result including failures.</p></a>
+      <a class="card" href="#benchmark" style="text-decoration:none;color:inherit"><h4>See the proof</h4><p class="small muted">80 sealed companies, real warehouse and factory data, and every result including failures.</p></a>
       <a class="card" href="#journal" style="text-decoration:none;color:inherit"><h4>See what changed</h4><p class="small muted">The fine-tuning journal: each change, why it was made, and the test it had to pass.</p></a>
     </div>
     <div class="note read"><b>Colors are consistent everywhere.</b> ${legend([["Model (equations)", "var(--model)"], ["Simulation", "var(--sim)"], ["Real data", "var(--real)"]])} Pass and fail labels use a square and a triangle as well as color.</div>`;

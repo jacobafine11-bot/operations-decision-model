@@ -173,16 +173,21 @@
     el.appendChild(bar); el.appendChild(pane); show(isFinite(cur) ? cur : 0); return pane;
   }
   function route() {
-    const id = (location.hash || "#home").slice(1), v = VIEWS.find((x) => x.id === id) || VIEWS[0];
+    const id = (location.hash || "#home").slice(1), v = VIEWS.find((x) => x.id === id) || VIEWS.find((x) => x.id === "home");
     $$(".rail a.nav").forEach((a) => a.setAttribute("aria-current", a.dataset.id === v.id ? "page" : "false"));
     $("#mnav").value = v.id;
     const main = $("#main"); main.innerHTML = `<div class="view" id="v-${v.id}"></div>`; const el = main.firstChild;
-    try { v.render(el, DATA); } catch (e) { el.innerHTML += `<div class="note">This section hit an error: ${esc(e.message)}</div>`; console.error(e); }
+    try { v.render(el, DATA);
+      const pm = (window.PAGEMAP || {})[v.id], hero = el.querySelector(".hero");
+      if (pm && hero) hero.insertAdjacentHTML("afterend", `<div class="onpage"><div><b>What this page is for</b>${esc(pm.job)}</div><div><b>Math it uses</b>${esc(pm.math)}</div><div><b>What it outputs</b>${esc(pm.out)}</div>${pm.say ? `<div><b>What to say about it</b>${esc(pm.say)}</div>` : ""}</div>`);
+    } catch (e) { el.innerHTML += `<div class="note">This section hit an error: ${esc(e.message)}</div>`; console.error(e); }
     el.insertAdjacentHTML("beforeend", `<div class="footer">Operations Decision Model · Jacob Fine · Mathematics Research with Ms. Badalian, Jericho High School · Results as of the last verification run (November 23, 2026). Every simulation on this site runs in your browser.</div>`);
     document.title = v.id === "home" ? "Operations Decision Model" : `${v.title} · Operations Decision Model`;
     window.scrollTo(0, 0); typeset(el);
   }
   async function boot() {
+    const order = ["Start", "The research", "Use the model", "How we know it works", "The record"];
+    VIEWS.sort((a, b) => order.indexOf(a.group) - order.indexOf(b.group)); VIEWS.forEach((v, i) => (v.key = String(i).padStart(2, "0")));
     let groups = {}; VIEWS.forEach((v) => (groups[v.group] = groups[v.group] || []).push(v));
     $("#railnav").innerHTML = Object.entries(groups).map(([g, vs]) => `<div class="navgroup eyebrow">${esc(g)}</div>` + vs.map((v) => `<a class="nav" href="#${v.id}" data-id="${v.id}"><span class="k">${v.key}</span>${esc(v.title)}</a>`).join("")).join("");
     $("#mnav").innerHTML = Object.entries(groups).map(([g, vs]) => `<optgroup label="${esc(g)}">${vs.map((v) => `<option value="${v.id}">${v.key} ${esc(v.title)}</option>`).join("")}</optgroup>`).join("");

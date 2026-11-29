@@ -106,7 +106,7 @@ main { min-width: 0; padding-block: 2.2rem 5rem; padding-left: max(16px, env(saf
 .note.read { border-left-color: var(--model) }
 .explain { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.8rem 1.4rem; font-size: 0.9rem; color: var(--ink2);
   border-top: 1px dashed var(--line); margin-top: 0.9rem; padding-top: 0.8rem }
-.explain b { display: block; font: 600 0.7rem var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink3); margin-bottom: 0.2rem }
+.explain > div > b:first-child { display: block; font: 600 0.7rem var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink3); margin-bottom: 0.2rem }
 .tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); margin: 0.8rem 0 }
 table { border-collapse: collapse; width: 100%; font-size: 0.88rem; font-variant-numeric: tabular-nums }
 th, td { text-align: left; padding: 0.5rem 0.7rem; border-bottom: 1px solid var(--line); vertical-align: top }
@@ -159,6 +159,8 @@ ol.steps { padding-left: 1.3rem } ol.steps li { margin: 0.45rem 0 }
 .timeline { border-left: 2px solid var(--line); margin-left: 0.4rem; padding-left: 1.3rem }
 .timeline .item { position: relative; margin-bottom: 1.4rem }
 .timeline .item::before { content: ""; position: absolute; left: calc(-1.3rem - 7px); top: 0.35rem; width: 12px; height: 12px; background: var(--tape); border-radius: 2px }
+.onpage { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.7rem 1.4rem; background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--tape); border-radius: var(--radius); padding: 0.9rem 1.1rem; margin: 0 0 1.6rem; font-size: 0.9rem }
+.onpage b { display: block; font: 600 0.7rem var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink3); margin-bottom: 0.2rem }
 .footer { margin-top: 4rem; padding-top: 1.2rem; border-top: 1px solid var(--line); font-size: 0.82rem; color: var(--ink3) }
 .busy { font: 500 0.85rem var(--f-mono); color: var(--ink2) }
 .ref { padding-left: 2em; text-indent: -2em; margin: 0.55rem 0; font-size: 0.93rem; max-width: 80ch }
@@ -179,6 +181,7 @@ ol.steps { padding-left: 1.3rem } ol.steps li { margin: 0.45rem 0 }
 <script src="engine.js"></script>
 <script src="ui.js"></script>
 <script src="views_a.js"></script>
+<script src="views_guide.js"></script>
 <script src="views_b.js"></script>
 <script src="views_c.js"></script>
 <script>UI.boot();</script>
