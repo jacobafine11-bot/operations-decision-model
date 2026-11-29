@@ -1,0 +1,194 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{array,longtable,booktabs}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\renewcommand{\arraystretch}{1.25}
+\definecolor{newtag}{HTML}{2A78D6}
+\newcommand{\new}[1]{\textcolor{newtag}{\textsf{\scriptsize[#1]}}}
+\newcolumntype{S}{>{\centering\arraybackslash}m{2.1cm}}
+\newcolumntype{N}{>{\raggedright\arraybackslash}m{3.1cm}}
+\newcolumntype{M}{>{\raggedright\arraybackslash}m{7.0cm}}
+\newcolumntype{U}{>{\raggedright\arraybackslash}m{2.6cm}}
+\newcommand{\vtable}[1]{%
+\begin{longtable}{SNMU}
+\toprule
+\textbf{Symbol} & \textbf{Name} & \textbf{Meaning} & \textbf{Units}\\
+\midrule\endhead
+#1
+\bottomrule
+\end{longtable}}
+
+\title{An Operations Decision Model for Small Distribution and Production Operations\\[4pt]
+\large Variables and Final Equations\\[2pt]
+\normalsize Updated after Independent Study 2}
+\author{Jacob Fine}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+\noindent\textit{Prepared with Claude (Anthropic). The model and this document were developed with AI assistance; the author is responsible for reviewing, verifying, and applying them.}
+
+\medskip
+\noindent\textbf{What changed since Independent Study 1.} Testing in Independent Study 2 added five things, each marked \new{new} below with its change-log entry: work and arrival unevenness are now measured from data and enter every wait (C-001, C-004); unevenness is passed down a line of stations (C-009); customers who give up are modeled (C-006); effective capacity replaces headcount where they differ (C-007); and every prediction carries a 90\% range (C-011, C-012). The best set of changes is now written $A^*$, so it no longer shares a symbol with the stock target $S^*$.
+
+\section{Variables}
+
+\subsection{Flow: how orders move}
+\vtable{
+$\gamma_j$ & Outside arrivals & Orders arriving at station $j$ straight from customers. & orders/hour\\
+$\Gamma$ & Total demand & All outside orders coming into the building, $\Gamma=\sum_j\gamma_j$. & orders/hour\\
+$P_{jk}$ & Routing chance & Chance an order leaving station $j$ goes next to station $k$. & probability\\
+$\lambda_j$ & Load & Total orders reaching station $j$ per hour, including re-work loops. & orders/hour\\
+$v_j$ & Visit ratio & Visits to station $j$ per outside order, $v_j=\lambda_j/\Gamma$ (1 in a simple line). & visits/order\\
+$\mu_j$ & Work rate & Orders one worker finishes per hour when never idle. & orders/hour\\
+$c_j$ & Crew size & People (or machines) sharing one line of work at station $j$. & people\\
+$c_j^{\text{eff}}$ & Effective crew \new{new, C-007} & Workers actually available for this work on average. Use it when it differs from headcount. & people\\
+$\rho_j$ & Utilization & Fraction of time workers are busy, $\rho_j=\lambda_j/(c_j\mu_j)$. Must stay below 1. & none (0 to 1)\\
+$L_j,\ L_{q,j}$ & Orders at a station & Average orders at station $j$; $L_q$ counts only those waiting. & orders\\
+$W_j,\ W_{q,j}$ & Time at a station & Average time an order spends at station $j$; $W_q$ is the wait before work starts. & hours\\
+$L$ & Orders in the building & All orders inside, summed over stations. & orders\\
+$X$ & Throughput & Orders shipped per hour. Equals demand unless the bottleneck cannot keep up. & orders/hour\\
+$\rho_{\max}$ & Safety ceiling & The busiest the bottleneck is allowed to run in the model (0.95). & none\\
+}
+
+\subsection{Crews and unevenness}
+\vtable{
+$a_j$ & Workload & $a_j=\lambda_j/\mu_j$, workers needed if nobody ever waited or idled. & workers\\
+$C(c,a)$ & Chance of waiting & Erlang C: chance an arriving order finds every worker busy. & probability\\
+$C_{s,j}$ & Work unevenness \new{measured, C-004} & Coefficient of variation of task times at station $j$ (standard deviation $\div$ mean). 1 is typical random, smaller is steadier. Measured from timestamps. & none\\
+$C_{a,j}$ & Arrival unevenness \new{measured, C-009} & Coefficient of variation of the gaps between arrivals at station $j$. 1 is random; inside a line it comes from the station before. & none\\
+$C_{d,j}$ & Departure unevenness \new{new, C-009} & Coefficient of variation of the gaps between orders leaving station $j$. & none\\
+$\theta$ & Give-up rate \new{new, C-006} & Rate at which one waiting customer gives up and leaves. & per hour\\
+$P_{\text{ab}}$ & Chance of giving up \new{new, C-006} & Share of arriving customers who leave before service. & probability\\
+}
+
+\subsection{Inventory}
+\vtable{
+$D_i$ & Demand & Units of product $i$ customers want in a period. Random. & units/period\\
+$\bar D_i,\ \sigma_i$ & Demand mean, spread & Average demand per period and its standard deviation. & units\\
+$S_i,\ S_i^*$ & Stock target & Stock on hand plus on order; $S_i^*$ is the lowest-cost target. & units\\
+$h_i$ & Holding cost & Cost of one leftover unit per period. & \$/unit/period\\
+$p_i$ & Shortage cost & Cost of being one unit short. & \$/unit\\
+$\frac{p}{p+h}$ & Critical ratio & Share of periods in which demand should be covered. & probability\\
+$\Phi,\ \phi$ & Bell curve & $\Phi(z)$: chance a standard normal is $z$ or less; $\phi$ is its density. & probability\\
+$G(z)$ & Normal loss & Expected shortfall in standard units, $G(z)=\phi(z)-z\,[1-\Phi(z)]$. & none\\
+$C_i$ & Inventory cost & Expected holding plus shortage cost of product $i$ per period. & \$/period\\
+}
+
+\subsection{Money and decisions}
+\vtable{
+$m$ & Margin per order & Profit from one shipped order, before waiting and overhead. & \$/order\\
+$c_w$ & Cost of waiting & Cost of one order sitting in the building for one hour. & \$/order-hour\\
+$K$ & Overhead & Wages and equipment of the current operation. & \$/hour\\
+$H$ & Period length & Operating hours per inventory period. & hours\\
+$T$ & Hours per year & Operating hours per year. & hours/year\\
+$\Pi$ & Profit per hour & Margin on what ships, minus waiting, inventory, and overhead. & \$/hour\\
+$\theta_{\text{op}},\ \theta_A$ & The operation & The full list of inputs; $\theta_A$ is that list after the changes in set $A$. & a list\\
+$I_a,\ Y_a,\ R_a$ & Cost of a change & One-time cost of change $a$, years it is spread over, and its yearly running cost (a hire is all running cost). & \$; years; \$/year\\
+$k_a$ & Yearly cost of a change & $k_a=I_a/Y_a+R_a$. & \$/year\\
+$B$ & Budget & Money available for one-time costs. & \$\\
+$V(A)$ & Value of changes & Extra profit per year from the changes in $A$, after their cost. Doing nothing is worth 0. & \$/year\\
+$\mathcal{I}_{ab}$ & Interaction & Positive if two changes help more together, negative if they overlap. & \$/year\\
+$A^*$ & Best plan \new{renamed} & The most valuable affordable set of changes (was written $S^*$). & a set\\
+$c_w^{\dagger}$ & Flip point & The waiting cost at which two plans swap places in the ranking. & \$/order-hour\\
+}
+
+\subsection{How sure the model is \new{new, C-011, C-012}}
+\vtable{
+$n$ & Sample size & Observations behind an estimate (orders, tasks). & count\\
+$\mathrm{SE}$ & Standard error & How far an estimate typically sits from the truth because of limited data. & as estimated\\
+$\varepsilon_j$ & Formula error & The formula's own approximation error at station $j$, measured on development companies. & none (log scale)\\
+$\sigma_{\text{first}},\ \sigma_{\text{down}}$ & Formula error spread & 0.055 at the first station, 0.115 downstream. & none\\
+$d$ & One redraw & One of 600 re-runs of the model with the inputs redrawn inside their sampling error. & index\\
+}
+
+\section{Final equations}
+The whole model, in the order the engine runs it. Equations (1) to (6) describe what the building does now, (7) and (8) turn it into money, (9) to (12) turn the money into a decision, and (13) says how sure the answer is.
+
+\subsection*{What the building does}
+
+\paragraph{1. Load on each station.} Outside orders plus everything sent from other stations.
+\begin{equation}
+\lambda=(I-P^{\top})^{-1}\gamma
+\end{equation}
+
+\paragraph{2. Utilization.} Must be below 1 at every station, or the model refuses to answer.
+\begin{equation}
+\rho_j=\frac{\lambda_j}{c_j\,\mu_j}<1
+\end{equation}
+
+\paragraph{3. Wait at a station.} \new{updated, C-001, C-004, C-009} Erlang C, scaled by how uneven arrivals and work are. Exact for one worker (Pollaczek-Khinchine); an approximation for a crew.
+\begin{equation}
+W_{q,j}=\frac{C(c_j,a_j)}{c_j\mu_j-\lambda_j}\cdot\frac{C_{a,j}^2+C_{s,j}^2}{2},
+\qquad
+C(c,a)=\frac{\dfrac{a^c}{c!\,(1-\rho)}}{\displaystyle\sum_{k=0}^{c-1}\frac{a^k}{k!}+\frac{a^c}{c!\,(1-\rho)}}
+\end{equation}
+
+\paragraph{4. Unevenness passed down a line.} \new{new, C-009} Each station's departures are the next station's arrivals. Outside orders arrive at random, so $C_{a,1}=1$.
+\begin{equation}
+C_{a,j+1}^2=C_{d,j}^2=1+\big(1-\rho_j^2\big)\big(C_{a,j}^2-1\big)+\rho_j^2\,\frac{C_{s,j}^2-1}{\sqrt{c_j}}
+\end{equation}
+
+\paragraph{5. Orders in the building.} Little's law at each station, summed.
+\begin{equation}
+W_j=W_{q,j}+\frac{1}{\mu_j},\qquad L_j=\lambda_jW_j,\qquad L=\sum_j L_j
+\end{equation}
+
+\paragraph{6. Customers who give up.} \new{new, C-006} Used where customers can leave (a phone line, a counter). From the birth-death chain with give-up rate $\theta$; $\hat\theta$ is estimated as give-ups divided by total time spent waiting.
+\begin{equation}
+P_{\text{ab}}=\frac{\theta\,L_q}{\lambda},\qquad \hat\theta=\frac{\text{number of give-ups}}{\text{total time spent waiting}}
+\end{equation}
+
+\subsection*{What it earns}
+
+\paragraph{7. Throughput.} Everything ships unless the bottleneck cannot keep up.
+\begin{equation}
+X=\min\!\Big(\Gamma,\ \rho_{\max}\min_j\frac{c_j\mu_j}{v_j}\Big)
+\end{equation}
+
+\paragraph{8. Profit per hour.} Margin minus waiting minus inventory minus overhead, with each product stocked at its best level.
+\begin{equation}
+\Pi=m\,X-c_w\,L-\frac{1}{H}\sum_i C_i-K,
+\qquad
+S_i^*=\bar D_i+\sigma_i\,\Phi^{-1}\!\Big(\frac{p_i}{p_i+h_i}\Big)
+\end{equation}
+
+\subsection*{What to do}
+
+\paragraph{9. Value of a set of changes.} Yearly profit gain, after paying for the changes.
+\begin{equation}
+V(A)=T\big[\Pi(\theta_A)-\Pi(\theta_{\text{op}})\big]-\sum_{a\in A}k_a,\qquad k_a=\frac{I_a}{Y_a}+R_a,\qquad V(\varnothing)=0
+\end{equation}
+
+\paragraph{10. Interaction.} Negative when two changes fix the same thing, positive when one makes the other worth more.
+\begin{equation}
+\mathcal{I}_{ab}=V(\{a,b\})-V(\{a\})-V(\{b\})
+\end{equation}
+
+\paragraph{11. Best plan.} The most valuable affordable set of changes. Doing nothing is always a candidate, so a losing plan can never win.
+\begin{equation}
+A^{*}=\arg\max_{A}V(A)\quad\text{subject to}\quad\sum_{a\in A}I_a\le B
+\end{equation}
+
+\paragraph{12. Flip point.} The waiting cost at which the best plan and the runner-up trade places. If the true cost could be near it, measure it before deciding.
+\begin{equation}
+V\big(A^*;\,c_w^{\dagger}\big)=V\big(A_2;\,c_w^{\dagger}\big)
+\end{equation}
+
+\subsection*{How sure the answer is}
+
+\paragraph{13. The 90\% range.} \new{new, C-011, C-012} Redraw the estimates inside their sampling error, add the formula's measured error, re-run the model 600 times, and keep the middle 90\%. A redraw past capacity counts as an unbounded wait.
+\begin{equation}
+\frac{\mathrm{SE}(\hat\lambda)}{\lambda}=\frac{1}{\sqrt{n}},\qquad
+\frac{\mathrm{SE}(1/\hat\mu)}{1/\mu}=\frac{C_s}{\sqrt{n}},\qquad
+W_{q,j}^{(d)}\leftarrow W_{q,j}^{(d)}\,e^{\varepsilon_j},\ \ \varepsilon_j\sim N\big(0,\sigma_j^2\big)
+\end{equation}
+\[
+\text{90\% range}=\Big[\,Q_{0.05}\big(W^{(1)},\dots,W^{(600)}\big),\ Q_{0.95}\big(W^{(1)},\dots,W^{(600)}\big)\Big]
+\]
+
+\end{document}
