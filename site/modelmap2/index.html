@@ -1,0 +1,318 @@
+<title>Model Map 2.0</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Familjen+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* Same identity as the Independent Study 1 Model Map: graph-paper ground, green inputs, blue station math, amber outputs.
+   Layout: sticky section nav; map with a detail panel; variable cards; equation sheet with a status column. */
+:root{--paper:#f6faf9;--grid:#e1ebe8;--card:#ffffff;--ink:#15314a;--muted:#4c6274;--rule:#d2dfdb;
+  --in:#1b7a4e;--in-soft:#e3f3ea;--mid:#1d5cc0;--mid-soft:#e5edfa;--out:#a5561a;--out-soft:#fbf0e4;--hi:#f2b705;--new:#b0306a;--new-soft:#fbe8f0;
+  --ok:#1b7a4e;--ok-soft:#e3f3ea;--ap:#1d5cc0;--ap-soft:#e5edfa;--re:#7a4bb3;--re-soft:#f0e9fa;--un:#6b7680;--un-soft:#eef1f2;--fail:#b3261e;
+  --display:"Familjen Grotesk","Helvetica Neue",Arial,sans-serif;--body:"Atkinson Hyperlegible","Segoe UI",Verdana,sans-serif;--navbg:rgba(246,250,249,.94)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#0f1c19;--grid:#162a25;--card:#13231f;--ink:#e5eeeb;--muted:#9db3ac;--rule:#25413a;
+  --in:#62c894;--in-soft:#14302a;--mid:#8cb5ff;--mid-soft:#1a2a42;--out:#f0b070;--out-soft:#33261a;--new:#f28cb8;--new-soft:#3a1a2a;
+  --ok:#62c894;--ok-soft:#14302a;--ap:#8cb5ff;--ap-soft:#1a2a42;--re:#c4a2f0;--re-soft:#2a2040;--un:#a3adb5;--un-soft:#1f2a2c;--fail:#f28b82;--navbg:rgba(15,28,25,.94);color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#0f1c19;--grid:#162a25;--card:#13231f;--ink:#e5eeeb;--muted:#9db3ac;--rule:#25413a;
+  --in:#62c894;--in-soft:#14302a;--mid:#8cb5ff;--mid-soft:#1a2a42;--out:#f0b070;--out-soft:#33261a;--new:#f28cb8;--new-soft:#3a1a2a;
+  --ok:#62c894;--ok-soft:#14302a;--ap:#8cb5ff;--ap-soft:#1a2a42;--re:#c4a2f0;--re-soft:#2a2040;--un:#a3adb5;--un-soft:#1f2a2c;--fail:#f28b82;--navbg:rgba(15,28,25,.94);color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
+body{margin:0;color:var(--ink);background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;font:16px/1.55 var(--body)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:40;background:var(--navbg)}
+a{color:var(--mid)}
+:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.topnav{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--navbg);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.topnav .in{max-width:1180px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding-block:9px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));scrollbar-width:none}
+.topnav a{flex:none;font:500 14px var(--display);color:var(--ink);text-decoration:none;padding:5px 12px;border-radius:999px;border:1px solid var(--rule);background:var(--card)}
+.wrap{max-width:1180px;margin:0 auto;padding-block:30px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);letter-spacing:-.01em;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(32px,5.5vw,50px);margin:0 0 10px}
+h2{font-size:clamp(24px,3.4vw,32px);margin:56px 0 6px}
+h3{font-size:20px;margin:30px 0 6px}
+.lede{color:var(--muted);max-width:72ch;font-size:17.5px;margin:0 0 8px}
+.credit{color:var(--muted);font-size:13.5px;margin:0 0 18px}
+.sub{color:var(--muted);max-width:72ch;margin:0 0 12px}
+.changes{background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--new);border-radius:0 12px 12px 0;padding:14px 18px;margin:18px 0 0;max-width:900px}
+.changes h3{margin:0 0 6px;font-size:18px}
+.changes ul{margin:0;padding-left:1.2em}.changes li{margin:4px 0}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:14px;color:var(--muted);margin:8px 0 12px;align-items:center}
+.sw{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.tag{display:inline-block;font:600 11.5px var(--display);padding:2px 7px;border-radius:5px;white-space:nowrap;border:1px solid}
+.tag.ok{color:var(--ok);background:var(--ok-soft);border-color:var(--ok)}
+.tag.ap{color:var(--ap);background:var(--ap-soft);border-color:var(--ap)}
+.tag.re{color:var(--re);background:var(--re-soft);border-color:var(--re)}
+.tag.bm{color:var(--out);background:var(--out-soft);border-color:var(--out)}
+.tag.un{color:var(--un);background:var(--un-soft);border-color:var(--un)}
+.tag.new{color:var(--new);background:var(--new-soft);border-color:var(--new)}
+/* map */
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:start}
+.board{position:relative;background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:14px;overflow-x:auto}
+.cols{position:relative;display:grid;grid-template-columns:repeat(4,minmax(150px,1fr));gap:30px;padding-left:16px;min-width:700px;z-index:1}
+.col h4{font:500 14px var(--display);color:var(--muted);margin:0 0 8px}
+.node{display:block;width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--soft);border:1.5px solid var(--edge);border-radius:9px;padding:6px 9px;margin:0 0 7px;cursor:pointer;transition:opacity .15s;position:relative}
+.node b{font:700 14.5px var(--display)}
+.node small{display:block;color:var(--muted);font-size:12.5px;line-height:1.3}
+.node.in{--soft:var(--in-soft);--edge:var(--in)}.node.mid{--soft:var(--mid-soft);--edge:var(--mid)}.node.out{--soft:var(--out-soft);--edge:var(--out)}
+.node .nb{position:absolute;top:-7px;right:6px;font:700 9.5px var(--display);letter-spacing:.04em;color:#fff;background:var(--new);padding:1px 5px;border-radius:4px}
+.board.focus .node{opacity:.25}.board.focus .node.on,.board.focus .node.up,.board.focus .node.down{opacity:1}
+.node.on{box-shadow:0 0 0 3px var(--hi)}
+svg.wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+svg.wires path{fill:none;stroke:var(--muted);stroke-opacity:.35;stroke-width:1.2}
+.board.focus svg.wires path{opacity:.12}.board.focus svg.wires path.lit{opacity:1;stroke:var(--hi);stroke-opacity:1;stroke-width:2.4}
+.panel{position:sticky;top:calc(env(safe-area-inset-top,0px) + 64px);background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:14px 16px;max-height:calc(100vh - 90px);overflow-y:auto}
+.panel h3{margin:0 0 2px;font-size:22px}
+.panel .kind{font-size:13px;color:var(--muted);margin-bottom:8px}
+.panel p{margin:6px 0}
+.panel .eq{background:var(--mid-soft);border-radius:8px;padding:8px 10px;overflow-x:auto}
+.panel .lbl{font:500 13px var(--display);color:var(--muted);margin-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
+.chips button{font:inherit;font-size:13px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:999px;padding:2px 9px;cursor:pointer}
+@media (max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}.panel{position:static;max-height:none}}
+/* variables */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:12px 14px;display:grid;gap:6px;align-content:start;min-width:0}
+.card .top{display:flex;gap:12px;align-items:baseline}
+.card .sym{font-size:24px;line-height:1.1;color:var(--mid);min-width:2.6rem}
+.card .name{font:700 16.5px var(--display)}
+.card .say{font-size:13px;color:var(--muted)}
+.card .mean{font-size:15px}
+.card .row{display:grid;grid-template-columns:5.2rem minmax(0,1fr);gap:2px 8px;font-size:14px}
+.card .row .k{font:500 12.5px var(--display);color:var(--muted);padding-top:1px}
+.card .tags{display:flex;gap:6px;flex-wrap:wrap}
+/* equations */
+section.eqs{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:18px clamp(14px,3vw,24px) 8px;margin:22px 0 0}
+section.eqs h3{margin:0 0 4px;font-size:22px}
+section.eqs p.s{margin:0 0 6px;color:var(--muted);font-size:15px;max-width:72ch}
+.f{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 13rem;gap:6px 18px;padding:12px 0;border-top:1px dashed var(--rule);align-items:start}
+.f .n{font:700 13px var(--display);color:var(--muted);display:block;margin-bottom:2px}
+.f .m{overflow-x:auto;min-width:0}
+.f .w{font-size:15px;min-width:0}
+.f .r{font-size:13px;color:var(--muted);display:grid;gap:5px;justify-items:start}
+.f.key{background:var(--mid-soft);border-radius:8px;border-top-color:transparent;margin:4px -8px;padding:12px 8px}
+math{font-size:1.08em}
+.m math[display="block"]{margin:2px 0}
+@media (max-width:820px){.f{grid-template-columns:minmax(0,1fr)}}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font:600 12.5px var(--display);color:var(--muted)}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--rule);border-radius:12px}
+.foot{margin-top:48px;color:var(--muted);font-size:13.5px;border-top:1px solid var(--rule);padding-top:14px}
+@media (prefers-reduced-motion:reduce){.node{transition:none}}
+</style>
+
+<nav class="topnav" aria-label="Sections"><div class="in">
+  <a href="#map">Model map</a><a href="#vars">Variables</a><a href="#eqs">Final equations</a><a href="#status">What is proven</a>
+</div></nav>
+<div class="wrap">
+  <h1>Model Map 2.0</h1>
+  <p class="lede">The Independent Study 1 model map, rebuilt with the mathematics as it stands after Independent Study 2: every variable, how the equations connect, and what testing proved about each one. Read the map left to right: what you measure, what each station computes, what the whole building adds up to, and the decision at the end. Click any box to light up what feeds it and what it feeds.</p>
+  <p class="credit">Jacob Fine · Mathematics Research · November 2026 · Prepared with Claude (Anthropic).</p>
+  <div class="changes"><h3>What changed since Independent Study 1</h3><ul>
+    <li><b>Measured, not assumed.</b> Arrival and work unevenness (c<sub>a</sub>, c<sub>s</sub>) are now measured from order timestamps and enter every wait.</li>
+    <li><b>Unevenness passed down a line</b> is now part of the running model and passed a held-out test (error 24.3% → 5.9%).</li>
+    <li><b>New:</b> effective crew size (headcount is not capacity), customers who give up (Erlang A), the station load equation as its own step, the flip point, and a 90% range on every prediction.</li>
+    <li><b>Costs of a change</b> are split into one-time cost, years to spread it, and yearly running cost; the budget limits one-time spending.</li>
+    <li><b>Symbols cleaned up.</b> The best plan is now A<sup>*</sup> (it shared S<sup>*</sup> with the stock target), mean demand is D̄ (it shared m with margin), and task time is τ (it shared S).</li>
+    <li><b>Every equation now carries a status:</b> proven against simulation, approximation within a tolerance, tested in the benchmark, tested on real data, or still untested.</li>
+  </ul></div>
+
+  <h2 id="map">Model map</h2>
+  <div class="legend"><span><i class="sw" style="background:var(--in)"></i>What you measure</span><span><i class="sw" style="background:var(--mid)"></i>Computed at each station or for the building</span><span><i class="sw" style="background:var(--out)"></i>The decision</span><span><span class="tag new">NEW</span> added or changed in Independent Study 2</span></div>
+  <div class="layout"><div class="board" id="board"><svg class="wires" id="wires" aria-hidden="true"></svg><div class="cols" id="cols"></div></div>
+    <aside class="panel" id="panel" aria-live="polite"></aside></div>
+
+  <h2 id="vars">Variables</h2>
+  <p class="sub">Every letter in the model, in plain words: what it means, its units, and how to get it at a real business.</p>
+  <div class="legend"><span class="tag ok">measured</span> from data <span class="tag un">estimated</span> owner's number, tested as a range <span class="tag ap">derived</span> computed by the model <span class="tag bm">decision</span> chosen by the owner or the model</div>
+  <div id="varsout"></div>
+
+  <h2 id="eqs">Final equations</h2>
+  <p class="sub">The whole model in the order the engine runs it. Each equation shows what it means and what testing proved about it.</p>
+  <div class="legend"><span class="tag ok">Proven</span> within ±5% of simulation (TOST) <span class="tag ap">Approximation</span> within a stated tolerance <span class="tag bm">Benchmark</span> tested on 80 sealed companies <span class="tag re">Real data</span> tested on real records <span class="tag un">Untested</span> derived, not yet tested</div>
+  <div id="eqout"></div>
+
+  <h2 id="status">What is proven, and how</h2>
+  <p class="sub">The same equations grouped by the strength of the evidence behind them.</p>
+  <div class="tw"><table><thead><tr><th>Evidence</th><th>Equations</th><th>Result</th></tr></thead><tbody>
+    <tr><td><span class="tag ok">Proven</span></td><td>Utilization, Erlang C, one-worker waits (any unevenness), lines of single stations, Erlang A, stock target</td><td>19 of 19 exact formulas within ±5% of simulation, p below 0.05; stock target matches a million-draw brute force</td></tr>
+    <tr><td><span class="tag ap">Approximation</span></td><td>Crew waits with uneven work; unevenness down a line</td><td>Within 12% and 20% tolerances; the formula's own error (5.5% first station, 11.5% later) is built into every range</td></tr>
+    <tr><td><span class="tag bm">Benchmark</span></td><td>Profit rate, value of changes, best plan, interactions</td><td>27 of 28 criteria on 80 sealed companies; exact best plan 78 of 80, near-best 80 of 80</td></tr>
+    <tr><td><span class="tag bm">Benchmark</span></td><td>90% ranges</td><td>Contained the truth 89% of the time on 80 new companies</td></tr>
+    <tr><td><span class="tag re">Real data</span></td><td>Stock target; station load and bottleneck; Erlang A with effective crew</td><td>Warehouse 90.6% at a 90% target (pass), 86.3% at 80% (fail, skewed demand); factory bottleneck correct; call center failed 1 of 6 (capacity measurement)</td></tr>
+    <tr><td><span class="tag un">Untested</span></td><td>Pick rate from slotting, best crew rule, forecast ceiling</td><td>Derived in Independent Study 1; next to be tested at a real distributor</td></tr>
+  </tbody></table></div>
+  <p class="foot">Variables and equations match the Python model that passed 87 of 87 verification checks (November 23, 2026). The full derivations are in the Independent Study 1 Derivation Summaries; every change is recorded in the change journal, C-001 to C-013.</p>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script>
+(function () {
+"use strict";
+const tex = (s, block) => { try { return katex.renderToString(s, { displayMode: !!block, output: "mathml", throwOnError: false }); } catch (e) { return s; } };
+const tx = (s) => s.replace(/\$([^$]+)\$/g, (_, t) => tex(t, false));
+
+// ---------------------------------------------------------------- map
+const HEADS = ["What you measure", "Each station", "The whole building", "The decision"];
+const N = {
+  lam:   [0, "in", "λ arrival rate", "orders per hour", "How many orders show up per hour on average.", "Count order timestamps; its sampling error is about $1/\\sqrt{n}$."],
+  route: [0, "in", "γ, P routing", "where orders go", "Orders arriving from customers at each station, and the share sent from each station to each next one.", "Count from order histories, including re-picks and returns."],
+  ca2:   [0, "in", "c_a² arrival unevenness", "how bunched orders are", "1 is random, 0 a fixed schedule, above 1 clumps. A real warehouse released orders in waves of up to 594 at once.", "Variance of gaps between orders ÷ (average gap)².", 1],
+  mu:    [0, "in", "μ work rate", "per worker, per hour", "Orders one worker finishes per hour when never idle.", "From timestamps, or stopwatch 100 to 200 tasks."],
+  cs2:   [0, "in", "c_s² work unevenness", "how much task times vary", "0 means every task takes the same time; 1 is typical random. Now measured, and it enters every wait.", "Variance of task times ÷ (average)².", 1],
+  crew:  [0, "in", "c crew size", "workers at a station", "How many people share one line. This is also a decision.", "Shift schedule."],
+  ceff:  [0, "in", "c_eff effective crew", "workers really available", "Workers actually free for this work on average. At a real call center it was about 38% of headcount.", "Busy time ÷ hours on shift, from records.", 1],
+  theta: [0, "in", "θ give-up rate", "customers who leave", "Rate at which one waiting customer gives up. Only where customers can leave.", "Give-ups ÷ total time spent waiting.", 1],
+  n:     [0, "in", "n history size", "orders of data", "How many observations each estimate came from. Less data means wider ranges.", "Count of orders or tasks in the history.", 1],
+  dist:  [0, "in", "f, d pick shares, distances", "slotting", "Share of picks per product, and how far each shelf is from packing.", "Pick lists and a floor plan."],
+  dem:   [0, "in", "D̄, σ demand and spread", "per product", "Average units wanted per period and how much that varies.", "Sales history.", 1],
+  hp:    [0, "in", "h, p stock costs", "leftover vs short", "Cost of one leftover unit per period, and of being one unit short.", "Owner interview; holding is often 20 to 30% of item cost a year."],
+  money: [0, "in", "m, c_w, K, T money", "margin, waiting, overhead, hours", "Profit per order, cost of an order waiting an hour, wages and equipment per hour, operating hours per year.", "Books, payroll, owner interview. c_w is always tested as a range."],
+  acts:  [0, "in", "Changes: I, Y, R, B", "costs of each option", "Each change edits some inputs (a speed-up raises μ, a hire raises c). One-time cost I spread over Y years, running cost R, budget B.", "Vendor quotes, payroll, pilot tests.", 1],
+  load:  [1, "mid", "λ_j station load", "E1 traffic", "Total orders reaching each station, including loops.", null, 1, "\\lambda=(I-P^{\\top})^{-1}\\gamma"],
+  pick:  [1, "mid", "μ_pick pick rate", "from slotting", "Turns walking distance into picking speed, so re-slotting is a measurable change.", null, 0, "\\mu=\\dfrac{60}{\\text{setup}+\\text{lines}\\,(\\text{handle}+2d/v)}"],
+  rho:   [1, "mid", "ρ utilization", "how busy each station is", "Fraction of time workers are busy. Must stay under 1.", null, 0, "\\rho=\\dfrac{\\lambda}{c\\,\\mu}"],
+  erl:   [1, "mid", "C(c,a) Erlang C", "chance an order waits", "Chance an arriving order finds every worker busy.", null, 0, "C(c,a),\\ a=\\lambda/\\mu"],
+  wq:    [1, "mid", "W_q wait in line", "per station", "Average wait before work starts, scaled by unevenness. Exact for one worker.", null, 1, "W_q=\\dfrac{C}{c\\mu-\\lambda}\\cdot\\dfrac{c_a^2+c_s^2}{2}"],
+  cd2:   [1, "mid", "c_d² passed down", "unevenness leaving a station", "How uneven the work arriving at the next station is. Now part of the running model.", null, 1, "c_d^2=1+(1-\\rho^2)(c_a^2-1)+\\rho^2\\dfrac{c_s^2-1}{\\sqrt c}"],
+  pab:   [1, "mid", "P_ab give-up chance", "Erlang A", "Share of customers who leave before service.", null, 1, "P_{ab}=\\theta L_q/\\lambda"],
+  sstar: [1, "mid", "S* stock target", "per product", "Stock that covers demand in the share of periods the cost ratio says.", null, 0, "S^*=\\bar D+\\sigma\\,\\Phi^{-1}\\!\\big(\\tfrac{p}{p+h}\\big)"],
+  X:     [2, "mid", "X throughput", "orders shipped per hour", "Everything ships unless the bottleneck cannot keep up.", null, 0, "X=\\min\\big(\\Gamma,\\ \\rho_{\\max}\\min_j c_j\\mu_j/v_j\\big)"],
+  L:     [2, "mid", "L orders in building", "Little's law", "Average orders sitting in the building, summed over stations.", null, 0, "L=\\sum_j\\lambda_j\\big(W_{q,j}+1/\\mu_j\\big)"],
+  Ci:    [2, "mid", "C inventory cost", "per product, per period", "Expected cost of carrying the wrong amount of each product.", null, 0, "C=h\\,E[\\text{left}]+p\\,E[\\text{short}]"],
+  range: [2, "mid", "90% range", "how sure each number is", "Middle 90% of 600 re-runs with inputs redrawn inside their sampling error plus the formula's own error.", null, 1, "[Q_{0.05},\\ Q_{0.95}]\\ \\text{of 600 re-runs}"],
+  Pi:    [3, "out", "Π profit per hour", "master equation 1", "The whole operation in one number.", null, 0, "\\Pi=mX-c_wL-\\tfrac1H\\textstyle\\sum C_i-K"],
+  V:     [3, "out", "V(A) value of changes", "master equation 2", "Yearly profit gain from a set of changes, after paying for them. Doing nothing is worth 0.", null, 1, "V=T(\\Pi_{\\text{after}}-\\Pi_{\\text{before}})-\\sum k_a"],
+  I:     [3, "out", "𝓘 interaction", "help or overlap", "Negative when two changes fix the same thing, positive when one makes the other worth more.", null, 0, "\\mathcal I=V(a,b)-V(a)-V(b)"],
+  best:  [3, "out", "A* best plan", "within budget", "Tries every affordable set of changes and picks the most valuable. Renamed from S*.", null, 1, "A^*=\\arg\\max V(A),\\ \\textstyle\\sum I_a\\le B"],
+  flip:  [3, "out", "c_w† flip point", "how fragile the choice is", "The waiting cost at which the top two plans swap places.", null, 1, "V(A^*;c_w^\\dagger)=V(A_2;c_w^\\dagger)"],
+  crew2: [3, "out", "c* best crew", "staffing rule", "Hire one more only while the waiting it removes is worth more than the wage.", null, 0, "c_w\\,\\Delta L\\cdot T>\\text{wage}"],
+  ceil:  [3, "out", "Forecast ceiling", "is ML worth it?", "The most any better forecast could save. Below its cost, don't build it.", null, 0, "C(\\sigma_{\\text{noise}}+\\sigma_{\\text{model}})-C(\\sigma_{\\text{noise}})"],
+};
+const E = [["route","load"],["lam","load"],["load","rho"],["crew","rho"],["ceff","rho"],["mu","rho"],["pick","rho"],["dist","pick"],["mu","pick"],["rho","erl"],["crew","erl"],["erl","wq"],["ca2","wq"],["cs2","wq"],["cd2","wq"],["ca2","cd2"],["cs2","cd2"],["rho","cd2"],["theta","pab"],["rho","pab"],["dem","sstar"],["hp","sstar"],["load","X"],["rho","X"],["wq","L"],["load","L"],["sstar","Ci"],["dem","Ci"],["hp","Ci"],["n","range"],["wq","range"],["cs2","range"],["X","Pi"],["L","Pi"],["Ci","Pi"],["money","Pi"],["Pi","V"],["acts","V"],["V","I"],["V","best"],["acts","best"],["V","flip"],["money","flip"],["wq","crew2"],["money","crew2"],["Ci","ceil"],["dem","ceil"]];
+const colsEl = document.getElementById("cols"), board = document.getElementById("board"), wires = document.getElementById("wires"), panel = document.getElementById("panel");
+const lab = (t) => t.replace(/_([a-z]+|j|q|ab)/g, "<sub>$1</sub>").replace(/²/g, "²");
+colsEl.innerHTML = HEADS.map((h, c) => `<div class="col"><h4>${h}</h4>${Object.entries(N).filter(([, v]) => v[0] === c).map(([id, v]) => `<button type="button" class="node ${v[1]}" data-id="${id}">${v[6] ? '<span class="nb">NEW</span>' : ""}<b>${lab(v[2])}</b><small>${v[3]}</small></button>`).join("")}</div>`).join("");
+const up = (id, acc = new Set()) => { E.filter((e) => e[1] === id).forEach((e) => { if (!acc.has(e[0])) { acc.add(e[0]); up(e[0], acc); } }); return acc; };
+const down = (id, acc = new Set()) => { E.filter((e) => e[0] === id).forEach((e) => { if (!acc.has(e[1])) { acc.add(e[1]); down(e[1], acc); } }); return acc; };
+function drawWires() {
+  const b = board.getBoundingClientRect(); wires.setAttribute("viewBox", `0 0 ${board.scrollWidth} ${board.scrollHeight}`);
+  wires.style.width = board.scrollWidth + "px"; wires.style.height = board.scrollHeight + "px";
+  const pos = (id) => { const r = board.querySelector(`[data-id="${id}"]`).getBoundingClientRect(); return { l: r.left - b.left + board.scrollLeft, r: r.right - b.left + board.scrollLeft, y: r.top - b.top + r.height / 2 }; };
+  wires.innerHTML = E.map(([a, c]) => { const p = pos(a), q = pos(c);
+    if (N[a][0] === N[c][0]) { const x = p.l - 1, bx = x - 16; return `<path data-a="${a}" data-b="${c}" d="M${x},${p.y} C${bx},${p.y} ${bx},${q.y} ${x},${q.y}"/>`; }
+    const x1 = p.r, x2 = q.l, mx = (x1 + x2) / 2;
+    return `<path data-a="${a}" data-b="${c}" d="M${x1},${p.y} C${mx},${p.y} ${mx},${q.y} ${x2},${q.y}"/>`; }).join("");
+}
+function select(id) {
+  const v = N[id], u = up(id), d = down(id);
+  board.classList.add("focus");
+  board.querySelectorAll(".node").forEach((n) => { const k = n.dataset.id; n.classList.toggle("on", k === id); n.classList.toggle("up", u.has(k)); n.classList.toggle("down", d.has(k)); });
+  const inU = (x) => x === id || u.has(x), inD = (x) => x === id || d.has(x);
+  wires.querySelectorAll("path").forEach((p) => { const a = p.dataset.a, c = p.dataset.b; p.classList.toggle("lit", (u.has(a) && inU(c)) || (inD(a) && d.has(c))); });
+  const feeds = E.filter((e) => e[1] === id).map((e) => e[0]), feedsTo = E.filter((e) => e[0] === id).map((e) => e[1]);
+  const chip = (k) => `<button type="button" data-go="${k}">${lab(N[k][2].split(" ")[0])}</button>`;
+  panel.innerHTML = `<h3>${lab(v[2])}</h3><div class="kind">${v[3]}${v[6] ? ' · <span class="tag new">NEW</span>' : ""}</div>
+    ${v[7] ? `<div class="eq">${tex(v[7], true)}</div>` : ""}<p>${tx(v[4])}</p>${v[5] ? `<div class="lbl">How to get it</div><p>${tx(v[5])}</p>` : ""}
+    ${feeds.length ? `<div class="lbl">Built from</div><div class="chips">${feeds.map(chip).join("")}</div>` : ""}
+    ${feedsTo.length ? `<div class="lbl">Feeds into</div><div class="chips">${feedsTo.map(chip).join("")}</div>` : ""}`;
+  panel.querySelectorAll("[data-go]").forEach((b) => (b.onclick = () => select(b.dataset.go)));
+}
+board.addEventListener("click", (e) => { const n = e.target.closest(".node"); if (n) select(n.dataset.id); });
+panel.innerHTML = `<h3>Click any box</h3><p>The map lights up everything that feeds it and everything it feeds, and this panel shows its equation, what it means and where its numbers come from.</p><p class="kind">Boxes marked <span class="tag new">NEW</span> were added or changed in Independent Study 2.</p>`;
+window.addEventListener("resize", drawWires); requestAnimationFrame(() => requestAnimationFrame(drawWires));
+document.fonts && document.fonts.ready.then(drawWires);
+
+// ---------------------------------------------------------------- variables
+// [symbol(tex), name, say, meaning, units, measure, tag, new]
+const VARS = [
+  ["Flow: how orders move", "These describe orders arriving and stations working on them.", [
+    ["\\lambda", "Arrival rate", "\"lambda\"", "How many orders show up per hour, on average.", "orders per hour", "Count order timestamps over a period, divide by hours open.", "ok"],
+    ["\\gamma_j", "Outside arrivals", "\"gamma\"", "Orders arriving at station j straight from customers.", "orders per hour", "Order history.", "ok"],
+    ["\\Gamma", "Total demand", "capital gamma", "All outside orders coming into the building, Γ = Σ γ<sub>j</sub>.", "orders per hour", "Sum of the above.", "ap"],
+    ["P_{jk}", "Routing chance", "from j to k", "Chance an order leaving station j goes next to station k.", "probability", "Count re-picks, returns and reroutes.", "ok"],
+    ["\\lambda_j", "Station load", "load on station j", "Total orders reaching station j per hour, including loops. Computed by E1.", "orders per hour", "Computed.", "ap", 1],
+    ["v_j", "Visit ratio", "visits per order", "Visits to station j per outside order, λ<sub>j</sub> ÷ Γ. Equal to 1 in a simple line.", "visits per order", "Computed.", "ap", 1],
+    ["\\mu", "Work rate", "\"mew\"", "Orders one worker finishes per hour when never idle.", "orders per hour", "From timestamps, or stopwatch 100 to 200 tasks.", "ok"],
+    ["c", "Crew size", "workers at a station", "How many people share one line of work at a station.", "people", "Shift schedule.", "bm"],
+    ["c_{\\text{eff}}", "Effective crew", "workers really available", "Workers actually free for this work on average. Use it when it differs from headcount: at a real call center it was about 38%.", "people", "Busy time ÷ hours on shift, from records.", "ok", 1],
+    ["\\rho", "Utilization", "\"row\"", "Fraction of time workers are busy, ρ = λ ÷ (cμ). Must stay below 1 or the line grows forever; the model refuses to answer.", "0 to 1", "Computed.", "ap"],
+    ["L,\\ L_q", "Orders at a station", "L<sub>q</sub>: just the waiting ones", "Average orders at a station; L<sub>q</sub> counts only those waiting.", "orders", "Computed by Little's law, L = λW.", "ap"],
+    ["W,\\ W_q", "Time at a station", "W<sub>q</sub>: just the wait", "Average time an order spends at a station; W<sub>q</sub> is the wait before work starts.", "hours", "Timestamps, or computed.", "ap"],
+    ["X", "Throughput", "orders shipped", "Orders that get out the door per hour. Equals demand unless the bottleneck cannot keep up.", "orders per hour", "Computed.", "ap"],
+    ["\\rho_{\\max}", "Safety ceiling", "a buffer we set", "The busiest the bottleneck is allowed to run in the model: 0.95.", "none", "Set by the model.", "un"]]],
+  ["Unevenness and crews", "Uneven work and bunched arrivals cause waiting even when there is enough capacity on average.", [
+    ["c_a", "Arrival unevenness", "coefficient of variation of gaps", "How bunched arrivals are: 1 random, 0 a fixed schedule, above 1 clumps. Inside a line it comes from the station before.", "none", "Standard deviation of gaps ÷ mean gap, from timestamps.", "ok", 1],
+    ["c_s", "Work unevenness", "coefficient of variation of task times", "How much task times vary: 1 typical random, smaller is steadier. Now measured and part of every wait.", "none", "Standard deviation of task times ÷ mean.", "ok", 1],
+    ["c_d", "Departure unevenness", "leaving a station", "How uneven the orders leaving a station are; it becomes the next station's c<sub>a</sub>.", "none", "Computed (QNA linking equation).", "ap", 1],
+    ["a", "Workload", "in workers' worth", "a = λ ÷ μ: workers needed if nobody ever waited or idled.", "workers", "Computed.", "ap"],
+    ["C(c,a)", "Chance of waiting", "Erlang C", "Chance an arriving order finds every worker busy.", "probability", "Computed.", "ap"],
+    ["\\tau", "Task time", "\"tau\"; was S", "Time one task takes, as a random amount; its mean is 1/μ. Renamed so it no longer shares S with the stock target.", "hours", "Timestamps or stopwatch.", "ok", 1],
+    ["\\theta", "Give-up rate", "\"theta\"", "Rate at which one waiting customer gives up and leaves.", "per hour", "Give-ups ÷ total time spent waiting.", "ok", 1],
+    ["P_{ab}", "Chance of giving up", "Erlang A", "Share of arriving customers who leave before service.", "probability", "Computed.", "ap", 1]]],
+  ["Inventory: what's on the shelves", "One set for every product. A period is one review cycle, such as a week.", [
+    ["D", "Demand", "units wanted", "Units customers want in a period. Random.", "units per period", "Sales history by product.", "ok"],
+    ["\\bar D,\\ \\sigma", "Demand mean and spread", "was m and σ", "Average demand per period and its standard deviation. Mean renamed so it no longer shares m with margin.", "units", "Sales history.", "ok", 1],
+    ["S,\\ S^*", "Stock target", "S* = the best one", "Stock on hand plus on order; S* is the target that costs least.", "units", "Computed by E3.", "ap"],
+    ["h", "Holding cost", "one leftover unit", "Cost of one leftover unit per period: space, money tied up, damage.", "$ per unit per period", "About 20 to 30% of item cost a year; confirm with the owner.", "un"],
+    ["p", "Shortage cost", "one unit short", "Cost of being one unit short: lost profit plus an unhappy customer.", "$ per unit", "Owner interview.", "un"],
+    ["\\tfrac{p}{p+h}", "Critical ratio", "the service target", "Share of periods in which demand should be covered.", "probability", "Computed.", "ap"],
+    ["\\Phi,\\ \\phi,\\ G", "Bell curve tools", "\"phi\"", "Φ(z): chance a standard normal is z or less; φ its height; G(z) = φ(z) − z[1 − Φ(z)], the expected shortfall.", "probability", "Standard functions.", "ap"],
+    ["C_i", "Inventory cost", "per product", "Expected holding plus shortage cost of product i per period.", "$ per period", "Computed.", "ap"],
+    ["\\ell,\\ \\sigma_\\ell", "Lead time", "\"ell\"", "Periods until a supplier delivers, and how much that varies. In the Independent Study 1 derivations; not yet in the tested engine.", "periods", "Purchase order date vs. receive date.", "ok"],
+    ["f_i,\\ d", "Pick share, distance", "slotting", "Share of picks that are product i; distance from shelf to packing.", "share; meters", "Pick lists and a floor plan.", "ok"]]],
+  ["Money and decisions", "These turn the operation into dollars so changes can be compared.", [
+    ["m", "Margin per order", "profit on one order", "Profit from one shipped order, before waiting and overhead.", "$ per order", "Owner's books.", "un"],
+    ["c_w", "Cost of waiting", "the hardest to pin down", "Cost of one order sitting one hour: overtime, late penalties, lost customers. Always tested as a range; the flip point shows how much it matters.", "$ per order-hour", "Owner interview, then test the range.", "un"],
+    ["K", "Overhead", "wages and equipment", "Hourly cost of the current operation's staff and equipment.", "$ per hour", "Payroll and books.", "ok", 1],
+    ["T,\\ H", "Clocks", "hours", "T: operating hours per year. H: operating hours per inventory period.", "hours", "Schedule.", "ok"],
+    ["\\Pi", "Profit per hour", "capital pi", "Margin on what ships, minus waiting, inventory and overhead.", "$ per hour", "Computed by E5.", "ap"],
+    ["\\theta_{\\text{op}},\\ \\theta_A", "The operation", "the full input list", "Every input above; θ<sub>A</sub> is the same list after making the changes in set A.", "a list", "Notation.", "ap"],
+    ["I_a,\\ Y_a,\\ R_a", "Cost of a change", "one-time, years, running", "One-time cost of change a, years it is spread over, and its yearly running cost. A hire is all running cost.", "$; years; $ per year", "Vendor quotes and payroll.", "un", 1],
+    ["k_a", "Yearly cost of a change", "", "k<sub>a</sub> = I<sub>a</sub>/Y<sub>a</sub> + R<sub>a</sub>.", "$ per year", "Computed.", "ap", 1],
+    ["B", "Budget", "", "Money available for one-time costs.", "$", "Owner.", "bm"],
+    ["V(A)", "Value of a set of changes", "master equation 2", "Extra profit per year from the changes in A, after their cost. Doing nothing is worth exactly 0.", "$ per year", "Computed by E6.", "ap"],
+    ["\\mathcal I_{ab}", "Interaction", "curly I", "Positive if two changes help more together, negative if they overlap.", "$ per year", "Computed.", "ap"],
+    ["A^*", "Best plan", "was S*", "The most valuable affordable set of changes.", "a set", "Computed by E7.", "bm", 1],
+    ["c_w^{\\dagger}", "Flip point", "\"c-w dagger\"", "The waiting cost at which the top two plans swap places.", "$ per order-hour", "Computed.", "ap", 1]]],
+  ["How sure the model is", "Every prediction comes with a range built from how much data stands behind it.", [
+    ["n", "Sample size", "orders of history", "Observations behind an estimate.", "count", "Count.", "ok", 1],
+    ["\\mathrm{SE}", "Standard error", "", "How far an estimate typically sits from the truth because of limited data.", "as estimated", "Computed.", "ap", 1],
+    ["\\varepsilon_j", "Formula error", "measured", "The formula's own approximation error at station j: spread 5.5% at the first station, 11.5% later.", "log scale", "Measured on practice companies only.", "ap", 1],
+    ["90\\%\\ \\text{range}", "Uncertainty range", "", "Middle 90% of 600 re-runs of the model. Contained the truth 89% of the time on 80 new companies.", "as predicted", "Computed.", "ap", 1]]],
+];
+const TAGN = { ok: "measured", un: "estimated", ap: "derived", bm: "decision" };
+document.getElementById("varsout").innerHTML = VARS.map(([h, s, list]) => `<h3>${h}</h3><p class="sub">${s}</p><div class="grid">${list.map((v) => `<div class="card"><div class="top"><span class="sym">${tex(v[0], false)}</span><div><div class="name">${v[1]}</div>${v[2] ? `<div class="say">${v[2]}</div>` : ""}</div></div><div class="mean">${v[3]}</div><div class="row"><span class="k">Units</span><span>${v[4]}</span><span class="k">Get it from</span><span>${v[5]}</span></div><div class="tags"><span class="tag ${v[6]}">${TAGN[v[6]]}</span>${v[7] ? '<span class="tag new">NEW</span>' : ""}</div></div>`).join("")}</div>`).join("");
+
+// ---------------------------------------------------------------- equations
+// [label, tex, meaning, [status tags], evidence, key?, new?]
+const ST = { ok: "Proven", ap: "Approximation", bm: "Benchmark", re: "Real data", un: "Untested" };
+const EQS = [
+  ["What the building does", "Flow and waiting at each station.", [
+    ["1 · Station load (E1)", "\\lambda=(I-P^{\\top})^{-1}\\gamma", "Outside orders plus everything sent from other stations.", ["ok", "re"], "Matrix solve matches iteration to 4.6×10⁻¹³. Real factory: correct bottleneck; counts off because the data was cut off.", 0, 1],
+    ["2 · Utilization", "\\rho_j=\\frac{\\lambda_j}{c_j\\,\\mu_j}<1", "Must be below 1 everywhere, or the model refuses to answer. Use effective crew where it differs from headcount.", ["ok"], "Exact textbook values; guardrail refuses unstable inputs."],
+    ["3 · Chance of waiting (Erlang C)", "C(c,a)=\\frac{\\frac{a^c}{c!\\,(1-\\rho)}}{\\sum_{k=0}^{c-1}\\frac{a^k}{k!}+\\frac{a^c}{c!\\,(1-\\rho)}},\\quad a=\\frac{\\lambda}{\\mu}", "Chance every worker is busy when an order arrives.", ["ok"], "C(3, 2) = 4/9 exactly; proven within ±5% of simulation for crews of 2, 3 and 6."],
+    ["4 · Wait at a station", "W_{q}=\\frac{C(c,a)}{c\\mu-\\lambda}\\cdot\\frac{c_a^2+c_s^2}{2},\\qquad W=W_q+\\frac{1}{\\mu}", "Erlang C scaled by how uneven arrivals and work are. Exact for one worker; an approximation for a crew.", ["ok", "ap"], "One worker: proven ±5% at cv 0.5 and 1.5. Crew of 3: within 4.4% and 6.9% (tolerance 12%). Without the factor, steady work was predicted 35% too high.", 1, 1],
+    ["5 · Unevenness passed down a line", "c_{a,j+1}^2=c_{d,j}^2=1+(1-\\rho_j^2)(c_{a,j}^2-1)+\\rho_j^2\\frac{c_{s,j}^2-1}{\\sqrt{c_j}}", "Each station's departures are the next station's arrivals. Outside orders arrive at random, so c<sub>a,1</sub> = 1.", ["ap"], "Held-out test on four new lines: downstream error 24.3% → 5.9%. Exact limits (Burke, idle, saturated) checked.", 0, 1],
+    ["6 · Orders in the building", "L=\\sum_j \\lambda_j\\Big(W_{q,j}+\\frac{1}{\\mu_j}\\Big)", "Little's law at each station, summed.", ["ok", "bm"], "Three-station line proven ±5%; benchmark total-time error 0.4% to 1.3%."],
+    ["7 · Customers who give up (Erlang A)", "P_{ab}=\\frac{\\theta\\,L_q}{\\lambda},\\qquad \\hat\\theta=\\frac{\\text{give-ups}}{\\text{total time waiting}}", "Only where customers can leave. Answers even when the crew is overloaded.", ["ok", "re"], "Proven ±5% in three scenarios. Real call center: failed 1 of 6, because measured capacity was wrong, not the formula.", 0, 1],
+    ["8 · Pick rate from slotting", "\\mu_{\\text{pick}}=\\frac{60}{\\text{setup}+\\text{lines}\\,(\\text{handle}+2d/v)}", "Turns walking distance into picking speed.", ["un"], "Derived in Independent Study 1 (D7); to be tested at a real distributor."]]],
+  ["Inventory", "One stock target per product.", [
+    ["9 · Best stock level (E3)", "S^*=\\bar D+\\sigma\\,\\Phi^{-1}\\!\\Big(\\frac{p}{p+h}\\Big),\\qquad C=h\\,E[(S-D)^+]+p\\,E[(D-S)^+]", "Stock enough to cover demand in the share of periods the cost ratio says.", ["ok", "re"], "Matches a million-draw brute force. Real warehouse, 140 products: 90.6% delivered at 90%, 92.9% at 95% (pass); 86.3% at 80% (fail, skewed demand)."]]],
+  ["What it earns", "The two master equations of the building.", [
+    ["10 · Throughput", "X=\\min\\Big(\\Gamma,\\ \\rho_{\\max}\\min_j\\frac{c_j\\,\\mu_j}{v_j}\\Big)", "Everything ships unless the bottleneck cannot keep up, held at 95% busy.", ["bm"], "Bottleneck named correctly in checks and on real factory data."],
+    ["11 · Profit per hour (E5)", "\\Pi=m\\,X-c_w\\,L-\\frac{1}{H}\\sum_i C_i-K", "Margin minus waiting minus inventory minus overhead (K includes wages).", ["bm"], "Same answer in hours or minutes; more bottleneck capacity never lowers Π.", 1]]],
+  ["What to do", "Turning money into a decision.", [
+    ["12 · Value of a set of changes (E6)", "V(A)=T\\big[\\Pi(\\theta_A)-\\Pi(\\theta_{\\text{op}})\\big]-\\sum_{a\\in A}k_a,\\qquad k_a=\\frac{I_a}{Y_a}+R_a", "Yearly profit gain after paying for the changes. Doing nothing is worth exactly 0, so a losing plan can never win.", ["bm"], "Promised vs. delivered savings within 2.6% to 7.3% (median) across 80 sealed companies.", 1, 1],
+    ["13 · Interaction", "\\mathcal I_{ab}=V(\\{a,b\\})-V(\\{a\\})-V(\\{b\\})", "Negative when two changes fix the same thing; positive when one makes the other worth more.", ["bm"], "Harbor Supply: the two picking speed-ups overlap, so the best set is not the best singles added up."],
+    ["14 · Best plan (E7)", "A^{*}=\\arg\\max_{A}V(A)\\quad\\text{subject to}\\quad\\sum_{a\\in A}I_a\\le B", "Try every affordable combination and keep the most valuable.", ["bm"], "Exact best plan in 78 of 80 sealed companies, near-best in 80 of 80; rule of thumb near-best in 31.", 1, 1],
+    ["15 · Flip point", "V\\big(A^*;\\,c_w^{\\dagger}\\big)=V\\big(A_2;\\,c_w^{\\dagger}\\big)", "The waiting cost at which the top two plans swap. Far from today's estimate: the decision is safe. Close: measure c<sub>w</sub> first.", ["ap"], "Found by sweeping c<sub>w</sub> and bisecting; checked in the suite.", 0, 1],
+    ["16 · Best crew size", "\\text{add a worker while}\\ \\ c_w\\,\\Delta L\\cdot T>\\text{yearly wage}", "Hire one more only while the waiting it removes is worth more than its cost. Same answer in any time unit.", ["un"], "Derived in Independent Study 1 (D4b). Hires were benchmark options inside V(A), but the rule itself is not separately tested."],
+    ["17 · Forecast ceiling", "\\text{most saved}=C(\\sigma_{\\text{noise}}+\\sigma_{\\text{model}})-C(\\sigma_{\\text{noise}})", "The most any better forecast, including machine learning, could save. Below its cost, don't build it.", ["un"], "Derived in Independent Study 1 (D9)."]]],
+  ["How sure the answer is", "Added in Independent Study 2.", [
+    ["18 · Sampling error of the inputs", "\\frac{\\mathrm{SE}(\\hat\\lambda)}{\\lambda}=\\frac{1}{\\sqrt n},\\qquad \\frac{\\mathrm{SE}(1/\\hat\\mu)}{1/\\mu}=\\frac{c_s}{\\sqrt n}", "Less data, bigger error. Near capacity, a 1% speed error moves the wait about 1/(1 − ρ) percent.", ["ap"], "Ranges collapse onto the point with unlimited data and narrow as data grows.", 0, 1],
+    ["19 · The 90% range", "W_{q,j}^{(d)}\\leftarrow W_{q,j}^{(d)}\\,e^{\\varepsilon_j},\\ \\ \\varepsilon_j\\sim N(0,\\sigma_j^2);\\qquad \\text{range}=\\big[Q_{0.05},\\,Q_{0.95}\\big]\\ \\text{of 600 re-runs}", "Redraw the estimates 600 times, add the formula's own measured error, keep the middle 90%.", ["bm"], "Round 1 failed (73.4%); after adding formula error, round 2 contained the truth 89.1% of the time on 80 new companies.", 1, 1]]],
+];
+document.getElementById("eqout").innerHTML = EQS.map(([h, s, list]) => `<section class="eqs"><h3>${h}</h3><p class="s">${s}</p>${list.map((e) => `<div class="f${e[5] ? " key" : ""}"><div class="m"><span class="n">${e[0]}${e[6] ? ' <span class="tag new">NEW or updated</span>' : ""}</span>${tex(e[1], true)}</div><div class="w">${e[2]}</div><div class="r">${e[3].map((t) => `<span class="tag ${t}">${ST[t]}</span>`).join("")}<span>${e[4]}</span></div></div>`).join("")}</section>`).join("");
+})();
+</script>
