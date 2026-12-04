@@ -54,7 +54,9 @@ from stress import StressStation, stress_line, stress_orders  # noqa: E402
 
 RESULTS = ROOT / "results"
 SETS = {"dev": [("S", i) for i in (60, 61, 62)] + [("L", i) for i in (60, 61, 62)],
-        "sealed": [("S", i) for i in range(40, 60)] + [("L", i) for i in range(40, 60)]}
+        "sealed": [("S", i) for i in range(40, 60)] + [("L", i) for i in range(40, 60)],
+        # C-019 replication (docs/PREREGISTRATION_C019.md): 40 new companies, same rules
+        "replication": [("S", i) for i in range(100, 120)] + [("L", i) for i in range(100, 120)]}
 N_HISTORY, TRUTH_RUNS, REPS = 30_000, 4, 4
 
 
@@ -222,12 +224,12 @@ def analyze(rows) -> dict:
 
 def main(which: str) -> int:
     out_path = RESULTS / f"stress_{which}.json"
-    if which == "sealed" and out_path.exists():
-        print("Refusing: the sealed stress set has already been run.")
+    if which in ("sealed", "replication") and out_path.exists():
+        print(f"Refusing: the {which} stress set has already been run.")
         return 2
     rev = subprocess.check_output(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT).decode().strip()
     dirty = subprocess.run(["git", "diff", "--quiet", "HEAD", "--", "model"], cwd=ROOT).returncode != 0
-    if which == "sealed" and dirty:
+    if which in ("sealed", "replication") and dirty:
         print("Refusing: model/ has uncommitted changes; the sealed run must use a committed model.")
         return 2
     t0 = time.time()

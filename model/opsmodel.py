@@ -526,13 +526,38 @@ def arrival_variability(op: Operation, lam) -> list[float]:
                 out.append(1.0)
         return out
     out, scv = [], 1.0               # outside orders arrive at random
+    waves = I > 1.0 + 1e-12
+    rho_wave = None
     for k, (st, l) in enumerate(zip(op.stations, lam)):
-        if k == 0 and I > 1.0 + 1e-12 and l > 0:
-            scv = _batch_scv(st, l, I)   # C-017: picking waves at the first station
-        out.append(math.sqrt(max(scv, 1e-12)))
         rho = l / (st.servers * st.service_rate)
+        if waves and k == 0 and l > 0:
+            # C-017: picking waves at the first station (its own wait only).
+            out.append(math.sqrt(max(_batch_scv(st, l, I), 1e-12)))
+            rho_wave = rho
+            # C-019: pass on the stream's long-run dispersion I, never the
+            # waiting-matched SCV (which divides by Erlang C and explodes for
+            # idle crews).
+            scv = max(departure_scv(I, st.service_cv, min(rho, 0.999999), st.servers), 1e-12)
+            continue
+        if waves and k == 1 and rho_wave is not None and l > 0 and rho < 1.0:
+            # C-019: the station after the wave station blends "waves smoothed"
+            # and "waves intact" with the linking equation's own weights.
+            out.append(math.sqrt(max(_after_wave_scv(st, l, I, scv, rho_wave), 1e-12)))
+            scv = max(departure_scv(I, st.service_cv, min(rho, 0.999999), st.servers), 1e-12)
+            continue
+        out.append(math.sqrt(max(scv, 1e-12)))
         scv = max(departure_scv(scv, st.service_cv, min(rho, 0.999999), st.servers), 1e-12)
     return out
+
+
+def _after_wave_scv(st: "Station", lam: float, index: float, linked_scv: float, rho_wave: float) -> float:
+    """C-019: arrival SCV for the station right after the wave station; see
+    model/batch.py after_wave_wq."""
+    import batch as _batch
+    a = lam / st.service_rate
+    C = erlang_c(st.servers, a)
+    wq = _batch.after_wave_wq(lam, st.service_rate, st.servers, st.service_cv, index, C, linked_scv, rho_wave)
+    return _batch.effective_arrival_scv(wq, lam, st.service_rate, st.servers, st.service_cv, C)
 
 
 def _batch_scv(st: "Station", lam: float, index: float) -> float:

@@ -128,6 +128,30 @@ def crew_batch_wq(order_rate: float, service_rate: float, servers: int,
     return float(np.sqrt(w_b2 * w_b3)), float(min(w_b2, w_b3)), float(max(w_b2, w_b3))
 
 
+def after_wave_wq(order_rate: float, service_rate: float, servers: int, service_cv: float,
+                  index: float, erlang_c_value: float, linked_scv: float, rho_wave: float) -> float:
+    """C-019: wait at the station right after a wave station, hours.
+
+    Two mechanisms bound what that station sees:
+      * smoothed: the linking equation applied to the wave stream's long-run
+        dispersion I (a stable station passes on as many orders as it
+        receives, so the long-run count variance is preserved). linked_scv is
+        that result. Right when the wave station is busy.
+      * intact: the waves reach this station as they left the floor (C-017
+        crew formula with the same I). Right when the wave station is idle.
+    Blend in log space with the linking equation's own weights:
+        Wq = W_smoothed^(rho_w^2) * W_intact^(1 - rho_w^2).
+    No fitted constant. Chosen on results/c019_dev.json; held-out test in
+    docs/PREREGISTRATION_C019.md.
+    """
+    c, mu, lam = servers, service_rate, order_rate
+    base = erlang_c_value / (c * mu - lam)
+    w_smooth = base * (linked_scv + service_cv ** 2) / 2.0
+    w_intact = crew_batch_wq(lam, mu, c, service_cv, index, erlang_c_value)[0]
+    w = rho_wave ** 2
+    return float(w_smooth ** w * w_intact ** (1.0 - w))
+
+
 def effective_arrival_scv(wq: float, order_rate: float, service_rate: float, servers: int,
                           service_cv: float, erlang_c_value: float) -> float:
     """The arrival SCV that makes E2 return a given wait; used to carry a batch
