@@ -29,6 +29,13 @@ J = {"manifest": man, "audit": keep, "weekly_orders": A["weekly_orders"], "month
      "hours": {int(k): int(v) for k, v in inv.t.dt.hour.value_counts().sort_index().items()},
      "weekday": inv.t.dt.day_name().value_counts().reindex(["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]).fillna(0).astype(int).to_dict(),
      "writeoffs": wo.head(300).fillna("").astype(str).values.tolist(), "writeoff_cols": list(wo.columns)}
+d11 = ROOT / "results" / "is3_d11_test.json"
+if d11.exists():
+    J["d11"] = json.loads(d11.read_text())
+    pr = pd.read_csv(ROOT / "results" / "is3_d11_pairs.csv.gz")
+    cols_p = ["product", "week", "gated", "demand", "lam"] + [f"{c}_{t}" for t in (0.8, 0.9, 0.95) for c in ("Sc", "Sn")]
+    pr["lam"] = pr["lam"].round(3); pr["gated"] = pr["gated"].astype(int)
+    pr[cols_p].to_csv(ROOT / "site" / "is3_d11_pairs.csv", index=False)
 (ROOT / "site" / "is3.json").write_text(json.dumps(J, separators=(",", ":"), default=str))
 tot = sum(v["rows"] for v in months.values())
 assert tot == A["raw_rows"], tot

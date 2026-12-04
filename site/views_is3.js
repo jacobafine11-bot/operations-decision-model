@@ -1,7 +1,7 @@
 /* views_is3.js: Independent Study 3 data room. Loads is3.json, and one month of raw rows at a time from is3_raw/. */
 (function () {
   "use strict";
-  const { $, $$, esc, fmt, chip, table, explain, register, tabs, line, bars } = UI;
+  const { $, $$, esc, fmt, chip, table, explain, register, tabs, line, bars, legend } = UI;
   let J = null;
   const RAWCACHE = {};
   const FATE_NAME = { kept: "Kept as sales", R1: "R1 exact duplicate", R2: "R2 non-product code", R3: "R3 bad-debt entry", R4: "R4 price 0 or below", R5: "R5 negative qty, not a cancellation", R6: "R6 cancellation line" };
@@ -36,6 +36,59 @@
       draw($("#is3-body", el));
     })();
   } });
+
+  // ================================================================= STEP 2 TESTS
+  let PAIRS = null;
+  register({ id: "is3tests", key: "", title: "IS3 Step 2 tests", group: "Independent Study 3", render(el) {
+    el.innerHTML = `<section class="hero"><span class="eyebrow">Independent Study 3 · fixing what the audit found</span><h1>Stock levels for lumpy demand: the D11 test</h1>
+      <p class="lede">The old stock rule assumes weekly demand follows a bell curve. This company's orders come in a few huge lines and many small ones. D11 replaces the bell curve with the exact distribution of a random number of order lines with sizes from the product's own history, then tests it on weeks the rule never saw.</p></section><div id="t-body"><p class="muted">Loading...</p></div>`;
+    (async () => { try { if (!J) J = await (await fetch("is3.json")).json(); } catch (e) { $("#t-body", el).innerHTML = `<div class="note">Could not load is3.json.</div>`; return; } drawTests($("#t-body", el)); })();
+  } });
+
+  function drawTests(el) {
+    const R = J.d11, s = R.gated, T = [0.8, 0.9, 0.95], pc = (x) => fmt.pct(x, 1), k = (r, t) => s[`${r}_${t}`];
+    el.innerHTML = `<div class="grid g4">
+        <div class="card stat"><span class="v">${R.passed}/${R.card.length}</span><span class="l">pre-registered criteria passed</span></div>
+        <div class="card stat"><span class="v">${fmt.int(s.pairs)}</span><span class="l">product-weeks scored, Mar to Aug 2010</span></div>
+        <div class="card stat"><span class="v">${pc(k("compound", 0.8))}</span><span class="l">delivered at an 80% target (old rule: ${pc(k("normal", 0.8))})</span></div>
+        <div class="card stat"><span class="v">${fmt.pct(k("compound_meanS", 0.8) / k("normal_meanS", 0.8) - 1, 0)}</span><span class="l">stock held at 80% vs the old rule</span></div></div>
+      <h2>How the test worked</h2>
+      <ol><li><b>Rules first.</b> The criteria, weeks and products were written down and committed (commit 4de1356) before any product was scored.</li>
+        <li><b>Only the past.</b> For each product and each week from March to August 2010, the stock level was built from the 12 weeks before it, then compared with that week's real demand.</li>
+        <li><b>Three rules on the same data.</b> The new compound rule, the old bell-curve rule, and a plain "use the 12 weeks' own percentile" baseline.</li>
+        <li><b>Run once.</b> Then every number was recomputed a second way: demand rebuilt with different code (0 of 79,824 differ) and 1,500 stock levels recomputed by the Panjer recursion instead of the FFT (0 differ).</li></ol>
+      <h2>Scorecard</h2>${table(["ID", "Criterion", "Result", "Pass if", ""], R.card.map((c) => [c.id, esc(c.what),
+        c.id === "D11-4" ? `${(c.value * 100).toFixed(1)} pts` : c.detail ? esc(c.detail) : pc(c.value),
+        c.id === "D11-4" ? "within ±3 pts" : c.id === "D11-5" ? "compound smaller" : `${pc(c.band[0])} to ${pc(c.band[1])}`, chip(c.pass)]), { align: ["", "", "r", "", ""] })}
+      <h2>All three rules</h2>${table(["Target", "Compound (new)", "Compound predicted", "Old bell curve", "Empirical", "Avg stock: new / old"],
+        T.map((t) => [fmt.pct(t, 0), `<b>${pc(k("compound", t))}</b>`, pc(k("compound_pred", t)), pc(k("normal", t)), pc(k("empirical", t)), `${fmt.n(k("compound_meanS", t), 1)} / ${fmt.n(k("normal_meanS", t), 1)}`]), { align: ["", "r", "r", "r", "r", "r"] })}
+      ${explain("The share of product-weeks whose real demand was at or below the stock level, for each rule and target. 'Predicted' is what the new rule said it would deliver; a whole-number stock level usually overshoots the target a little.",
+        "Closer to the target is better, and closer to 'predicted' means the rule understands the product. At 80% the old rule over-covers by holding much more stock, the same failure IS2 found at a different company.",
+        "results/is3_d11_test.json; docs/is3/D11_RESULTS.md")}
+      <h2>What it means</h2><ul>
+        <li><b>The fix works, and the old failure repeated on a second company.</b> At 80% the old rule delivered ${pc(k("normal", 0.8))} (IS2: 86.3%). The new rule delivered ${pc(k("compound", 0.8))}, almost exactly its prediction of ${pc(k("compound_pred", 0.8))}, with ${fmt.pct(1 - k("compound_meanS", 0.8) / k("normal_meanS", 0.8), 0)} less stock.</li>
+        <li><b>A weakness at high targets.</b> The new rule falls further short of its own prediction as the target rises (${T.map((t) => ((k("compound", t) - k("compound_pred", t)) * 100).toFixed(1)).join(", ")} points). Rare very large orders are under-represented in 12 weeks. Recorded as a finding; any fix needs new data to prove.</li>
+        <li><b>The pre-Christmas ramp breaks every fixed window,</b> as written down before the run: Sep to Nov coverage at 80% is ${pc(R.reported_sep_nov["compound_0.8"])}. That is the next fix: arrival rates that change through the year.</li>
+        <li><b>Hidden stockouts didn't drive the result.</b> Removing stockout-looking weeks moved coverage by at most 0.4 points.</li></ul>
+      <h2>Look up any product</h2>
+      <div class="grid g4" style="align-items:end"><label>Product code<br><input type="text" id="t-p" value="85123A"></label>
+        <label>Target<br><select id="t-t"><option value="0.8">80%</option><option value="0.9" selected>90%</option><option value="0.95">95%</option></select></label></div>
+      <p id="t-s" class="small muted"></p>${legend([["Real demand", "var(--real)"], ["Stock level: new rule", "var(--model)"], ["Stock level: old rule", "var(--ink3)", true]])}<div id="t-ch"></div><div id="t-tb"></div>`;
+    const show = async () => {
+      if (!PAIRS) { $("#t-s", el).textContent = "Loading 79,824 product-weeks..."; const rows = parseCSV(await (await fetch("is3_d11_pairs.csv")).text()); PAIRS = { head: rows.shift(), rows: rows.filter((r) => r.length > 5) }; }
+      const H = PAIRS.head, ix = (n) => H.indexOf(n), p = $("#t-p", el).value.trim().toUpperCase(), t = $("#t-t", el).value;
+      const q = PAIRS.rows.filter((r) => r[ix("product")] === p);
+      if (!q.length) { $("#t-s", el).textContent = `No scored weeks for ${p}. A product is scored in a week only if it had at least 6 order lines in the 12 weeks before.`; $("#t-ch", el).innerHTML = ""; $("#t-tb", el).innerHTML = ""; return; }
+      const sc = ix(`Sc_${+t}`), sn = ix(`Sn_${+t}`), dm = ix("demand"), wk = ix("week");
+      const hit = (c) => q.filter((r) => +r[dm] <= +r[c]).length;
+      $("#t-s", el).textContent = `${p}: ${q.length} scored weeks. Demand stayed within the new rule's stock ${hit(sc)} times, the old rule's ${hit(sn)} times.`;
+      line($("#t-ch", el), { height: 260, series: [{ name: "Real demand", color: "var(--real)", pts: q.map((r, i) => [i, +r[dm]]), dots: true }, { name: "New rule", color: "var(--model)", pts: q.map((r, i) => [i, +r[sc]]) }, { name: "Old rule", color: "var(--ink3)", dash: true, pts: q.map((r, i) => [i, +r[sn]]) }],
+        xf: (i) => (q[Math.round(i)] ? q[Math.round(i)][wk].slice(5) : ""), txf: (i) => "Week of " + (q[Math.round(i)] || [""])[wk], yf: (v) => fmt.int(v), tf: (v) => fmt.int(v) });
+      $("#t-tb", el).innerHTML = table(["Week", "Gated", "Lines/week", "Demand", "Stock: new", "Stock: old"], q.map((r) => [r[wk], r[ix("gated")] === "1" ? "yes" : "no", fmt.n(+r[ix("lam")], 1), fmt.int(+r[dm]), fmt.int(+r[sc]), fmt.int(+r[sn])]), { align: ["", "", "r", "r", "r", "r"] });
+    };
+    $("#t-t", el).onchange = show; let tm; $("#t-p", el).oninput = () => { clearTimeout(tm); tm = setTimeout(show, 300); };
+    show();
+  }
 
   function draw(el) {
     const M = J.manifest, A = J.audit, N1 = A.N1_stockcode_case;

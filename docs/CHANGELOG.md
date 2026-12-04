@@ -7,6 +7,36 @@ appear here.
 
 ---
 
+## C-014 — E3c: compound-Poisson demand (D11), the fix for skewed demand
+**Date:** 2026-12-04
+**Triggered by:** C-013 finding 1 (80% target overstocked at 86.3% on the IS2 warehouse) and the
+IS3 year-1 audit of the case company: orders arrive close to independently (within-hour dispersion
+1.22) while order-line sizes have a long tail (median 4, 99th percentile 120, top 1% of lines carry
+32% of units).
+**Mechanism:** one week's demand is a sum of a Poisson number of order lines with sizes drawn from
+the product's own size history (compound Poisson). A bell curve with the same mean and spread puts
+low targets too high and high targets too low.
+**Change:** new E3c (`model/compound.py`): exact pmf by the Panjer recursion (D11, from the
+probability generating function) and independently by FFT; order-up-to level = smallest whole S
+with P(D <= S) >= tau. E3 (normal) is unchanged and kept for comparison.
+**Verification:** 19 new suite checks (Poisson and negative-binomial special cases exact; Panjer vs
+FFT to 1e-16; exact mean and variance; 400,000 simulated weeks; brute-force newsvendor): 106/106.
+A bug was caught by these checks before any data was touched: the recursion's lower summation bound
+was wrong, so the pmf summed to 0.94; the FFT disagreed and the bound was fixed.
+**Real-data test (pre-registered 4de1356, run once):** case company, year 1, rolling 12-week
+origin, 54,238 product-weeks in Mar to Aug 2010. **6 of 6 passed.** Realized coverage 82.1% / 89.2% /
+93.3% at 80% / 90% / 95% targets; lumpy products 90.0% at 90%. The normal rule repeated the IS2
+failure on a different company (86.5% at the 80% target) while holding 54% more stock than E3c.
+**Findings (after the results, not used to change anything):**
+1. E3c's shortfall against its own prediction grows with the target (-0.1, -1.8, -2.3 points), so the
+   rare very large orders are under-represented in a 12-week window. Candidate fix: pool the size
+   tail across products or use a longer window for sizes than for the line rate. Needs new data.
+2. Sep to Nov, reported not gated: coverage drops to 71% / 82% / 88%, as written down beforehand.
+   The pre-Christmas ramp breaks any fixed-rate window. Next: arrival rates that change through the
+   year (Step 2c).
+3. Removing stockout-looking weeks changed coverage by at most 0.4 points, so censoring did not drive
+   these results.
+
 ## C-013 — Real-data round 2: a real warehouse and a real factory
 **Date:** 2026-11-19
 **What was run:** pre-registered (319b60f) tests on the project's target

@@ -20,6 +20,9 @@ DOCS = {
     "Public data sources": ("data/public/README.md", "Datasets included and not included"),
     "IS3 case company source record": ("data/case/online_retail_ii/SOURCE.md", "Online Retail II: source, license, hashes, seal"),
     "IS3 year-1 audit": ("docs/is3/YEAR1_AUDIT.md", "What year 1 showed, and what it means for the model"),
+    "D11 derivation (compound demand)": ("docs/is3/D11_DERIVATION.md", "Whiteboard derivation of the Panjer recursion, with a hand example"),
+    "Pre-registration D11": ("docs/is3/PREREGISTRATION_D11.md", "Rules for the compound-demand test, committed first"),
+    "D11 results": ("docs/is3/D11_RESULTS.md", "Generated: the compound-demand test, run once"),
     "Commit history": ("docs/GIT_HISTORY.txt", "Plain-text copy of the git log"),
 }
 name = st.selectbox("Document", list(DOCS), format_func=lambda k: f"{k}: {DOCS[k][1]}")

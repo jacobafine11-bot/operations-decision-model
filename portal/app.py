@@ -26,6 +26,7 @@ pages = {
     ],
     "Independent Study 3": [
         st.Page("views/is3_data.py", title="IS3 data room (case company)", icon=":material/inventory_2:"),
+        st.Page("views/is3_tests.py", title="IS3 Step 2 tests", icon=":material/rule:"),
     ],
     "Use the model": [
         st.Page("views/workbench.py", title="Model workbench", icon=":material/tune:"),
