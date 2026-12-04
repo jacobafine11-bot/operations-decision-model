@@ -1,7 +1,7 @@
 """
 stress.py: a line simulator that can break the model's assumptions on purpose.
 
-Shares no code with model/. Used to verify the batch-arrival formula (C-014)
+Shares no code with model/. Used to verify the batch-arrival formula (C-017)
 and to build the stress benchmark (companies whose true behavior violates the
 model's assumptions: picking waves, rush hours, non-gamma work times, absent
 workers).

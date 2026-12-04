@@ -7,6 +7,33 @@ appear here.
 
 ---
 
+## C-017 — Batch (wave) arrivals: exact one-worker formula, crew approximation, lines
+**Date:** 2026-12-04
+**Triggered by:** C-013 (the IS2 warehouse created 32,634 orders in 768 distinct minutes, up to 594 at
+once) and C-015 finding (small Olist sellers' handling times follow routines, not congestion). The model
+assumed one-at-a-time random arrivals.
+**Mechanism (model/batch.py):** an order released in a batch waits for the work already in the system
+(the batch as one super-job, Pollaczek-Khinchine) plus the orders ahead of it in its own batch, on average
+(I - 1)/2 of them, where I = E[X^2]/E[X] is the batch index measured from timestamps. One worker, exact:
+Wq = E[S]/(1 - rho) [rho(1 + c_s^2)/2 + (I - 1)/2]  (B1).
+**Crews (approximation, labeled so):** geometric mean of two mechanism-based waits inside E2: b2,
+exact at one worker (c_a^2 = 1 + (I-1)/rho), too low for big crews; b3, every batch meets a busy crew
+(c_a^2 = 1 + (I-1)/C(c,a)), too high when workers idle. Chosen on an 81-case development grid
+(results/c017_dev.json); ignoring batches was off by a median 69% there.
+**Lines:** the batch station's effective arrival variability is carried down the line by the C-009
+linking equation. New `Operation.arrival_batch_index` (default 1 = unchanged behavior; suite still 87/87
+on the IS2 checks before the IS3 additions).
+**Held-out test (pre-registered a9bb8a7, run once), 6 of 6 passed:**
+- H1 one worker, 4 cases x 2,000,000 orders: all within +/-5% by TOST (largest difference 1.0%, largest p 0.0065).
+- H2 crews of 4 to 8, 36 cases: median error 4.5%, 90th percentile 8.1%; better than ignoring batches in 100% of cases (ignoring: median 78%). b2 alone 20%, b3 alone 15%.
+- H3 8 three-station lines: total time median error 4.9% (ignoring batches: 54%); downstream station waits 19.4% (limit 20%).
+**Run note:** the first run crashed in a reporting line (abs() of a list) after H1; all seeds are fixed, so
+the corrected script reproduced the identical simulations. No rule or case changed.
+**Findings (after the results):** the station right after a wave station is the weak point (errors up to
++103% when the wave station is lightly loaded): the linking equation passes on too much of the batch
+variability. Total time stays accurate because the first station dominates. Candidate fix: a departure
+formula for batch-fed crews. Needs its own derivation and test.
+
 ## C-016 — D13 to D15: cost-based target, full-history sizes, extra spread (Stage B2)
 **Date:** 2026-12-04
 **Change:** `model/compound.py`: critical_ratio (D13), pmf_nb_fft with an independent Panjer (a, b)
