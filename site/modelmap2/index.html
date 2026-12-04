@@ -114,6 +114,7 @@ th{font:600 12.5px var(--display);color:var(--muted)}
     <li><b>New:</b> effective crew size (headcount is not capacity), customers who give up (Erlang A), the station load equation as its own step, the flip point, and a 90% range on every prediction.</li>
     <li><b>Costs of a change</b> are split into one-time cost, years to spread it, and yearly running cost; the budget limits one-time spending.</li>
     <li><b>Symbols cleaned up.</b> The best plan is now A<sup>*</sup> (it shared S<sup>*</sup> with the stock target), mean demand is D̄ (it shared m with margin), and task time is τ (it shared S).</li>
+    <li><b>Orders that come in waves (after IS2).</b> A new input, the wave size I<sub>b</sub>, measured from timestamps; an exact one-worker formula and a crew approximation (4b, C-017), and a rule for the station after a wave station (5b, C-019), found and fixed by a stress test on companies built to break the model.</li>
     <li><b>Every equation now carries a status:</b> proven against simulation, approximation within a tolerance, tested in the benchmark, tested on real data, or still untested.</li>
   </ul></div>
 
@@ -139,10 +140,12 @@ th{font:600 12.5px var(--display);color:var(--muted)}
     <tr><td><span class="tag ap">Approximation</span></td><td>Crew waits with uneven work; unevenness down a line</td><td>Within 12% and 20% tolerances; the formula's own error (5.5% first station, 11.5% later) is built into every range</td></tr>
     <tr><td><span class="tag bm">Benchmark</span></td><td>Profit rate, value of changes, best plan, interactions</td><td>27 of 28 criteria on 80 sealed companies; exact best plan 78 of 80, near-best 80 of 80</td></tr>
     <tr><td><span class="tag bm">Benchmark</span></td><td>90% ranges</td><td>Contained the truth 89% of the time on 80 new companies</td></tr>
+    <tr><td><span class="tag ap">Approximation</span></td><td>Waves: crew formula (4b), station after a wave station (5b)</td><td>4b: one worker within ±5% (exact), crews median 4.5%; 5b: 4 of 5 held-out rules, failed only at very busy wave stations (about 40% high)</td></tr>
+    <tr><td><span class="tag bm">Stress test</span></td><td>The whole model on companies that break its assumptions</td><td>First run 3 of 4 (exposed the 5b defect); replication on 40 new companies 4 of 4, near-best 35 of 40 vs 11 for the rule of thumb; absences remain unmodeled</td></tr>
     <tr><td><span class="tag re">Real data</span></td><td>Stock target; station load and bottleneck; Erlang A with effective crew</td><td>Warehouse 90.6% at a 90% target (pass), 86.3% at 80% (fail, skewed demand); factory bottleneck correct; call center failed 1 of 6 (capacity measurement)</td></tr>
     <tr><td><span class="tag un">Untested</span></td><td>Pick rate from slotting, best crew rule, forecast ceiling</td><td>Derived in Independent Study 1; next to be tested at a real distributor</td></tr>
   </tbody></table></div>
-  <p class="foot">Variables and equations match the Python model that passed 87 of 87 verification checks (November 23, 2026). The full derivations are in the Independent Study 1 Derivation Summaries; every change is recorded in the change journal, C-001 to C-013.</p>
+  <p class="foot">Variables and equations match the Python model that passed 146 of 146 verification checks (December 4, 2026). The full derivations are in the Independent Study 1 Derivation Summaries; every change is recorded in the change journal, C-001 to C-020.</p>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
