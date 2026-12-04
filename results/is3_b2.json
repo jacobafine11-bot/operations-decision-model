@@ -1,0 +1,117 @@
+{
+ "fresh_lookalike_seed_20261205": {
+  "product_weeks": 10390,
+  "oracle_true_cost": 17679.404672031596,
+  "old": {
+   "true_cost": 91393.89256343036,
+   "gap_vs_oracle": 4.169511884527048,
+   "coverage": 0.8622714148219441,
+   "predicted_coverage": null
+  },
+  "v1": {
+   "true_cost": 53340.80696684231,
+   "gap_vs_oracle": 2.017115562224005,
+   "coverage": 0.9532242540904716,
+   "predicted_coverage": 0.9938391665843231
+  },
+  "v2": {
+   "true_cost": 39991.979581890046,
+   "gap_vs_oracle": 1.2620659645376193,
+   "coverage": 0.9661212704523581,
+   "predicted_coverage": 0.9937286121003506
+  },
+  "v3": {
+   "true_cost": 35947.12341053183,
+   "gap_vs_oracle": 1.0332768030022716,
+   "coverage": 0.9739172281039461,
+   "predicted_coverage": 0.9935734819585114
+  },
+  "value_full_fix": {
+   "truth": 55446.76915289853,
+   "model": 51526.452178363565,
+   "rel_err": -0.07070415525428375
+  }
+ },
+ "seen_lookalike_seed_20261204": {
+  "product_weeks": 10126,
+  "oracle_true_cost": 39689.8990895328,
+  "old": {
+   "true_cost": 250440.91455606977,
+   "gap_vs_oracle": 5.309940823762819,
+   "coverage": 0.8620383172032392,
+   "predicted_coverage": null
+  },
+  "v1": {
+   "true_cost": 202338.82855587453,
+   "gap_vs_oracle": 4.0979930208297315,
+   "coverage": 0.9492395812759233,
+   "predicted_coverage": 0.9939480962785445
+  },
+  "v2": {
+   "true_cost": 93293.13038732292,
+   "gap_vs_oracle": 1.350550959499078,
+   "coverage": 0.9651392455066167,
+   "predicted_coverage": 0.993852317737777
+  },
+  "v3": {
+   "true_cost": 90828.83678425473,
+   "gap_vs_oracle": 1.2884622754863218,
+   "coverage": 0.9728421884258345,
+   "predicted_coverage": 0.9936868946337001
+  },
+  "value_full_fix": {
+   "truth": 159612.07777181503,
+   "model": 113960.57062128818,
+   "rel_err": -0.2860153679334422
+  }
+ },
+ "card": [
+  {
+   "id": "L1",
+   "what": "Coverage vs own prediction (points)",
+   "value": -1.9656253854565264,
+   "pass": true
+  },
+  {
+   "id": "L2",
+   "what": "True cost vs oracle",
+   "value": 1.0332768030022716,
+   "pass": false
+  },
+  {
+   "id": "L3",
+   "what": "Value of full fix vs old rule: model vs truth",
+   "value": -0.07070415525428375,
+   "pass": true
+  }
+ ],
+ "passed": 2,
+ "real_year1_reported": {
+  "old": {
+   "coverage": 0.8749620637329287,
+   "predicted_coverage": null,
+   "realized_cost": 595312.1397686537,
+   "avg_stock": 113.01443974123472
+  },
+  "v1": {
+   "coverage": 0.9645395735164923,
+   "predicted_coverage": 0.9937168935583673,
+   "realized_cost": 389576.6155489017,
+   "avg_stock": 193.65743950163724
+  },
+  "v2": {
+   "coverage": 0.9738519287596837,
+   "predicted_coverage": 0.993554019769409,
+   "realized_cost": 377459.634665014,
+   "avg_stock": 265.07053749700503
+  },
+  "v3": {
+   "coverage": 0.9785320661289034,
+   "predicted_coverage": 0.9934168710632487,
+   "realized_cost": 352966.5585089779,
+   "avg_stock": 281.84287197508183
+  },
+  "product_weeks": 62605
+ },
+ "generated_utc": "2026-12-04T02:10:00+00:00"
+}

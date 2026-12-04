@@ -7,6 +7,22 @@ appear here.
 
 ---
 
+## C-016 — D13 to D15: cost-based target, full-history sizes, extra spread (Stage B2)
+**Date:** 2026-12-04
+**Change:** `model/compound.py`: critical_ratio (D13), pmf_nb_fft with an independent Panjer (a, b)
+recursion check (D15); `analysis/is3_pipeline.py` uses full-history sizes (D14). Suite 119/119.
+**Test (pre-registered 3636893, run once), fresh lookalike company (seed 20261205): 2 of 3.**
+L1 coverage 97.4% vs predicted 99.4% (-1.97 points, pass). L3 value of the full fix: model 51,526 vs
+truth 55,447 (-7%, same sign, pass; the Stage B sign error is gone). **L2 FAIL:** true cost 2.03x the
+oracle (Stage B pipeline: 7.7x on the other company; old rule 5.2x here).
+**Each fix's share (fresh company, true cost vs oracle):** old rule 5.17x, D13 3.02x, +D14 2.26x,
++D15 2.03x. The same order held on the seen company.
+**Real company, year 1 (reported, not gated):** realized cost 595,312 (old rule) -> 352,967 (all
+fixes), -41%; coverage 97.9% vs predicted 99.3%.
+**Remaining mechanism:** the predictive distribution treats the forecast rate as known. The oracle knows
+the true weekly rate; forecasting it from data leaves irreducible error at a 99.3% target, where each
+missed point is expensive. Stated as a limit, not tuned further on rehearsal data.
+
 ## C-015 — Stage B results: Olist queue test, forecast selection, PSA, lookalike rehearsal (failed)
 **Date:** 2026-12-04
 **What was run:** Stage B tests (pre-registered 9884d49), each once. docs/is3/STAGE_B_RESULTS.md.

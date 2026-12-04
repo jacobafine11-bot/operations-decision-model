@@ -147,3 +147,60 @@ def newsvendor_compound(lam: float, f, underage_cost: float, overage_cost: float
         expected_shortage=shortage, expected_excess=excess,
         cost_per_cycle=overage_cost * excess + underage_cost * shortage,
         fill_rate=1.0 - shortage / mean if mean > 0 else 1.0)
+
+
+# ---------------------------------------------------------------------------------------------
+# D15: line counts with extra spread (negative binomial), sizes as before.
+# N ~ NegBin with mean m and variance-to-mean ratio phi > 1:  G_N(s) = (1 - (phi - 1)(s - 1))^(-m/(phi - 1)).
+# phi -> 1 recovers Poisson. D = X_1 + ... + X_N has G_D(s) = G_N(G_X(s)); computed by FFT.
+# Independent check: Panjer's (a, b) recursion for the negative binomial, a = q, b = (r - 1) q,
+# with r = m / (phi - 1), q = (phi - 1) / phi, p_0 = (1 - q (1 - f_0)) ^ -r ... see pmf_nb_panjer.
+# ---------------------------------------------------------------------------------------------
+
+def pmf_nb_fft(mean_lines: float, phi: float, f, L: int | None = None) -> np.ndarray:
+    f = _check_inputs(mean_lines, f)
+    if not np.isfinite(phi) or phi < 1:
+        raise ModelError(f"dispersion phi must be >= 1, got {phi}")
+    if phi - 1 < 1e-9:
+        return pmf_fft(mean_lines, f, L)
+    r = mean_lines / (phi - 1)
+    mean = mean_lines * float((np.arange(f.size) * f).sum())
+    var_x = float((np.arange(f.size) ** 2 * f).sum())
+    var = mean_lines * var_x + mean_lines * (phi - 1) * float((np.arange(f.size) * f).sum()) ** 2
+    L = L or int(2 ** np.ceil(np.log2(mean + 40 * np.sqrt(var) + 4 * f.size + 64)))
+    for _ in range(8):
+        if L < f.size:
+            L = int(2 ** np.ceil(np.log2(f.size + 1)))
+        g = np.zeros(L); g[: f.size] = f
+        Fx = np.fft.rfft(g)
+        p = np.fft.irfft((1.0 - (phi - 1.0) * (Fx - 1.0)) ** (-r), n=L)
+        p = np.clip(p, 0.0, None)
+        if p[int(0.9 * L):].sum() < 1e-12:
+            return p
+        L *= 2
+    raise ModelError("FFT grid could not be made long enough")
+
+
+def pmf_nb_panjer(mean_lines: float, phi: float, f, kmax: int) -> np.ndarray:
+    """Independent computation: Panjer (a, b, 0) recursion for negative-binomial counts.
+    a = q, b = (r - 1) q, with q = (phi - 1) / phi, r = mean / (phi - 1); f_0 = 0 so p_0 = (1 - q)^r."""
+    f = _check_inputs(mean_lines, f)
+    if phi <= 1:
+        raise ModelError("pmf_nb_panjer needs phi > 1")
+    q, r = (phi - 1) / phi, mean_lines / (phi - 1)
+    a, b = q, (r - 1) * q
+    p = np.zeros(kmax + 1); p[0] = (1 - q) ** r
+    m = f.size - 1
+    for k in range(1, kmax + 1):
+        js = np.arange(1, min(k, m) + 1)
+        p[k] = float(((a + b * js / k) * f[js] * p[k - js]).sum())
+    return p
+
+
+def critical_ratio(price: float, margin: float, hold_rate_per_year: float, periods_per_year: float = 52.0) -> float:
+    """D13: p / (p + h), p = margin x price (lost margin per unit short),
+    h = hold_rate x unit cost / periods (unit cost = (1 - margin) x price)."""
+    if not (0 < margin < 1) or hold_rate_per_year <= 0 or price <= 0:
+        raise ModelError("need 0 < margin < 1, positive holding rate and price")
+    p = margin * price; h = hold_rate_per_year * (1 - margin) * price / periods_per_year
+    return p / (p + h)

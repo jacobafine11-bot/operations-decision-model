@@ -619,6 +619,36 @@ must_raise("E3c: size pmf with mass on 0 units", lambda: CP.pmf_fft(1.0, np.arra
 must_raise("E3c: size pmf not summing to 1", lambda: CP.pmf_fft(1.0, np.array([0.0, 0.7, 0.2])))
 must_raise("E3c: target outside (0, 1)", lambda: CP.quantile(2.0, fh, 1.0))
 
+
+section("IS3 D13-D15: cost-based target and extra spread in line counts",
+        "D15: negative-binomial line counts with Panjer (a, b) recursion as the independent check.")
+for m_, phi_ in [(0.7, 1.8), (4.0, 3.0), (25.0, 1.4)]:
+    pf_ = CP.pmf_nb_fft(m_, phi_, fh)
+    pp_ = CP.pmf_nb_panjer(m_, phi_, fh, pf_.size - 1)
+    err = float(np.abs(pf_ - pp_).max())
+    check(f"L2 NB compound: FFT vs Panjer (a,b) (mean {m_}, phi {phi_})", err < 1e-12, f"max |diff| {err:.1e}")
+    k_ = np.arange(pf_.size); ex = float((np.arange(fh.size) * fh).sum()); ex2 = float((np.arange(fh.size) ** 2 * fh).sum())
+    v_true = m_ * ex2 + m_ * (phi_ - 1) * ex ** 2
+    ev = float((k_ * k_ * pf_).sum() - (k_ * pf_).sum() ** 2)
+    check(f"L2 NB compound variance = m E[X^2] + m (phi-1) E[X]^2 (mean {m_}, phi {phi_})", abs(ev / v_true - 1) < 1e-8, f"{ev:.2f} vs {v_true:.2f}")
+f1_ = np.array([0.0, 1.0])
+for m_, phi_ in [(3.0, 2.0), (12.0, 4.0)]:
+    r_, q_ = m_ / (phi_ - 1), (phi_ - 1) / phi_
+    got = CP.pmf_nb_fft(m_, phi_, f1_)[:200]; want = sp.nbinom.pmf(np.arange(200), r_, 1 - q_)
+    check(f"L1 sizes all 1 -> negative binomial (mean {m_}, phi {phi_})", float(np.abs(got - want).max()) < 1e-12, "matches scipy nbinom")
+check("L1 phi = 1 recovers Poisson compound", float(np.abs(CP.pmf_nb_fft(3.0, 1.0, fh) - CP.pmf_fft(3.0, fh)).max()) < 1e-15, "identical")
+m_, phi_ = 4.0, 2.5
+r_, q_ = m_ / (phi_ - 1), (phi_ - 1) / phi_
+Nn = _rng.negative_binomial(r_, 1 - q_, 400_000)
+Ds = np.bincount(np.repeat(np.arange(Nn.size), Nn), weights=_rng.choice(_sizes, Nn.sum()), minlength=Nn.size)
+cdf_ = np.cumsum(CP.pmf_nb_fft(m_, phi_, fh)); S_ = int(np.searchsorted(cdf_, 0.95))
+mc = float((Ds <= S_).mean()); se = np.sqrt(cdf_[S_] * (1 - cdf_[S_]) / Nn.size)
+check("L3 NB compound P(D <= S) vs 400,000 simulated weeks", abs(mc - cdf_[S_]) < 4 * se, f"exact {cdf_[S_]:.4f}, simulated {mc:.4f}")
+cr_ = CP.critical_ratio(10.0, 0.4, 0.25)
+check("L1 D13 critical ratio = 0.4/(0.4 + 0.25 x 0.6 / 52)", abs(cr_ - 0.4 / (0.4 + 0.25 * 0.6 / 52)) < 1e-15, f"{cr_:.6f}")
+must_raise("D15: phi below 1", lambda: CP.pmf_nb_fft(2.0, 0.5, fh))
+must_raise("D13: margin outside (0, 1)", lambda: CP.critical_ratio(10.0, 1.2, 0.25))
+
 # =====================================================================
 # Report + run record
 # =====================================================================

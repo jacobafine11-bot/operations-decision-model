@@ -1,0 +1,35 @@
+{
+ "product_weeks": 10126,
+ "products": 387,
+ "card": [
+  {
+   "id": "R1",
+   "what": "Realized coverage at 0.90",
+   "value": 0.8226348015010864,
+   "pass": false
+  },
+  {
+   "id": "R2",
+   "what": "True cost of pipeline vs oracle at the true cost-optimal level",
+   "value": 7.675687248324749,
+   "pass": false
+  },
+  {
+   "id": "R3",
+   "what": "Value of switching normal -> compound: model vs truth",
+   "value": -1.069426654293259,
+   "pass": false
+  }
+ ],
+ "passed": 0,
+ "reported": {
+  "cost_gap_vs_oracle_at_same_tau_0.90": 1.0916965750946814,
+  "critical_ratio": 0.9928400954653939,
+  "value_true": -93896.23686228582,
+  "value_model": 6518.901576075863,
+  "true_cost_pipeline": 344337.1514183557,
+  "true_cost_oracle_costopt": 39689.89908953279,
+  "true_cost_normal_rule": 250440.91455606988
+ },
+ "generated_utc": "2026-12-04T02:06:19+00:00"
+}

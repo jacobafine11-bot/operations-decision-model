@@ -1,0 +1,49 @@
+{
+ "log": {
+  "orders_total": 99441,
+  "delivered": 96478,
+  "both_times_present": 96462,
+  "single_seller": 95187,
+  "removed_H_le_0": 1317,
+  "removed_H_gt_1440": 6,
+  "orders_used": 93864,
+  "sellers_scored": 161
+ },
+ "O1": {
+  "median_spearman": 0.10354789037531183,
+  "share_positive": 0.7018633540372671,
+  "p": 1.7152313345846474e-10,
+  "n": 161,
+  "pass": true
+ },
+ "O2": {
+  "T1": 0.9409111306114436,
+  "T2": 1.0,
+  "T3": 1.0232549599810383,
+  "pass": false
+ },
+ "O3": {
+  "median_ratio": 0.9995776652353174,
+  "share_queue_wins": 0.5217391304347826,
+  "test_weeks_capped": 6,
+  "median_fitted_peak_utilization_2017": 0.020000000000000007,
+  "pass": true
+ },
+ "passed": 2,
+ "handling_hours_all_orders": {
+  "p10": 11.742111111111111,
+  "p50": 44.53319444444445,
+  "p90": 144.98966666666666
+ },
+ "handling_hours_scored_sellers": {
+  "p10": 12.347249999999999,
+  "p50": 45.08694444444444,
+  "p90": 138.14794444444445
+ },
+ "seller_median_H_hours": {
+  "p10": 23.505,
+  "p50": 40.60402777777777,
+  "p90": 87.59041666666667
+ },
+ "generated_utc": "2026-12-04T02:02:58+00:00"
+}
