@@ -1,0 +1,5 @@
+Year 2 seal lifted by decision of Jacob Fine, 2026-12-04 02:31 UTC.
+Chosen with the gate status in docs/is3/PREREGISTRATION_STAGE_C.md in view: three rehearsal criteria failed
+(Stage B2 L2 cost gap, Olist O2 queue shape, PSA Q2 months), each recorded with its mechanism (C-015, C-016).
+Backtest rules: PREREGISTRATION_STAGE_C.md (committed e3fde07, B7 clarified e7abb0b). Code: analysis/is3_backtest.py.
+To be run once. No part of the model changes after this.
