@@ -186,7 +186,7 @@
     window.scrollTo(0, 0); typeset(el);
   }
   async function boot() {
-    const order = ["Start", "The research", "Use the model", "How we know it works", "The record"];
+    const order = ["Start", "The research", "Independent Study 3", "Use the model", "How we know it works", "The record"];
     VIEWS.sort((a, b) => order.indexOf(a.group) - order.indexOf(b.group)); VIEWS.forEach((v, i) => (v.key = String(i).padStart(2, "0")));
     let groups = {}; VIEWS.forEach((v) => (groups[v.group] = groups[v.group] || []).push(v));
     $("#railnav").innerHTML = Object.entries(groups).map(([g, vs]) => `<div class="navgroup eyebrow">${esc(g)}</div>` + vs.map((v) => `<a class="nav" href="#${v.id}" data-id="${v.id}"><span class="k">${v.key}</span>${esc(v.title)}</a>`).join("")).join("");

@@ -283,6 +283,7 @@
       "Burke, P. J. (1956). The output of a queuing system. <i>Operations Research, 4</i>(6), 699–704.",
       "Chromy, E., Misuth, T., & Kavacky, M. (2011). Erlang C formula and its use in the call centers. <i>Advances in Electrical and Electronic Engineering, 9</i>(1), 7–13.",
       "de Koster, R. (1994). Performance approximation of pick-to-belt orderpicking systems. <i>European Journal of Operational Research</i>, 558–573. https://doi.org/10.1016/0377-2217(94)90423-5",
+      "Chen, D., Sain, S. L., & Guo, K. (2012). Data mining for the online retail industry: A case study of RFM model-based customer segmentation using data mining. <i>Journal of Database Marketing & Customer Strategy Management, 19</i>(3), 197–208. https://doi.org/10.1057/dbm.2012.17",
       "Dixit, A. K., & Pindyck, R. S. (1994). <i>Investment under uncertainty</i>. Princeton University Press.",
       "González-Horta, F. A., Enríquez-Caldera, R. A., Ramírez-Cortés, J. M., Martínez-Carballido, J., & Buenfil-Alpuche, E. (2011). Mathematical model for the optimal utilization percentile in M/M/1 systems: A contribution about knees in performance curves. In <i>ADAPTIVE 2011</i>.",
       "Harchol-Balter, M. (2013). <i>Performance modeling and design of computer systems: Queueing theory in action</i>. Cambridge University Press. https://doi.org/10.1017/CBO9781139226424",
@@ -304,6 +305,7 @@
       <h2 style="margin-top:0">References</h2>${refs.map((r) => `<p class="ref">${link(r)}</p>`).join("")}
       <p class="small muted">A few entries still need volume and page numbers confirmed against the publisher before the final paper. Goldratt's <i>The Goal</i>, recommended by Prof. Gad Allon, will be cited once the edition is confirmed.</p>
       <h2>Datasets</h2>${table(["Dataset", "What it is", "Used for", "Source"], [
+        ["Online Retail II (Dec 2009 to Dec 2011)", "Every transaction of a UK giftware wholesaler with about 80 staff; 1,067,371 rows", "IS3 case company: year 1 builds the recommendation, year 2 is sealed for the backtest", `<a href="https://archive.ics.uci.edu/dataset/502/online+retail+ii" target="_blank" rel="noopener">UCI Machine Learning Repository</a>, CC BY 4.0`],
         ["Footwear warehouse orders (2023)", "Weekly demand for 140 products; 32,634 order creation times", "Stock-level test; wave-arrival finding", `<a href="https://data.mendeley.com/datasets/pf2w725pw3/1" target="_blank" rel="noopener">Mendeley Data</a>, CC BY 4.0`],
         ["Machining job shop (2012)", "2,567 operations across 225 work orders and 10 machines", "Routing and bottleneck test", `Levy, D. (2014). <a href="https://data.4tu.nl/datasets/12697997" target="_blank" rel="noopener">4TU.ResearchData</a>`],
         ["Anonymous Bank call center (1999)", "417,149 agent-seeking calls", "First blind real-data test", "Technion SEE Center (research use with acknowledgment; not redistributed)"],
