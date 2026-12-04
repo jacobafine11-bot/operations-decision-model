@@ -12,7 +12,7 @@ sys.path.insert(0, str(ROOT / "portal"))
 
 from streamlit.testing.v1 import AppTest  # noqa: E402
 
-PAGES = ["views/home.py", "views/is2.py", "views/workbench.py", "views/mock.py", "views/sim_lab.py",
+PAGES = ["views/home.py", "views/is2.py", "views/is3_data.py", "views/workbench.py", "views/mock.py", "views/sim_lab.py",
          "views/stats_lab.py", "views/benchmark.py", "views/journal.py", "views/real_data.py",
          "views/verification.py", "views/pipeline.py", "views/docs.py"]
 
@@ -36,7 +36,8 @@ def main() -> int:
 
     # Buttons that run real work.
     for page, label, expect in [("views/mock.py", "Run the check", "Model promised"),
-                                ("views/verification.py", "Run all checks now", "checks passed")]:
+                                ("views/verification.py", "Run all checks now", "checks passed"),
+                                ("views/is3_data.py", "Check the year-1 file's hash now", "Match")]:
         at = AppTest.from_file(str(ROOT / "portal" / "app.py"), default_timeout=300)
         at.run()
         at.switch_page(page)

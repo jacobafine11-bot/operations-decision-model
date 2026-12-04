@@ -174,3 +174,20 @@ The commit history on GitHub is the evidence that every pre-registration
 was committed before its results: compare the timestamps of the
 PREREGISTRATION_BANK.md commits with the results commits
 (`git log --date=iso`). A plain-text copy is in docs/GIT_HISTORY.txt.
+
+## Independent Study 3: case company (in progress)
+
+Case company: Online Retail II (UCI), a UK giftware wholesaler with about 80 staff. Year 1
+(Dec 2009 to Nov 2010) builds the recommendation; year 2 is sealed and is not in this repository
+until the go/no-go gate passes and the backtest rules are committed.
+
+```
+data/case/online_retail_ii/   year-1 raw rows (unchanged), manifest with hashes, per-row fates,
+                              derived tables, and the Excel data room
+adapters/online_retail_ii.py  checks the download's hash, applies the seal, writes year 1
+analysis/is3_year1_audit.py   cleaning rules in order, every row's fate, the year-1 audit
+analysis/is3_build_workbook.py  Excel copy that recounts the cleaning log itself
+tests/test_is3_data.py        hash, seal, reconciliation and reproducibility checks
+docs/is3/YEAR1_AUDIT.md       what year 1 showed and what it means for the model
+```
+Portal page: "IS3 data room (case company)".

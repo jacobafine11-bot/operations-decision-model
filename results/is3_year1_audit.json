@@ -1,0 +1,319 @@
+{
+ "raw_rows": 502938,
+ "N1_stockcode_case": {
+  "rows_recoded": 1368,
+  "codes_before": 4622,
+  "codes_after": 4472,
+  "why": "Same product under upper- and lowercase codes; merged for product-level analysis, no rows removed"
+ },
+ "fate_counts": {
+  "kept": 480710,
+  "R6": 9246,
+  "R1": 6544,
+  "R4": 3448,
+  "R2": 2990
+ },
+ "kept_sales_lines": 480710,
+ "reconciles": true,
+ "cleaning_log": [
+  {
+   "rule": "R1 exact duplicate rows",
+   "removed": 6544,
+   "why": "Same invoice line recorded twice; keep first copy"
+  },
+  {
+   "rule": "R2 non-product codes",
+   "removed": 2990,
+   "why": "Postage, fees, manual adjustments, samples, vouchers: not goods demand"
+  },
+  {
+   "rule": "R3 bad-debt adjustments (invoice A...)",
+   "removed": 0,
+   "why": "Accounting entries, not orders"
+  },
+  {
+   "rule": "R4 price <= 0",
+   "removed": 3448,
+   "why": "Free/zero-price lines; negative-qty ones are stock write-offs (kept separately as inventory-event evidence)"
+  },
+  {
+   "rule": "R5 negative quantity on a non-cancellation invoice",
+   "removed": 0,
+   "why": "Adjustments without a C invoice"
+  },
+  {
+   "rule": "R6 cancellation lines (C invoices)",
+   "removed": 9246,
+   "why": "Removed from sales; netted against matched originals below"
+  }
+ ],
+ "cancel_lines": 9246,
+ "cancel_matched_exact": 3099,
+ "cancel_units": 197722,
+ "cancel_units_matched": 163763,
+ "cancel_share_of_units": 0.0351,
+ "missing_customer_id_share_sales_lines": 0.1982,
+ "invoices": 19743,
+ "invoices_by_weekday": {
+  "Mon": 3169,
+  "Tue": 3638,
+  "Wed": 3448,
+  "Thu": 3958,
+  "Fri": 2879,
+  "Sat": 30,
+  "Sun": 2621
+ },
+ "invoices_by_hour": {
+  "7": 47,
+  "8": 430,
+  "9": 1249,
+  "10": 2224,
+  "11": 2464,
+  "12": 3164,
+  "13": 2908,
+  "14": 2555,
+  "15": 2177,
+  "16": 1313,
+  "17": 719,
+  "18": 273,
+  "19": 185,
+  "20": 35
+ },
+ "minute_of_hour_chi2_uniform": null,
+ "minute_of_hour_uniformity": {
+  "chi2": 94.3,
+  "p": 0.002406331659504912,
+  "share_at_00": 0.015,
+  "expected_00": 0.0167
+ },
+ "invoices_sharing_exact_minute": {
+  "minutes_with_1": 17070,
+  "minutes_with_2": 1225,
+  "minutes_with_3plus": 73,
+  "max_in_one_minute": 4
+ },
+ "dispersion_10min_within_hour": {
+  "index_of_dispersion": 1.223,
+  "hours_used": 1585,
+  "note": "1.0 = Poisson-like (orders arriving independently); >>1 = batched"
+ },
+ "interarrival_minutes": {
+  "mean": 8.65,
+  "cv2": 1.369,
+  "n": 18064,
+  "zero_gap_share(same minute)": 0.0696
+ },
+ "consecutive_same_customer_share": 0.0567,
+ "skus_total": 4056,
+ "skus_life_lt_26w": 986,
+ "censoring": {
+  "steady_skus(>=26w life, sold >=80% of weeks)": 1056,
+  "steady_skus_with_2plus_week_zero_run": 453,
+  "zero_runs_found": 602,
+  "stock_writeoff_lines(price0,neg qty)": 2038,
+  "writeoff_descriptions_top": {
+   "(blank)": 1752,
+   "damages": 42,
+   "?": 40,
+   "damaged": 39,
+   "missing": 26,
+   "dotcom": 8,
+   "given away": 7,
+   "smashed": 5,
+   "checked": 5,
+   "mia": 4,
+   "ebay sales": 4,
+   "crushed": 4
+  }
+ },
+ "orders_by_month": {
+  "2009-12": 1666,
+  "2010-01": 1049,
+  "2010-02": 1189,
+  "2010-03": 1647,
+  "2010-04": 1435,
+  "2010-05": 1484,
+  "2010-06": 1612,
+  "2010-07": 1507,
+  "2010-08": 1402,
+  "2010-09": 1789,
+  "2010-10": 2244,
+  "2010-11": 2719
+ },
+ "units_by_month": {
+  "2009-12": 425189,
+  "2010-01": 390408,
+  "2010-02": 381619,
+  "2010-03": 525030,
+  "2010-04": 366057,
+  "2010-05": 395435,
+  "2010-06": 406197,
+  "2010-07": 337548,
+  "2010-08": 471930,
+  "2010-09": 583362,
+  "2010-10": 619493,
+  "2010-11": 724226
+ },
+ "peak_to_trough_month_orders": 2.59,
+ "weekly_orders": {
+  "2009-11-30": 548,
+  "2009-12-07": 525,
+  "2009-12-14": 486,
+  "2009-12-21": 107,
+  "2010-01-04": 200,
+  "2010-01-11": 262,
+  "2010-01-18": 262,
+  "2010-01-25": 325,
+  "2010-02-01": 288,
+  "2010-02-08": 276,
+  "2010-02-15": 311,
+  "2010-02-22": 314,
+  "2010-03-01": 385,
+  "2010-03-08": 300,
+  "2010-03-15": 343,
+  "2010-03-22": 389,
+  "2010-03-29": 307,
+  "2010-04-05": 294,
+  "2010-04-12": 299,
+  "2010-04-19": 383,
+  "2010-04-26": 422,
+  "2010-05-03": 342,
+  "2010-05-10": 363,
+  "2010-05-17": 339,
+  "2010-05-24": 400,
+  "2010-05-31": 276,
+  "2010-06-07": 460,
+  "2010-06-14": 336,
+  "2010-06-21": 323,
+  "2010-06-28": 366,
+  "2010-07-05": 347,
+  "2010-07-12": 350,
+  "2010-07-19": 347,
+  "2010-07-26": 344,
+  "2010-08-02": 313,
+  "2010-08-09": 330,
+  "2010-08-16": 335,
+  "2010-08-23": 333,
+  "2010-08-30": 284,
+  "2010-09-06": 308,
+  "2010-09-13": 389,
+  "2010-09-20": 470,
+  "2010-09-27": 544,
+  "2010-10-04": 519,
+  "2010-10-11": 560,
+  "2010-10-18": 548,
+  "2010-10-25": 472,
+  "2010-11-01": 521,
+  "2010-11-08": 657,
+  "2010-11-15": 633,
+  "2010-11-22": 680,
+  "2010-11-29": 228
+ },
+ "line_qty": {
+  "median": 4.0,
+  "p90": 24.0,
+  "p99": 120.0,
+  "max": 19152
+ },
+ "share_units_from_top1pct_lines": 0.32,
+ "largest_lines": [
+  {
+   "Invoice": "497946",
+   "StockCode": "37410",
+   "Description": "BLACK AND WHITE PAISLEY FLOWER MUG",
+   "Quantity": "19152",
+   "InvoiceDate": "2010-02-15 11:57:00",
+   "cancelled_later": "False"
+  },
+  {
+   "Invoice": "501534",
+   "StockCode": "21099",
+   "Description": "SET/6 STRAWBERRY PAPER CUPS",
+   "Quantity": "12960",
+   "InvoiceDate": "2010-03-17 13:09:00",
+   "cancelled_later": "False"
+  },
+  {
+   "Invoice": "501534",
+   "StockCode": "21091",
+   "Description": "SET/6 WOODLAND PAPER PLATES",
+   "Quantity": "12960",
+   "InvoiceDate": "2010-03-17 13:09:00",
+   "cancelled_later": "False"
+  },
+  {
+   "Invoice": "501534",
+   "StockCode": "21085",
+   "Description": "SET/6 WOODLAND PAPER CUPS",
+   "Quantity": "12744",
+   "InvoiceDate": "2010-03-17 13:09:00",
+   "cancelled_later": "False"
+  },
+  {
+   "Invoice": "501534",
+   "StockCode": "21092",
+   "Description": "SET/6 STRAWBERRY PAPER PLATES",
+   "Quantity": "12480",
+   "InvoiceDate": "2010-03-17 13:09:00",
+   "cancelled_later": "False"
+  },
+  {
+   "Invoice": "502269",
+   "StockCode": "21984",
+   "Description": "PACK OF 12 PINK PAISLEY TISSUES ",
+   "Quantity": "10000",
+   "InvoiceDate": "2010-03-23 15:36:00",
+   "cancelled_later": "False"
+  },
+  {
+   "Invoice": "502269",
+   "StockCode": "21982",
+   "Description": "PACK OF 12 SUKI TISSUES ",
+   "Quantity": "10000",
+   "InvoiceDate": "2010-03-23 15:36:00",
+   "cancelled_later": "False"
+  },
+  {
+   "Invoice": "502269",
+   "StockCode": "21980",
+   "Description": "PACK OF 12 RED SPOTTY TISSUES ",
+   "Quantity": "10000",
+   "InvoiceDate": "2010-03-23 15:36:00",
+   "cancelled_later": "False"
+  }
+ ],
+ "pareto": {
+  "top20pct_skus_share_units": 0.782,
+  "top1pct_skus_share_units": 0.182
+ },
+ "demand_classes_SBC": {
+  "smooth": 167,
+  "erratic": 995,
+  "intermittent": 319,
+  "lumpy": 1589
+ },
+ "weekly_demand_skewness_median": 2.78,
+ "source": {
+  "source_sha256": "bcbe73b35f5b7babf197fb0cb983a11f5d9ff929078d4aa53d171b1f2df2e980",
+  "sheets": {
+   "Year 2009-2010": {
+    "rows": 525461,
+    "first": "2009-12-01 07:45:00",
+    "last": "2010-12-09 20:01:00",
+    "rows_on_or_after_seal": 22523
+   },
+   "Year 2010-2011": {
+    "rows": 541910,
+    "first": "2010-12-01 08:26:00",
+    "last": "2011-12-09 12:50:00",
+    "rows_on_or_after_seal": 541910
+   }
+  },
+  "total_rows": 1067371,
+  "year1_rows": 502938,
+  "sealed_rows": 564433,
+  "seal": "2010-12-01",
+  "year1_file": "year1_raw.csv.gz",
+  "year1_sha256": "28caa6c707516e65917b6ec4f01d736079a2c5cd0dd5656a8a26ddbbe498f030"
+ }
+}

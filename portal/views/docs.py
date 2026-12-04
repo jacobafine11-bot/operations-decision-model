@@ -18,6 +18,8 @@ DOCS = {
     "Pre-registration (round 2)": ("docs/PREREGISTRATION_REAL2.md", "Warehouse and factory: rules first"),
     "Round 2 report": ("docs/REAL2_REPORT.md", "Real warehouse and factory results"),
     "Public data sources": ("data/public/README.md", "Datasets included and not included"),
+    "IS3 case company source record": ("data/case/online_retail_ii/SOURCE.md", "Online Retail II: source, license, hashes, seal"),
+    "IS3 year-1 audit": ("docs/is3/YEAR1_AUDIT.md", "What year 1 showed, and what it means for the model"),
     "Commit history": ("docs/GIT_HISTORY.txt", "Plain-text copy of the git log"),
 }
 name = st.selectbox("Document", list(DOCS), format_func=lambda k: f"{k}: {DOCS[k][1]}")

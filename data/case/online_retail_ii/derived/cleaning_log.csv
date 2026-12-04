@@ -1,0 +1,7 @@
+rule,removed,why
+R1 exact duplicate rows,6544,Same invoice line recorded twice; keep first copy
+R2 non-product codes,2990,"Postage, fees, manual adjustments, samples, vouchers: not goods demand"
+R3 bad-debt adjustments (invoice A...),0,"Accounting entries, not orders"
+R4 price <= 0,3448,Free/zero-price lines; negative-qty ones are stock write-offs (kept separately as inventory-event evidence)
+R5 negative quantity on a non-cancellation invoice,0,Adjustments without a C invoice
+R6 cancellation lines (C invoices),9246,Removed from sales; netted against matched originals below
