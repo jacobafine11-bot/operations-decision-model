@@ -1,0 +1,461 @@
+{
+ "t4_monthly_orders": [
+  {
+   "month": "2010-09",
+   "actual_orders": 1789,
+   "F0": 1431.4285714285713,
+   "F1": 1373.5714285714284,
+   "F0_err": -0.19987223508743912,
+   "F1_err": -0.232212728579414
+  },
+  {
+   "month": "2010-10",
+   "actual_orders": 2244,
+   "F0": 1479.1428571428573,
+   "F1": 1419.357142857143,
+   "F0_err": -0.34084542908072313,
+   "F1_err": -0.36748790425261013
+  },
+  {
+   "month": "2010-11",
+   "actual_orders": 2491,
+   "F0": 1431.4285714285713,
+   "F1": 1373.5714285714284,
+   "F0_err": -0.42535986694958994,
+   "F1_err": -0.4485863393932443
+  }
+ ],
+ "inventory": {
+  "lost_sales_sweep": [
+   {
+    "lost_share_of_margin": 0.1,
+    "critical_ratio": 0.9327354260089687,
+    "model_value_per_year": 47662.833702965145
+   },
+   {
+    "lost_share_of_margin": 0.25,
+    "critical_ratio": 0.9719626168224299,
+    "model_value_per_year": 151753.64869963934
+   },
+   {
+    "lost_share_of_margin": 0.5,
+    "critical_ratio": 0.9857819905213271,
+    "model_value_per_year": 364348.32981458184
+   },
+   {
+    "lost_share_of_margin": 1.0,
+    "critical_ratio": 0.9928400954653939,
+    "model_value_per_year": 816631.540999136
+   }
+  ],
+  "product_weeks": 62605,
+  "weeks": 30,
+  "sweep": [
+   {
+    "hold_rate": 0.15,
+    "margin": 0.2,
+    "model_value_per_year": 380530.6319727349
+   },
+   {
+    "hold_rate": 0.15,
+    "margin": 0.4,
+    "model_value_per_year": 859771.5153668941
+   },
+   {
+    "hold_rate": 0.15,
+    "margin": 0.5,
+    "model_value_per_year": 1105417.2133484555
+   },
+   {
+    "hold_rate": 0.25,
+    "margin": 0.2,
+    "model_value_per_year": 340640.54598839744
+   },
+   {
+    "hold_rate": 0.25,
+    "margin": 0.4,
+    "model_value_per_year": 816631.540999136
+   },
+   {
+    "hold_rate": 0.25,
+    "margin": 0.5,
+    "model_value_per_year": 1065148.894706603
+   },
+   {
+    "hold_rate": 0.4,
+    "margin": 0.2,
+    "model_value_per_year": 297508.4376905306
+   },
+   {
+    "hold_rate": 0.4,
+    "margin": 0.4,
+    "model_value_per_year": 761061.2639454697
+   },
+   {
+    "hold_rate": 0.4,
+    "margin": 0.5,
+    "model_value_per_year": 1012475.078439748
+   }
+  ],
+  "base_value_per_year": 816631.540999136,
+  "t4_practice_by_month": [
+   {
+    "month": "2010-05",
+    "coverage": 0.9818335843373494,
+    "predicted": 0.9934889929464893,
+    "pairs": 10624
+   },
+   {
+    "month": "2010-06",
+    "coverage": 0.9818560745372074,
+    "predicted": 0.993450940696875,
+    "pairs": 8157
+   },
+   {
+    "month": "2010-07",
+    "coverage": 0.9807288449660284,
+    "predicted": 0.9934894537028574,
+    "pairs": 8095
+   },
+   {
+    "month": "2010-08",
+    "coverage": 0.9780143941634625,
+    "predicted": 0.993468539533246,
+    "pairs": 10143
+   },
+   {
+    "month": "2010-09",
+    "coverage": 0.9636161815490873,
+    "predicted": 0.9934289455320949,
+    "pairs": 8108
+   },
+   {
+    "month": "2010-10",
+    "coverage": 0.9737739621310126,
+    "predicted": 0.9933422131756043,
+    "pairs": 8503
+   },
+   {
+    "month": "2010-11",
+    "coverage": 0.9881894150417827,
+    "predicted": 0.9932364986484727,
+    "pairs": 8975
+   }
+  ]
+ },
+ "flow": {
+  "peak_orders_per_hour": 22.0,
+  "sweep": [
+   {
+    "service_min": 5,
+    "crew": 3,
+    "waiting_cost_per_order_hour": 1.0,
+    "wait_order_hours_per_year": 34.5860821207423,
+    "reslot_fast_movers": 15259.10747507132,
+    "reslot_fast_movers_crew_after": 2,
+    "pick_to_light": 957.5045342625381,
+    "pick_to_light_crew_after": 2,
+    "add_picker": -15970.649211977514,
+    "temp_picker_sep_nov": -4781.125848226355
+   },
+   {
+    "service_min": 5,
+    "crew": 3,
+    "waiting_cost_per_order_hour": 5.0,
+    "wait_order_hours_per_year": 34.5860821207423,
+    "reslot_fast_movers": 14695.537375356595,
+    "reslot_fast_movers_crew_after": 2,
+    "pick_to_light": 787.522671312694,
+    "pick_to_light_crew_after": 2,
+    "add_picker": -15853.246059887566,
+    "temp_picker_sep_nov": -4705.629241131772
+   },
+   {
+    "service_min": 5,
+    "crew": 3,
+    "waiting_cost_per_order_hour": 20.0,
+    "wait_order_hours_per_year": 34.5860821207423,
+    "reslot_fast_movers": 12582.149501426378,
+    "reslot_fast_movers_crew_after": 2,
+    "pick_to_light": 150.0906852507742,
+    "pick_to_light_crew_after": 2,
+    "add_picker": -15412.984239550264,
+    "temp_picker_sep_nov": -4422.516964527088
+   },
+   {
+    "service_min": 10,
+    "crew": 5,
+    "waiting_cost_per_order_hour": 1.0,
+    "wait_order_hours_per_year": 34.66495209774972,
+    "reslot_fast_movers": 15353.320144775047,
+    "reslot_fast_movers_crew_after": 4,
+    "pick_to_light": 1009.0948679526227,
+    "pick_to_light_crew_after": 4,
+    "add_picker": -15973.85663770287,
+    "temp_picker_sep_nov": -4779.903425350338
+   },
+   {
+    "service_min": 10,
+    "crew": 5,
+    "waiting_cost_per_order_hour": 5.0,
+    "wait_order_hours_per_year": 34.66495209774972,
+    "reslot_fast_movers": 15166.600723875234,
+    "reslot_fast_movers_crew_after": 4,
+    "pick_to_light": 1045.4743397631173,
+    "pick_to_light_crew_after": 4,
+    "add_picker": -15869.283188514344,
+    "temp_picker_sep_nov": -4699.517126751687
+   },
+   {
+    "service_min": 10,
+    "crew": 5,
+    "waiting_cost_per_order_hour": 20.0,
+    "wait_order_hours_per_year": 34.66495209774972,
+    "reslot_fast_movers": 14466.402895500936,
+    "reslot_fast_movers_crew_after": 4,
+    "pick_to_light": 1181.8973590524693,
+    "pick_to_light_crew_after": 4,
+    "add_picker": -15477.132754057377,
+    "temp_picker_sep_nov": -4398.068507006748
+   },
+   {
+    "service_min": 15,
+    "crew": 7,
+    "waiting_cost_per_order_hour": 1.0,
+    "wait_order_hours_per_year": 31.610952854332965,
+    "reslot_fast_movers": 15383.612205768486,
+    "reslot_fast_movers_crew_after": 6,
+    "pick_to_light": 16985.904878414112,
+    "pick_to_light_crew_after": 5,
+    "add_picker": -15978.268076314424,
+    "temp_picker_sep_nov": -4781.537093509263
+   },
+   {
+    "service_min": 15,
+    "crew": 7,
+    "waiting_cost_per_order_hour": 5.0,
+    "wait_order_hours_per_year": 31.610952854332965,
+    "reslot_fast_movers": 15318.061028842429,
+    "reslot_fast_movers_crew_after": 6,
+    "pick_to_light": 16929.524392070554,
+    "pick_to_light_crew_after": 5,
+    "add_picker": -15891.34038157212,
+    "temp_picker_sep_nov": -4707.685467546316
+   },
+   {
+    "service_min": 15,
+    "crew": 7,
+    "waiting_cost_per_order_hour": 20.0,
+    "wait_order_hours_per_year": 31.610952854332965,
+    "reslot_fast_movers": 15072.244115369715,
+    "reslot_fast_movers_crew_after": 6,
+    "pick_to_light": 16718.09756828221,
+    "pick_to_light_crew_after": 5,
+    "add_picker": -15565.36152628848,
+    "temp_picker_sep_nov": -4430.741870185267
+   },
+   {
+    "service_min": 20,
+    "crew": 9,
+    "waiting_cost_per_order_hour": 1.0,
+    "wait_order_hours_per_year": 28.96471201676832,
+    "reslot_fast_movers": 15396.610940273758,
+    "reslot_fast_movers_crew_after": 8,
+    "pick_to_light": 17009.18638588141,
+    "pick_to_light_crew_after": 7,
+    "add_picker": -15981.537394580215,
+    "temp_picker_sep_nov": -4783.3656925628275
+   },
+   {
+    "service_min": 20,
+    "crew": 9,
+    "waiting_cost_per_order_hour": 5.0,
+    "wait_order_hours_per_year": 28.96471201676832,
+    "reslot_fast_movers": 15383.054701368788,
+    "reslot_fast_movers_crew_after": 8,
+    "pick_to_light": 17045.931929407052,
+    "pick_to_light_crew_after": 7,
+    "add_picker": -15907.686972901076,
+    "temp_picker_sep_nov": -4716.8284628141355
+   },
+   {
+    "service_min": 20,
+    "crew": 9,
+    "waiting_cost_per_order_hour": 20.0,
+    "wait_order_hours_per_year": 28.96471201676832,
+    "reslot_fast_movers": 15332.218805475153,
+    "reslot_fast_movers_crew_after": 8,
+    "pick_to_light": 17183.727717628204,
+    "pick_to_light_crew_after": 7,
+    "add_picker": -15630.747891604304,
+    "temp_picker_sep_nov": -4467.313851256542
+   },
+   {
+    "service_min": 30,
+    "crew": 13,
+    "waiting_cost_per_order_hour": 1.0,
+    "wait_order_hours_per_year": 25.257827575699068,
+    "reslot_fast_movers": 15406.945548417074,
+    "reslot_fast_movers_crew_after": 12,
+    "pick_to_light": 33009.62567373108,
+    "pick_to_light_crew_after": 10,
+    "add_picker": -15985.696130316423,
+    "temp_picker_sep_nov": -4786.343775398983
+   },
+   {
+    "service_min": 30,
+    "crew": 13,
+    "waiting_cost_per_order_hour": 5.0,
+    "wait_order_hours_per_year": 25.257827575699068,
+    "reslot_fast_movers": 15434.72774208537,
+    "reslot_fast_movers_crew_after": 12,
+    "pick_to_light": 33048.12836865542,
+    "pick_to_light_crew_after": 10,
+    "add_picker": -15928.480651582115,
+    "temp_picker_sep_nov": -4731.718876994914
+   },
+   {
+    "service_min": 30,
+    "crew": 13,
+    "waiting_cost_per_order_hour": 20.0,
+    "wait_order_hours_per_year": 25.257827575699068,
+    "reslot_fast_movers": 15538.910968341477,
+    "reslot_fast_movers_crew_after": 12,
+    "pick_to_light": 33192.5134746217,
+    "pick_to_light_crew_after": 10,
+    "add_picker": -15713.92260632846,
+    "temp_picker_sep_nov": -4526.8755079796565
+   }
+  ]
+ },
+ "ranked_base_case": [
+  {
+   "change": "Inventory: compound pipeline (F2 + D11 + D13-D15) instead of the normal rule",
+   "value_per_year": 816631.540999136
+  },
+  {
+   "change": "reslot_fast_movers",
+   "value_per_year": 15166.600723875234
+  },
+  {
+   "change": "pick_to_light",
+   "value_per_year": 1045.4743397631173
+  },
+  {
+   "change": "temp_picker_sep_nov",
+   "value_per_year": -4699.517126751687
+  },
+  {
+   "change": "add_picker",
+   "value_per_year": -15869.283188514344
+  }
+ ],
+ "flow_any_positive": [
+  {
+   "service_min": 5,
+   "waiting_cost_per_order_hour": 1.0,
+   "crew": 3,
+   "reslot_fast_movers": 15259,
+   "pick_to_light": 958
+  },
+  {
+   "service_min": 5,
+   "waiting_cost_per_order_hour": 5.0,
+   "crew": 3,
+   "reslot_fast_movers": 14696,
+   "pick_to_light": 788
+  },
+  {
+   "service_min": 5,
+   "waiting_cost_per_order_hour": 20.0,
+   "crew": 3,
+   "reslot_fast_movers": 12582,
+   "pick_to_light": 150
+  },
+  {
+   "service_min": 10,
+   "waiting_cost_per_order_hour": 1.0,
+   "crew": 5,
+   "reslot_fast_movers": 15353,
+   "pick_to_light": 1009
+  },
+  {
+   "service_min": 10,
+   "waiting_cost_per_order_hour": 5.0,
+   "crew": 5,
+   "reslot_fast_movers": 15167,
+   "pick_to_light": 1045
+  },
+  {
+   "service_min": 10,
+   "waiting_cost_per_order_hour": 20.0,
+   "crew": 5,
+   "reslot_fast_movers": 14466,
+   "pick_to_light": 1182
+  },
+  {
+   "service_min": 15,
+   "waiting_cost_per_order_hour": 1.0,
+   "crew": 7,
+   "reslot_fast_movers": 15384,
+   "pick_to_light": 16986
+  },
+  {
+   "service_min": 15,
+   "waiting_cost_per_order_hour": 5.0,
+   "crew": 7,
+   "reslot_fast_movers": 15318,
+   "pick_to_light": 16930
+  },
+  {
+   "service_min": 15,
+   "waiting_cost_per_order_hour": 20.0,
+   "crew": 7,
+   "reslot_fast_movers": 15072,
+   "pick_to_light": 16718
+  },
+  {
+   "service_min": 20,
+   "waiting_cost_per_order_hour": 1.0,
+   "crew": 9,
+   "reslot_fast_movers": 15397,
+   "pick_to_light": 17009
+  },
+  {
+   "service_min": 20,
+   "waiting_cost_per_order_hour": 5.0,
+   "crew": 9,
+   "reslot_fast_movers": 15383,
+   "pick_to_light": 17046
+  },
+  {
+   "service_min": 20,
+   "waiting_cost_per_order_hour": 20.0,
+   "crew": 9,
+   "reslot_fast_movers": 15332,
+   "pick_to_light": 17184
+  },
+  {
+   "service_min": 30,
+   "waiting_cost_per_order_hour": 1.0,
+   "crew": 13,
+   "reslot_fast_movers": 15407,
+   "pick_to_light": 33010
+  },
+  {
+   "service_min": 30,
+   "waiting_cost_per_order_hour": 5.0,
+   "crew": 13,
+   "reslot_fast_movers": 15435,
+   "pick_to_light": 33048
+  },
+  {
+   "service_min": 30,
+   "waiting_cost_per_order_hour": 20.0,
+   "crew": 13,
+   "reslot_fast_movers": 15539,
+   "pick_to_light": 33193
+  }
+ ],
+ "generated_utc": "2026-12-04T02:20:00+00:00"
+}
