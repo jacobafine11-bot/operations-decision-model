@@ -685,6 +685,30 @@ m_ = len(w_[0]) // BATCHES; bm_ = np.array([w_[0][i * m_:(i + 1) * m_].mean() fo
 approx_check("Crew of 4 with batch arrivals (C-017 crew approximation)", pt_, D.Estimate(float(bm_.mean()), float(D.t975(BATCHES - 1) * bm_.std(ddof=1) / math.sqrt(BATCHES))), 0.15, "held-out median 4.5%")
 must_raise("C-017: batch SCV needs 0 < rho < 1", lambda: BA.batch_arrival_scv(3.0, 1.2))
 
+section("C-018: the stress simulator, checked before it is used as truth",
+        "simulation/stress.py builds the stress benchmark's companies. Each mechanic is checked against a known answer.")
+from stress import stress_orders as _so, arrivals as _arr
+w_, _, _ = _sl(24.0, [_SS("s", 10.0, 3, 1.0)], 3_000_000, 801, return_raw=True)
+m_ = len(w_[0]) // BATCHES; bm_ = np.array([w_[0][i * m_:(i + 1) * m_].mean() for i in range(BATCHES)])
+equiv_check("Stress simulator with nothing broken = Erlang C (M/M/3, rho 0.8)", M.mmc(24.0, 10.0, 3).Wq,
+            D.Estimate(float(bm_.mean()), float(D.t975(BATCHES - 1) * bm_.std(ddof=1) / math.sqrt(BATCHES))))
+_o = _so(20.0, [_SS("s", 30.0, 1)], 120_000, 802, process="batch", batch_kind="geometric", batch_mean=4.0)
+_t = (_o["arrived_at"] - _o["arrived_at"].min()).dt.total_seconds().to_numpy() / 3600.0
+_I = BA.batch_index(BA.batches_from_timestamps(_t))
+check("Wave size measured from exported millisecond timestamps = theory (geometric mean 4: I = 2m - 1 = 7)", abs(_I / 7.0 - 1) < 0.03, f"{_I:.3f}")
+_a = _arr(np.random.default_rng(803), 30.0, 300_000, "rush", rush_amp=0.4)
+_rate = len(_a) / _a[-1]
+_odd = np.mean(np.floor(_a) % 2 == 0)
+check("Rush hours keep the daily average rate (30/hr within 1%)", abs(_rate / 30.0 - 1) < 0.01, f"{_rate:.2f}/hr")
+check("Rush hours put 70% of orders in peak hours at amplitude 0.4", abs(_odd - 0.7) < 0.01, f"{_odd:.3f}")
+_w0 = _sl(16.0, [_SS("s", 10.0, 2)], 200_000, 804)[0][0]
+_w1 = _sl(16.0, [_SS("s", 10.0, 2)], 200_000, 804, p_absent=0.05)[0][0]
+check("Absences lengthen the wait (same seed)", _w1 > _w0, f"{_w0*60:.2f} -> {_w1*60:.2f} min")
+_lg = np.random.default_rng(805)
+from stress import work_times as _wt
+_x = _wt(_lg, 10.0, 0.8, 2_000_000, "lognormal")
+check("Lognormal work times keep the stated mean and cv", abs(_x.mean() * 10 - 1) < 0.005 and abs(_x.std() / _x.mean() / 0.8 - 1) < 0.01, f"mean {_x.mean()*60:.3f} min, cv {_x.std()/_x.mean():.3f}")
+
 # =====================================================================
 # Report + run record
 # =====================================================================

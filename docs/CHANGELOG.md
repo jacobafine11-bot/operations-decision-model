@@ -7,6 +7,38 @@ appear here.
 
 ---
 
+## C-018 — Stress benchmark: 40 sealed companies that break the model's assumptions
+**Date:** 2026-12-04
+**Triggered by:** the IS2 benchmark's honest limit (C-010): its companies followed the model's own
+assumptions. Pre-registered in docs/PREREGISTRATION_STRESS.md (commit 53a6c13), run once
+(results/stress_sealed.json, 6.1 minutes). Truth from simulation/stress.py (waves, rush hours, lognormal
+work, absences); the model saw only a 30,000-order history through the real pipeline. No model change.
+**Result: 3 of 4 rules passed.**
+- S1 refined model (M1) near-best in 33 of 40 (82.5%, rule >= 80%): PASS, narrowly.
+- S2 M1 vs rule of thumb, McNemar exact: 33 vs 13, discordant 20 vs 0, p = 1.9e-6: PASS.
+- S3 wave companies where M1's time error beats the old model (M0): 11 of 15 (73%, rule >= 75%): FAIL.
+- S4 M1 decisions no worse than M0: 33 vs 30: PASS.
+**By violation (median time error M0 -> M1; near-best M0 / M1 / rule):** random arrivals 1.6% -> 1.6%
+(11/11/7 of 11); rush hours 18.6% -> 18.6% (11/10/4 of 14); lognormal work 23.8% -> 18.6% (18/18/6 of 22);
+waves 48.4% -> 41.0% (8/12/2 of 15); absences 47.9% -> 45.1% (10/12/2 of 17); no absences 9.7% -> 6.3%
+(20/21/11 of 23).
+**Findings (after the results; none of these changed the sealed numbers):**
+1. *C-017 blows up when the wave station is a big, nearly idle crew.* In 4 companies (S48, S50, L45, L50)
+   M1 overpredicted total time by +114% to +65,377%. Mechanism: the effective arrival SCV
+   2Wq/[C/(c mu - lambda)] - c_s^2 divides by the Erlang C probability C, which is tiny for an idle big
+   crew, so it explodes; at low utilization the linking equation passes almost all of it to the next
+   station. The decisions survived in all 4 (the overprediction pushed toward fixing station 2, which
+   was in fact the problem), but the numbers are absurd. The C-017 held-out grid had wave stations at
+   utilization 0.68 or higher and so never tested this case: a gap in that test's design. Fix: C-019.
+2. *Absences are the largest unmodeled effect.* 17 companies; median time error near 47% for both
+   versions, near-best 12 of 17. The order table does not record who was present, so the model sees full
+   crews. Days with a missing worker run far busier than average (waits are convex in load).
+   Candidate fix: measure present workers per day from overlapping start and finish times (C-020).
+3. *Where nothing is broken the model is still exact:* random-arrival companies 1.6% median error,
+   11 of 11 near-best. On waves without absences C-017 cut the median error from 23.6% to 7.9%.
+
+---
+
 ## C-017 — Batch (wave) arrivals: exact one-worker formula, crew approximation, lines
 **Date:** 2026-12-04
 **Triggered by:** C-013 (the IS2 warehouse created 32,634 orders in 768 distinct minutes, up to 594 at

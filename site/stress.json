@@ -1,0 +1,185 @@
+{
+ "prereg_commit": "53a6c13",
+ "code_revision": "53a6c13",
+ "n": 40,
+ "refused": 0,
+ "n_clean": 4,
+ "m0_near": 30,
+ "m1_near": 33,
+ "rule_near": 13,
+ "wave_err_m0": 0.48407630000653656,
+ "wave_err_m1": 0.4096927730286887,
+ "hypotheses": {
+  "S1": {
+   "criterion": "Refined model (M1) picks a near-best plan, all companies",
+   "value": 0.825,
+   "pass_if": ">= 80%",
+   "pass": true
+  },
+  "S2": {
+   "criterion": "M1 beats the rule of thumb on near-best plans (McNemar, paired)",
+   "value": 1.9073486328125e-06,
+   "detail": "33 vs 13; discordant 20 vs 0",
+   "pass_if": "p < 0.05",
+   "pass": true
+  },
+  "S3": {
+   "criterion": "Wave companies: M1's total-time error is smaller than M0's",
+   "value": 0.7333333333333333,
+   "detail": "15 wave companies; median error M0 48.4%, M1 41.0%",
+   "pass_if": ">= 75% of wave companies",
+   "pass": false
+  },
+  "S4": {
+   "criterion": "M1's decisions are no worse than M0's (near-best count)",
+   "value": 3,
+   "detail": "M1 33, M0 30",
+   "pass_if": ">= 0",
+   "pass": true
+  }
+ },
+ "by_violation": {
+  "waves": {
+   "companies": 15,
+   "M0_total_err": 0.48407630000653656,
+   "M0_near_best": 8,
+   "M0_exact": 7,
+   "M1_total_err": 0.4096927730286887,
+   "M1_near_best": 12,
+   "M1_exact": 8,
+   "rule_near_best": 2
+  },
+  "rush hours": {
+   "companies": 14,
+   "M0_total_err": 0.18568676863934935,
+   "M0_near_best": 11,
+   "M0_exact": 9,
+   "M1_total_err": 0.18568316759996056,
+   "M1_near_best": 10,
+   "M1_exact": 8,
+   "rule_near_best": 4
+  },
+  "random arrivals": {
+   "companies": 11,
+   "M0_total_err": 0.01567427496280005,
+   "M0_near_best": 11,
+   "M0_exact": 9,
+   "M1_total_err": 0.01592863410999379,
+   "M1_near_best": 11,
+   "M1_exact": 9,
+   "rule_near_best": 7
+  },
+  "lognormal work": {
+   "companies": 22,
+   "M0_total_err": 0.2380510607541736,
+   "M0_near_best": 18,
+   "M0_exact": 15,
+   "M1_total_err": 0.18568316759996056,
+   "M1_near_best": 18,
+   "M1_exact": 14,
+   "rule_near_best": 6
+  },
+  "absences": {
+   "companies": 17,
+   "M0_total_err": 0.4790884644233303,
+   "M0_near_best": 10,
+   "M0_exact": 7,
+   "M1_total_err": 0.4513155346014712,
+   "M1_near_best": 12,
+   "M1_exact": 7,
+   "rule_near_best": 2
+  },
+  "no absences": {
+   "companies": 23,
+   "M0_total_err": 0.09678735376374858,
+   "M0_near_best": 20,
+   "M0_exact": 18,
+   "M1_total_err": 0.06317891383606189,
+   "M1_near_best": 21,
+   "M1_exact": 18,
+   "rule_near_best": 11
+  }
+ },
+ "findings": [],
+ "c017": {
+  "prereg_commit": "a9bb8a7",
+  "score": "6/6",
+  "H1": [
+   {
+    "lam": 5,
+    "mu": 10,
+    "cv": 1.0,
+    "batches": "fixed 2",
+    "I": 2.0,
+    "theory": 0.2,
+    "sim": 0.20068952196682263,
+    "se": 0.0009727877995242743,
+    "rel": 0.0034476098341131856,
+    "p": 5.308123945352333e-09,
+    "pass_": true
+   },
+   {
+    "lam": 7,
+    "mu": 10,
+    "cv": 0.6,
+    "batches": "geometric 3",
+    "I": 4.9959370000000005,
+    "theory": 0.824656166666667,
+    "sim": 0.816130624365775,
+    "se": 0.005616688191994463,
+    "rel": -0.010338299336744128,
+    "p": 6.546596582545979e-06,
+    "pass_": true
+   },
+   {
+    "lam": 8.5,
+    "mu": 10,
+    "cv": 1.3,
+    "batches": "geometric 2",
+    "I": 2.997092,
+    "theory": 1.4278640000000011,
+    "sim": 1.4277807293566247,
+    "se": 0.026001946176074354,
+    "rel": -5.831832960034866e-05,
+    "p": 0.006472050123377748,
+    "pass_": true
+   },
+   {
+    "lam": 6,
+    "mu": 10,
+    "cv": 0.8,
+    "batches": "mixed 3",
+    "I": 4.333083,
+    "theory": 0.5396353750000001,
+    "sim": 0.5407875478606987,
+    "se": 0.0030004904242465673,
+    "rel": 0.002135095129185194,
+    "p": 2.7740295649636055e-08,
+    "pass_": true
+   }
+  ],
+  "H2": {
+   "median_abs": 0.04476001865386614,
+   "p90_abs": 0.0813440556725265,
+   "beats_none": 1.0,
+   "median_abs_none": 0.7803297327076559,
+   "median_abs_b2": 0.1999825598018894,
+   "median_abs_b3": 0.1473125284406649,
+   "pass": {
+    "H2a": true,
+    "H2b": true,
+    "H2c": true
+   }
+  },
+  "H3": {
+   "median_abs_total": 0.04857682431376914,
+   "median_abs_downstream": 0.19407013945960605,
+   "n_downstream": 16,
+   "median_abs_total_ignoring": 0.5382210471588552,
+   "pass": {
+    "H3a": true,
+    "H3b": true
+   }
+  }
+ }
+}
