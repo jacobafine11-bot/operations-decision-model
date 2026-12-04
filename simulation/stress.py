@@ -93,16 +93,14 @@ def arrivals(rng, lam: float, n_orders: int, process: str = "poisson",
     raise ValueError(process)
 
 
-def stress_line(lam: float, stations: list[StressStation], n_orders: int, seed: int,
+def stress_core(lam: float, stations: list[StressStation], n_orders: int, seed: int,
                 process: str = "poisson", batch_kind: str = "geometric", batch_mean: float = 1.0,
-                rush_amp: float = 0.0, p_absent: float = 0.0, day_hours: float = 8.0,
-                warmup_frac: float = 0.1, return_raw: bool = False):
-    """Mean wait per station and mean time through the line (hours) after the
-    warmup, plus the realized order timestamps at the first station."""
+                rush_amp: float = 0.0, p_absent: float = 0.0, day_hours: float = 8.0):
+    """The simulation itself, in hours: one (arrive, begin, finish) triple of
+    arrays per station, in order-id order."""
     rng = np.random.default_rng(seed)
     arrive = arrivals(rng, lam, n_orders, process, batch_kind, batch_mean, rush_amp)
-    first_arrive = arrive.copy()
-    waits = []
+    out = []
     for st in stations:
         order = np.argsort(arrive, kind="stable")
         work = work_times(rng, st.service_rate, st.cv, n_orders, st.dist)
@@ -113,29 +111,49 @@ def stress_line(lam: float, stations: list[StressStation], n_orders: int, seed: 
             present = np.full(n_days, st.workers)
         begin = np.empty(n_orders)
         finish = np.empty(n_orders)
-        # worker k is available on day d only if k < present[d]
         free = [(0.0, k) for k in range(st.workers)]
         heapq.heapify(free)
         for i in order:
             a = arrive[i]
             while True:
                 t_free, k = heapq.heappop(free)
-                s = a if a > t_free else t_free
-                d = int(s // day_hours)
+                s_ = a if a > t_free else t_free
+                d = int(s_ // day_hours)
                 if k < present[min(d, n_days - 1)]:
                     break
-                # absent that day: worker becomes free at the start of the next day
-                heapq.heappush(free, ((d + 1) * day_hours, k))
-            begin[i] = s
-            finish[i] = s + work[i]
+                heapq.heappush(free, ((d + 1) * day_hours, k))   # absent: back next day
+            begin[i] = s_
+            finish[i] = s_ + work[i]
             heapq.heappush(free, (finish[i], k))
-        waits.append(begin - arrive)
+        out.append((arrive, begin, finish))
         arrive = finish
+    return out
+
+
+def stress_line(lam: float, stations: list[StressStation], n_orders: int, seed: int,
+                warmup_frac: float = 0.1, return_raw: bool = False, **kw):
+    """Mean wait per station and mean time through the line (hours) after the
+    warmup (orders taken in arrival order), plus first-station arrival times."""
+    core = stress_core(lam, stations, n_orders, seed, **kw)
+    first_arrive = core[0][0]
     w0 = int(n_orders * warmup_frac)
-    # average over orders by arrival order, after warmup
     idx = np.argsort(first_arrive, kind="stable")[w0:]
-    station_waits = [float(w[idx].mean()) for w in waits]
-    total = float((arrive - first_arrive)[idx].mean())
+    waits = [b - a for a, b, _ in core]
+    total = core[-1][2] - first_arrive
     if return_raw:
-        return [w[idx] for w in waits], (arrive - first_arrive)[idx], first_arrive
-    return station_waits, total, first_arrive
+        return [w[idx] for w in waits], total[idx], first_arrive
+    return [float(w[idx].mean()) for w in waits], float(total[idx].mean()), first_arrive
+
+
+def stress_orders(lam: float, stations: list[StressStation], n_orders: int, seed: int,
+                  start: str = "2026-09-01 06:00:00", **kw):
+    """Order history in the standard table format (one row per order and
+    station, millisecond timestamps), like eventlog.generate_orders."""
+    import pandas as pd
+    base = pd.Timestamp(start)
+    to_ts = lambda h: base + pd.to_timedelta(np.round(h * 3.6e6), unit="ms")  # noqa: E731
+    ids = np.char.add("SO-", np.char.zfill(np.arange(n_orders).astype(str), 6))
+    core = stress_core(lam, stations, n_orders, seed, **kw)
+    return pd.concat([pd.DataFrame({"order_id": ids, "station": st.name, "arrived_at": to_ts(a),
+                                    "started_at": to_ts(b), "finished_at": to_ts(f)})
+                      for st, (a, b, f) in zip(stations, core)], ignore_index=True)

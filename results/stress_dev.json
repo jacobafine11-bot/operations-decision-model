@@ -1,0 +1,908 @@
+{
+ "set": "dev",
+ "generated_utc": "2026-12-04T02:21:05+00:00",
+ "code_revision": "f777e40",
+ "minutes": 1.0,
+ "rows": [
+  {
+   "band": "S",
+   "idx": 60,
+   "workers": 19,
+   "stations": 4,
+   "lam": 51.941332245295264,
+   "profile": {
+    "process": "batch",
+    "batch_kind": "mixed",
+    "batch_mean": 6.553411118972734,
+    "rush_amp": 0.0,
+    "dist": "gamma",
+    "p_absent": 0.0
+   },
+   "rho_bottleneck": 0.877786777834836,
+   "gate_fatal": false,
+   "batch_index_measured": 11.142,
+   "true_total_h": 1.1242413127497133,
+   "true_waits_h": [
+    0.7697611303267067,
+    0.05071054247653592,
+    0.020568593049296348,
+    0.016070209439221512
+   ],
+   "best_true": "Automate bottleneck",
+   "best_true_value": 29317.529583657524,
+   "plans_true": {
+    "Do nothing": 0.0,
+    "Automate bottleneck": 29317.53,
+    "Hire at bottleneck": 2234.05,
+    "Automate bottleneck + Hire at bottleneck": -976.05
+   },
+   "rule_value": 0.0,
+   "M0": {
+    "pred_total_h": 0.40863524225957953,
+    "pred_waits_h": [
+     0.08491723808912921,
+     0.03486299069327043,
+     0.00916295511258358,
+     0.01146822670718968
+    ],
+    "refused": false,
+    "pick": "Automate bottleneck",
+    "pick_true_value": 29317.529583657524,
+    "pick_true_gross": 33135.974765635845,
+    "pick_promised_gross": 5657.47651844978,
+    "plans_model": {
+     "Automate bottleneck": 1839.03,
+     "Do nothing": 0.0,
+     "Hire at bottleneck": -26447.33,
+     "Automate bottleneck + Hire at bottleneck": -29775.54
+    }
+   },
+   "M1": {
+    "pred_total_h": 1.1228071912913615,
+    "pred_waits_h": [
+     0.7303321269434031,
+     0.08833745370208633,
+     0.021327602616192542,
+     0.014586176372273066
+    ],
+    "refused": false,
+    "pick": "Automate bottleneck",
+    "pick_true_value": 29317.529583657524,
+    "pick_true_gross": 33135.974765635845,
+    "pick_promised_gross": 31070.001334815286,
+    "plans_model": {
+     "Automate bottleneck": 27251.56,
+     "Do nothing": 0.0,
+     "Hire at bottleneck": -20189.16,
+     "Automate bottleneck + Hire at bottleneck": -55831.04
+    }
+   },
+   "seconds": 5.4
+  },
+  {
+   "band": "S",
+   "idx": 61,
+   "workers": 43,
+   "stations": 2,
+   "lam": 129.5308388569405,
+   "profile": {
+    "process": "batch",
+    "batch_kind": "mixed",
+    "batch_mean": 4.11326588829244,
+    "rush_amp": 0.0,
+    "dist": "gamma",
+    "p_absent": 0.0
+   },
+   "rho_bottleneck": 0.9407383753480818,
+   "gate_fatal": false,
+   "batch_index_measured": 6.240266666666668,
+   "true_total_h": 0.6035516719528831,
+   "true_waits_h": [
+    0.3955959364786227,
+    9.234342903377673e-05
+   ],
+   "best_true": "Automate bottleneck + Speed up second station",
+   "best_true_value": 389255.5215935656,
+   "plans_true": {
+    "Do nothing": 0.0,
+    "Automate bottleneck": 357078.97,
+    "Hire at bottleneck": 246208.74,
+    "Speed up second station": 31129.37,
+    "Automate bottleneck + Hire at bottleneck": 280829.25,
+    "Automate bottleneck + Speed up second station": 389255.52,
+    "Hire at bottleneck + Speed up second station": 277693.14,
+    "Automate bottleneck + Hire at bottleneck + Speed up second station": 314546.0
+   },
+   "rule_value": 0.0,
+   "M0": {
+    "pred_total_h": 0.3568423155841527,
+    "pred_waits_h": [
+     0.14935049970419606,
+     1.3934704031386757e-05
+    ],
+    "refused": false,
+    "pick": "Automate bottleneck + Speed up second station",
+    "pick_true_value": 389255.5215935656,
+    "pick_true_gross": 403353.0047207363,
+    "pick_promised_gross": 163122.37411071215,
+    "plans_model": {
+     "Automate bottleneck + Speed up second station": 149024.89,
+     "Automate bottleneck": 117802.12,
+     "Automate bottleneck + Hire at bottleneck + Speed up second station": 60374.96,
+     "Hire at bottleneck + Speed up second station": 53583.2,
+     "Speed up second station": 31223.44,
+     "Automate bottleneck + Hire at bottleneck": 29152.45,
+     "Hire at bottleneck": 22360.31,
+     "Do nothing": 0.0
+    }
+   },
+   "M1": {
+    "pred_total_h": 0.7267095184125832,
+    "pred_waits_h": [
+     0.5192114830548727,
+     2.0154181785253582e-05
+    ],
+    "refused": false,
+    "pick": "Automate bottleneck + Speed up second station",
+    "pick_true_value": 389255.5215935656,
+    "pick_true_gross": 403353.0047207363,
+    "pick_promised_gross": 451243.47553311085,
+    "plans_model": {
+     "Automate bottleneck + Speed up second station": 437145.99,
+     "Automate bottleneck": 405865.97,
+     "Automate bottleneck + Hire at bottleneck + Speed up second station": 362718.81,
+     "Automate bottleneck + Hire at bottleneck": 331369.04,
+     "Hire at bottleneck + Speed up second station": 323522.83,
+     "Hire at bottleneck": 292265.08,
+     "Speed up second station": 31228.68,
+     "Do nothing": 0.0
+    }
+   },
+   "seconds": 5.0
+  },
+  {
+   "band": "S",
+   "idx": 62,
+   "workers": 53,
+   "stations": 6,
+   "lam": 186.00490456344377,
+   "profile": {
+    "process": "rush",
+    "batch_kind": "mixed",
+    "batch_mean": 1.0,
+    "rush_amp": 0.21186123517134098,
+    "dist": "gamma",
+    "p_absent": 0.0
+   },
+   "rho_bottleneck": 0.8764292529359192,
+   "gate_fatal": false,
+   "batch_index_measured": 1.0000666666666667,
+   "true_total_h": 0.22821918951981557,
+   "true_waits_h": [
+    7.705456130977555e-07,
+    0.0007689665016016479,
+    0.05799947349192687,
+    0.013450251662247824,
+    5.803476652058117e-06,
+    0.002007314317941992
+   ],
+   "best_true": "Automate bottleneck + Hire at second station",
+   "best_true_value": 1055846.350066903,
+   "plans_true": {
+    "Do nothing": 0.0,
+    "Process change at bottleneck": 116418.27,
+    "Automate bottleneck": 443415.92,
+    "Hire at bottleneck": 3063.12,
+    "Hire at second station": 510933.82,
+    "Hire at bottleneck + Process change at bottleneck": 67218.55,
+    "Hire at second station + Process change at bottleneck": 674704.07,
+    "Automate bottleneck + Hire at bottleneck": 329317.59,
+    "Automate bottleneck + Hire at second station": 1055846.35,
+    "Hire at bottleneck + Hire at second station": 580852.91,
+    "Hire at bottleneck + Hire at second station + Process change at bottleneck": 663610.15,
+    "Automate bottleneck + Hire at bottleneck + Hire at second station": 941576.21
+   },
+   "rule_value": 116418.26612747865,
+   "M0": {
+    "pred_total_h": 0.19716427489205807,
+    "pred_waits_h": [
+     7.37706641303117e-08,
+     0.0006502937012048445,
+     0.032995585128086494,
+     0.007431247905470455,
+     1.9214381680759717e-05,
+     0.0022132882086553186
+    ],
+    "refused": false,
+    "pick": "Automate bottleneck + Hire at second station",
+    "pick_true_value": 1055846.350066903,
+    "pick_true_gross": 1348022.1034441097,
+    "pick_promised_gross": 1000704.904634095,
+    "plans_model": {
+     "Automate bottleneck + Hire at second station": 708529.15,
+     "Automate bottleneck + Hire at bottleneck + Hire at second station": 593964.51,
+     "Hire at second station + Process change at bottleneck": 423670.97,
+     "Automate bottleneck": 368489.82,
+     "Hire at bottleneck + Hire at second station + Process change at bottleneck": 347876.53,
+     "Hire at second station": 344273.7,
+     "Hire at bottleneck + Hire at second station": 296399.43,
+     "Automate bottleneck + Hire at bottleneck": 253890.17,
+     "Process change at bottleneck": 81308.29,
+     "Hire at bottleneck + Process change at bottleneck": 7075.54,
+     "Do nothing": 0.0,
+     "Hire at bottleneck": -45120.49
+    }
+   },
+   "M1": {
+    "pred_total_h": 0.20502339842492828,
+    "pred_waits_h": [
+     1.0864938937831045e-07,
+     0.0008379163326427513,
+     0.039960772760058334,
+     0.008075179393385855,
+     1.9523935154911386e-05,
+     0.002275325558000983
+    ],
+    "refused": false,
+    "pick": "Automate bottleneck + Hire at second station",
+    "pick_true_value": 1055846.350066903,
+    "pick_true_gross": 1348022.1034441097,
+    "pick_promised_gross": 1101852.6719457607,
+    "plans_model": {
+     "Automate bottleneck + Hire at second station": 809676.92,
+     "Automate bottleneck + Hire at bottleneck + Hire at second station": 694948.51,
+     "Hire at second station + Process change at bottleneck": 513950.5,
+     "Hire at bottleneck + Hire at second station + Process change at bottleneck": 445461.37,
+     "Hire at second station": 425613.75,
+     "Hire at bottleneck + Hire at second station": 390621.23,
+     "Automate bottleneck": 377372.36,
+     "Automate bottleneck + Hire at bottleneck": 262699.27,
+     "Process change at bottleneck": 85317.1,
+     "Hire at bottleneck + Process change at bottleneck": 14360.33,
+     "Do nothing": 0.0,
+     "Hire at bottleneck": -39343.82
+    }
+   },
+   "seconds": 15.5
+  },
+  {
+   "band": "L",
+   "idx": 60,
+   "workers": 185,
+   "stations": 4,
+   "lam": 436.2665121105562,
+   "profile": {
+    "process": "rush",
+    "batch_kind": "geometric",
+    "batch_mean": 1.0,
+    "rush_amp": 0.2949340856119999,
+    "dist": "lognormal",
+    "p_absent": 0.0
+   },
+   "rho_bottleneck": 0.9081910908570416,
+   "gate_fatal": false,
+   "batch_index_measured": 1.0004000000000002,
+   "true_total_h": 0.35695420081198825,
+   "true_waits_h": [
+    0.002986241350943814,
+    0.001068226445650568,
+    1.2696504481890732e-05,
+    0.05580233976967676
+   ],
+   "best_true": "Automate bottleneck",
+   "best_true_value": 5175907.558477105,
+   "plans_true": {
+    "Do nothing": 0.0,
+    "Automate bottleneck": 5175907.56,
+    "Hire at bottleneck": 2121902.69,
+    "Speed up second station": 609928.35,
+    "Automate bottleneck + Hire at bottleneck": 4630128.23,
+    "Hire at bottleneck + Speed up second station": 2768973.67
+   },
+   "rule_value": 0.0,
+   "M0": {
+    "pred_total_h": 0.3125758193055342,
+    "pred_waits_h": [
+     6.154836378002759e-05,
+     0.0004429936172964498,
+     7.363736173740314e-08,
+     0.01407965382598381
+    ],
+    "refused": false,
+    "pick": "Automate bottleneck",
+    "pick_true_value": 5175907.558477105,
+    "pick_true_gross": 5215844.192354269,
+    "pick_promised_gross": 2354317.778103318,
+    "plans_model": {
+     "Automate bottleneck": 2314381.14,
+     "Automate bottleneck + Hire at bottleneck": 1707325.94,
+     "Hire at bottleneck + Speed up second station": 816505.41,
+     "Speed up second station": 569761.6,
+     "Hire at bottleneck": 244594.46,
+     "Do nothing": 0.0
+    }
+   },
+   "M1": {
+    "pred_total_h": 0.31259180421219224,
+    "pred_waits_h": [
+     6.21501506367815e-05,
+     0.0004445519323897757,
+     7.372229780299373e-08,
+     0.014093478545755723
+    ],
+    "refused": false,
+    "pick": "Automate bottleneck",
+    "pick_true_value": 5175907.558477105,
+    "pick_true_gross": 5215844.192354269,
+    "pick_promised_gross": 2355292.795229038,
+    "plans_model": {
+     "Automate bottleneck": 2315356.16,
+     "Automate bottleneck + Hire at bottleneck": 1708308.13,
+     "Hire at bottleneck + Speed up second station": 815660.42,
+     "Speed up second station": 562340.4,
+     "Hire at bottleneck": 245437.86,
+     "Do nothing": 0.0
+    }
+   },
+   "seconds": 16.9
+  },
+  {
+   "band": "L",
+   "idx": 61,
+   "workers": 156,
+   "stations": 7,
+   "lam": 475.09495104187,
+   "profile": {
+    "process": "batch",
+    "batch_kind": "geometric",
+    "batch_mean": 3.8416008135841024,
+    "rush_amp": 0.0,
+    "dist": "lognormal",
+    "p_absent": 0.0
+   },
+   "rho_bottleneck": 0.8474622311566409,
+   "gate_fatal": false,
+   "batch_index_measured": 6.812333333333333,
+   "true_total_h": 0.2795842032912071,
+   "true_waits_h": [
+    0.0013099550430116533,
+    0.0043453920290828394,
+    0.005578007637651383,
+    0.001429217000904372,
+    0.011106616015673027,
+    0.008556795958007376,
+    0.008448535171057819
+   ],
+   "best_true": "Process change at bottleneck + Speed up second station",
+   "best_true_value": 1605036.3932671305,
+   "plans_true": {
+    "Do nothing": 0.0,
+    "Process change at bottleneck": 770564.78,
+    "Automate bottleneck": 1311953.21,
+    "Hire at bottleneck": -928582.39,
+    "Speed up second station": 816484.76,
+    "Hire at bottleneck + Process change at bottleneck": -249564.8,
+    "Process change at bottleneck + Speed up second station": 1605036.39,
+    "Automate bottleneck + Hire at bottleneck": 291026.27,
+    "Hire at bottleneck + Speed up second station": -93554.45,
+    "Hire at bottleneck + Process change at bottleneck + Speed up second station": 587577.38
+   },
+   "rule_value": 770564.7766794682,
+   "M0": {
+    "pred_total_h": 0.2545958669645514,
+    "pred_waits_h": [
+     1.3750646380304248e-06,
+     0.00040203942751527343,
+     0.0007896766544907494,
+     0.0004908916381953182,
+     0.0021640043270123948,
+     0.006275554852484149,
+     0.005182198148363453
+    ],
+    "refused": false,
+    "pick": "Process change at bottleneck + Speed up second station",
+    "pick_true_value": 1605036.3932671305,
+    "pick_true_gross": 1653694.3152575388,
+    "pick_promised_gross": 1413343.1349172078,
+    "plans_model": {
+     "Process change at bottleneck + Speed up second station": 1364685.21,
+     "Automate bottleneck": 1278783.04,
+     "Process change at bottleneck": 715741.4,
+     "Speed up second station": 649214.31,
+     "Hire at bottleneck + Process change at bottleneck + Speed up second station": 344565.49,
+     "Automate bottleneck + Hire at bottleneck": 258010.05,
+     "Do nothing": 0.0,
+     "Hire at bottleneck + Process change at bottleneck": -304273.02,
+     "Hire at bottleneck + Speed up second station": -340550.91,
+     "Hire at bottleneck": -989604.56
+    }
+   },
+   "M1": {
+    "pred_total_h": 0.4110013355749797,
+    "pred_waits_h": [
+     0.00026813574660845455,
+     0.05030704021433939,
+     0.031689344283984254,
+     0.011771223141558812,
+     0.03861246491568927,
+     0.024322697930862086,
+     0.01474030249008539
+    ],
+    "refused": false,
+    "pick": "Process change at bottleneck + Speed up second station",
+    "pick_true_value": 1605036.3932671305,
+    "pick_true_gross": 1653694.3152575388,
+    "pick_promised_gross": 1439116.9208122592,
+    "plans_model": {
+     "Process change at bottleneck + Speed up second station": 1390459.0,
+     "Speed up second station": 974517.11,
+     "Hire at bottleneck + Speed up second station": 364343.14,
+     "Process change at bottleneck": 236745.13,
+     "Do nothing": 0.0,
+     "Hire at bottleneck + Process change at bottleneck + Speed up second station": -141157.63,
+     "Automate bottleneck": -367068.34,
+     "Hire at bottleneck": -698863.23,
+     "Hire at bottleneck + Process change at bottleneck": -1352999.1,
+     "Automate bottleneck + Hire at bottleneck": -1771132.37
+    }
+   },
+   "seconds": 40.2
+  },
+  {
+   "band": "L",
+   "idx": 62,
+   "workers": 120,
+   "stations": 4,
+   "lam": 235.1296930961314,
+   "profile": {
+    "process": "batch",
+    "batch_kind": "geometric",
+    "batch_mean": 2.1098874805625405,
+    "rush_amp": 0.0,
+    "dist": "gamma",
+    "p_absent": 0.0
+   },
+   "rho_bottleneck": 0.8123770474648867,
+   "gate_fatal": false,
+   "batch_index_measured": 3.209533333333333,
+   "true_total_h": 0.34069930658679937,
+   "true_waits_h": [
+    0.004566725405582684,
+    5.548049255315529e-10,
+    0.020293499182256664,
+    0.007066005289396073
+   ],
+   "best_true": "Process change at bottleneck",
+   "best_true_value": 37139.734772531476,
+   "plans_true": {
+    "Do nothing": 0.0,
+    "Process change at bottleneck": 37139.73,
+    "Hire at bottleneck": -291462.86,
+    "Hire at second station": -37908.63,
+    "Hire at bottleneck + Process change at bottleneck": -258416.12,
+    "Hire at second station + Process change at bottleneck": -274.54,
+    "Hire at bottleneck + Hire at second station": -328976.54,
+    "Hire at bottleneck + Hire at second station + Process change at bottleneck": -295837.87
+   },
+   "rule_value": 37139.734772531476,
+   "M0": {
+    "pred_total_h": 0.3265148257305268,
+    "pred_waits_h": [
+     0.0012522640495846672,
+     1.9732341364770235e-14,
+     0.01141393699281956,
+     0.0024260759751403497
+    ],
+    "refused": false,
+    "pick": "Process change at bottleneck",
+    "pick_true_value": 37139.734772531476,
+    "pick_true_gross": 44340.74343889066,
+    "pick_promised_gross": 42194.28389966265,
+    "plans_model": {
+     "Process change at bottleneck": 34993.28,
+     "Do nothing": 0.0,
+     "Hire at second station + Process change at bottleneck": -6592.56,
+     "Hire at second station": -41550.67,
+     "Hire at bottleneck + Process change at bottleneck": -260734.02,
+     "Hire at bottleneck": -293383.73,
+     "Hire at bottleneck + Hire at second station + Process change at bottleneck": -302320.32,
+     "Hire at bottleneck + Hire at second station": -334966.57
+    }
+   },
+   "M1": {
+    "pred_total_h": 0.3480791560807847,
+    "pred_waits_h": [
+     0.004488538494862916,
+     8.996446448575157e-14,
+     0.028431845935565716,
+     0.003736222937303599
+    ],
+    "refused": false,
+    "pick": "Process change at bottleneck",
+    "pick_true_value": 37139.734772531476,
+    "pick_true_gross": 44340.74343889066,
+    "pick_promised_gross": 43597.90124186964,
+    "plans_model": {
+     "Process change at bottleneck": 36396.89,
+     "Hire at second station + Process change at bottleneck": 6296.03,
+     "Do nothing": 0.0,
+     "Hire at second station": -30529.64,
+     "Hire at bottleneck + Process change at bottleneck": -259311.79,
+     "Hire at bottleneck + Hire at second station + Process change at bottleneck": -289406.97,
+     "Hire at bottleneck": -292099.53,
+     "Hire at bottleneck + Hire at second station": -322236.87
+    }
+   },
+   "seconds": 10.7
+  }
+ ],
+ "scores": {
+  "M0": {
+   "S": {
+    "band": "S",
+    "companies": 3,
+    "refused": 0,
+    "card": [
+     {
+      "id": "P1",
+      "criterion": "Median abs error, total time through the line",
+      "value": 0.4087626094555662,
+      "pass_if": "\u2264 10%",
+      "pass": false
+     },
+     {
+      "id": "P2",
+      "criterion": "Companies with total-time error within \u00b120%",
+      "value": 0.3333333333333333,
+      "pass_if": "\u2265 90%",
+      "pass": false
+     },
+     {
+      "id": "P3",
+      "criterion": "Median abs error, station waits (true wait \u2265 1 min)",
+      "value": 0.5545171665060948,
+      "pass_if": "\u2264 15%",
+      "pass": false
+     },
+     {
+      "id": "D1",
+      "criterion": "Companies where the model's plan is near-best",
+      "value": 1.0,
+      "pass_if": "\u2265 80%",
+      "pass": true
+     },
+     {
+      "id": "D2",
+      "criterion": "Median regret, share of the best plan's value",
+      "value": 0.0,
+      "pass_if": "\u2264 5%",
+      "pass": true
+     },
+     {
+      "id": "D3",
+      "criterion": "Companies where the model's plan doesn't lose money",
+      "value": 1.0,
+      "pass_if": "\u2265 95%",
+      "pass": true
+     },
+     {
+      "id": "D4",
+      "criterion": "Median abs error, promised vs delivered savings",
+      "value": 0.5955840858960482,
+      "pass_if": "\u2264 15%",
+      "pass": false
+     }
+    ],
+    "diagnostics": {
+     "exact_best": 3,
+     "close_calls": 1,
+     "heuristic_near_best": 0,
+     "evaluated": 3,
+     "p3b_stations": 8,
+     "p3b_median_abs_err": 0.43930331839713826,
+     "p3_stations": 5,
+     "best_plan_mix": {
+      "Automate bottleneck": 1,
+      "Automate bottleneck + Speed up second station": 1,
+      "Automate bottleneck + Hire at second station": 1
+     },
+     "best_has_hire": 1,
+     "best_has_automation": 3,
+     "best_is_nothing": 0
+    }
+   },
+   "L": {
+    "band": "L",
+    "companies": 3,
+    "refused": 0,
+    "card": [
+     {
+      "id": "P1",
+      "criterion": "Median abs error, total time through the line",
+      "value": 0.0893767817798653,
+      "pass_if": "\u2264 10%",
+      "pass": true
+     },
+     {
+      "id": "P2",
+      "criterion": "Companies with total-time error within \u00b120%",
+      "value": 1.0,
+      "pass_if": "\u2265 90%",
+      "pass": true
+     },
+     {
+      "id": "P3",
+      "criterion": "Median abs error, station waits (true wait \u2265 1 min)",
+      "value": 0.5926220066281018,
+      "pass_if": "\u2264 15%",
+      "pass": false
+     },
+     {
+      "id": "D1",
+      "criterion": "Companies where the model's plan is near-best",
+      "value": 1.0,
+      "pass_if": "\u2265 80%",
+      "pass": true
+     },
+     {
+      "id": "D2",
+      "criterion": "Median regret, share of the best plan's value",
+      "value": 0.0,
+      "pass_if": "\u2264 5%",
+      "pass": true
+     },
+     {
+      "id": "D3",
+      "criterion": "Companies where the model's plan doesn't lose money",
+      "value": 1.0,
+      "pass_if": "\u2265 95%",
+      "pass": true
+     },
+     {
+      "id": "D4",
+      "criterion": "Median abs error, promised vs delivered savings",
+      "value": 0.1453419644264181,
+      "pass_if": "\u2264 15%",
+      "pass": true
+     }
+    ],
+    "diagnostics": {
+     "exact_best": 3,
+     "close_calls": 0,
+     "heuristic_near_best": 1,
+     "evaluated": 3,
+     "p3b_stations": 10,
+     "p3b_median_abs_err": 0.7367360783183001,
+     "p3_stations": 2,
+     "best_plan_mix": {
+      "Automate bottleneck": 1,
+      "Process change at bottleneck + Speed up second station": 1,
+      "Process change at bottleneck": 1
+     },
+     "best_has_hire": 0,
+     "best_has_automation": 1,
+     "best_is_nothing": 0
+    }
+   }
+  },
+  "M1": {
+   "S": {
+    "band": "S",
+    "companies": 3,
+    "refused": 0,
+    "card": [
+     {
+      "id": "P1",
+      "criterion": "Median abs error, total time through the line",
+      "value": 0.10163821518993377,
+      "pass_if": "\u2264 10%",
+      "pass": false
+     },
+     {
+      "id": "P2",
+      "criterion": "Companies with total-time error within \u00b120%",
+      "value": 0.6666666666666666,
+      "pass_if": "\u2265 90%",
+      "pass": false
+     },
+     {
+      "id": "P3",
+      "criterion": "Median abs error, station waits (true wait \u2265 1 min)",
+      "value": 0.3110149048918418,
+      "pass_if": "\u2264 15%",
+      "pass": false
+     },
+     {
+      "id": "D1",
+      "criterion": "Companies where the model's plan is near-best",
+      "value": 1.0,
+      "pass_if": "\u2265 80%",
+      "pass": true
+     },
+     {
+      "id": "D2",
+      "criterion": "Median regret, share of the best plan's value",
+      "value": 0.0,
+      "pass_if": "\u2264 5%",
+      "pass": true
+     },
+     {
+      "id": "D3",
+      "criterion": "Companies where the model's plan doesn't lose money",
+      "value": 1.0,
+      "pass_if": "\u2265 95%",
+      "pass": true
+     },
+     {
+      "id": "D4",
+      "criterion": "Median abs error, promised vs delivered savings",
+      "value": 0.11873091374522371,
+      "pass_if": "\u2264 15%",
+      "pass": true
+     }
+    ],
+    "diagnostics": {
+     "exact_best": 3,
+     "close_calls": 1,
+     "heuristic_near_best": 0,
+     "evaluated": 3,
+     "p3b_stations": 8,
+     "p3b_median_abs_err": 0.22226611541749053,
+     "p3_stations": 5,
+     "best_plan_mix": {
+      "Automate bottleneck": 1,
+      "Automate bottleneck + Speed up second station": 1,
+      "Automate bottleneck + Hire at second station": 1
+     },
+     "best_has_hire": 1,
+     "best_has_automation": 3,
+     "best_is_nothing": 0
+    }
+   },
+   "L": {
+    "band": "L",
+    "companies": 3,
+    "refused": 0,
+    "card": [
+     {
+      "id": "P1",
+      "criterion": "Median abs error, total time through the line",
+      "value": 0.12428036005426413,
+      "pass_if": "\u2264 10%",
+      "pass": false
+     },
+     {
+      "id": "P2",
+      "criterion": "Companies with total-time error within \u00b120%",
+      "value": 0.6666666666666666,
+      "pass_if": "\u2265 90%",
+      "pass": false
+     },
+     {
+      "id": "P3",
+      "criterion": "Median abs error, station waits (true wait \u2265 1 min)",
+      "value": 0.5742357482715301,
+      "pass_if": "\u2264 15%",
+      "pass": false
+     },
+     {
+      "id": "D1",
+      "criterion": "Companies where the model's plan is near-best",
+      "value": 1.0,
+      "pass_if": "\u2265 80%",
+      "pass": true
+     },
+     {
+      "id": "D2",
+      "criterion": "Median regret, share of the best plan's value",
+      "value": 0.0,
+      "pass_if": "\u2264 5%",
+      "pass": true
+     },
+     {
+      "id": "D3",
+      "criterion": "Companies where the model's plan doesn't lose money",
+      "value": 1.0,
+      "pass_if": "\u2265 95%",
+      "pass": true
+     },
+     {
+      "id": "D4",
+      "criterion": "Median abs error, promised vs delivered savings",
+      "value": 0.12975638391298594,
+      "pass_if": "\u2264 15%",
+      "pass": true
+     }
+    ],
+    "diagnostics": {
+     "exact_best": 3,
+     "close_calls": 0,
+     "heuristic_near_best": 1,
+     "evaluated": 3,
+     "p3b_stations": 10,
+     "p3b_median_abs_err": 0.86331356206755,
+     "p3_stations": 2,
+     "best_plan_mix": {
+      "Automate bottleneck": 1,
+      "Process change at bottleneck + Speed up second station": 1,
+      "Process change at bottleneck": 1
+     },
+     "best_has_hire": 0,
+     "best_has_automation": 1,
+     "best_is_nothing": 0
+    }
+   }
+  }
+ },
+ "hypotheses": {
+  "S1": {
+   "criterion": "Refined model (M1) picks a near-best plan, all companies",
+   "value": 1.0,
+   "pass_if": ">= 80%",
+   "pass": true
+  },
+  "S2": {
+   "criterion": "M1 beats the rule of thumb on near-best plans (McNemar, paired)",
+   "value": 0.0625,
+   "detail": "6 vs 1; discordant 5 vs 0",
+   "pass_if": "p < 0.05",
+   "pass": false
+  },
+  "S3": {
+   "criterion": "Wave companies: M1's total-time error is smaller than M0's",
+   "value": 0.75,
+   "detail": "4 wave companies; median error M0 24.9%, M1 11.3%",
+   "pass_if": ">= 75% of wave companies",
+   "pass": true
+  },
+  "S4": {
+   "criterion": "M1's decisions are no worse than M0's (near-best count)",
+   "value": 0,
+   "detail": "M1 6, M0 6",
+   "pass_if": ">= 0",
+   "pass": true
+  }
+ },
+ "by_violation": {
+  "waves": {
+   "companies": 4,
+   "M0_total_err": 0.24906969561771575,
+   "M0_near_best": 4,
+   "M0_exact": 4,
+   "M1_total_err": 0.11285803511923953,
+   "M1_near_best": 4,
+   "M1_exact": 4,
+   "rule_near_best": 1
+  },
+  "rush hours": {
+   "companies": 2,
+   "M0_total_err": 0.13020004534024038,
+   "M0_near_best": 2,
+   "M0_exact": 2,
+   "M1_total_err": 0.11295928762209895,
+   "M1_near_best": 2,
+   "M1_exact": 2,
+   "rule_near_best": 0
+  },
+  "lognormal work": {
+   "companies": 2,
+   "M0_total_err": 0.10685096161399688,
+   "M0_near_best": 2,
+   "M0_exact": 2,
+   "M1_total_err": 0.2971626361186377,
+   "M1_near_best": 2,
+   "M1_exact": 2,
+   "rule_near_best": 0
+  },
+  "no absences": {
+   "companies": 6,
+   "M0_total_err": 0.13020004534024038,
+   "M0_near_best": 6,
+   "M0_exact": 6,
+   "M1_total_err": 0.11295928762209895,
+   "M1_near_best": 6,
+   "M1_exact": 6,
+   "rule_near_best": 1
+  }
+ }
+}
