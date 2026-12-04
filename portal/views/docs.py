@@ -25,6 +25,7 @@ DOCS = {
     "D11 results": ("docs/is3/D11_RESULTS.md", "Generated: the compound-demand test, run once"),
     "Pre-registration Stage B": ("docs/is3/PREREGISTRATION_STAGE_B.md", "Olist, forecasting, PSA, lookalike, practice backtest"),
     "Pre-registration Stage B2": ("docs/is3/PREREGISTRATION_STAGE_B2.md", "Fixes D13 to D15 on a fresh lookalike"),
+    "Year-2 backtest results": ("docs/is3/BACKTEST_RESULTS.md", "The sealed year, run once: 7 of 7"),
     "Pre-registration Stage C": ("docs/is3/PREREGISTRATION_STAGE_C.md", "The year-1 decision and the year-2 backtest rules, with the gate"),
     "Commit history": ("docs/GIT_HISTORY.txt", "Plain-text copy of the git log"),
 }

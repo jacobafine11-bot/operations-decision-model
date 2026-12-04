@@ -54,7 +54,8 @@
       <ul><li><b>Inventory strategy comes first in every scenario,</b> even if only 10% of shortages are lost sales (${fmt.int(SBd.lost_sales_sweep[0].model_value_per_year)} a year).</li>
       <li><b>Pick-to-light only pays if picking takes about 15 minutes or more per order.</b> Measure that before buying automation.</li>
       <li><b>Adding staff never pays here:</b> at this volume, orders hardly wait.</li>
-      <li><b>Known weakness:</b> on year 1 the realized saving was about half the promise. The year-2 backtest checks it.</li></ul>
+      <li><b>Year-2 backtest, sealed and run once: 7 of 7 passed.</b> Realized cost fell 50% against the old rule, coverage was 98.7% against 99.3% predicted, and machine learning was 4.8% cheaper on the new year.</li>
+      <li><b>Known weakness, confirmed:</b> the realized saving was 49% of the promise (51% in year 1). Treat the money figure as about double the likely saving.</li></ul>
       <h2>Step 2a in detail: the D11 test</h2>` : "";
     el.innerHTML = sbHTML + `<div class="grid g4">
         <div class="card stat"><span class="v">${R.passed}/${R.card.length}</span><span class="l">pre-registered criteria passed</span></div>

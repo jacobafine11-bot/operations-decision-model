@@ -1,0 +1,88 @@
+{
+ "mode": "REAL: year 2, run once",
+ "product_weeks": 110611,
+ "weeks": 51,
+ "card": [
+  {
+   "id": "B1",
+   "what": "v3 coverage minus its prediction (points)",
+   "value": -0.6189031876082551,
+   "pass": true
+  },
+  {
+   "id": "B2",
+   "what": "v3 realized cost vs old rule",
+   "value": -0.5007701598265335,
+   "pass": true
+  },
+  {
+   "id": "B3",
+   "what": "Realized saving per year vs promise 816,632",
+   "value": 401588.7192840599,
+   "pass": true
+  },
+  {
+   "id": "B4",
+   "what": "F2 cost below the better simple method (share)",
+   "value": 0.04800490364352461,
+   "pass": true
+  },
+  {
+   "id": "B5",
+   "what": "Monthly orders: Spearman vs same month last year; busiest month",
+   "value": [
+    0.7125178680055446,
+    "2011-11"
+   ],
+   "pass": true
+  },
+  {
+   "id": "B6",
+   "what": "Share of orders 10:00-14:59 and peak hour",
+   "value": {
+    "share_hist": 0.6729700800244661,
+    "share_target": 0.6630446361989986,
+    "peak_hist": 12,
+    "peak_target": 12
+   },
+   "pass": true
+  },
+  {
+   "id": "B7",
+   "what": "Inventory still first; pick-to-light below 5k at 10 min and above 5k at 15 min",
+   "value": {
+    "saving_per_year": 401588.7192840599,
+    "ptl_10": 1032.8849516023765,
+    "ptl_15": 16935.10424693533,
+    "best_flow": 15205.264869121309
+   },
+   "pass": true
+  }
+ ],
+ "passed": 7,
+ "t2_costs": {
+  "F0": 875783.0276863811,
+  "F1": 851057.1395553607,
+  "F2": 810202.2235758719
+ },
+ "coverage": 0.9870718102177902,
+ "predicted": 0.9932608420938728,
+ "cost_old": 786520.2260339609,
+ "cost_v3": 392654.366736133,
+ "monthly_target": {
+  "2010-12": 1126,
+  "2011-01": 1081,
+  "2011-02": 1093,
+  "2011-03": 1440,
+  "2011-04": 1235,
+  "2011-05": 1668,
+  "2011-06": 1525,
+  "2011-07": 1452,
+  "2011-08": 1339,
+  "2011-09": 1818,
+  "2011-10": 2005,
+  "2011-11": 2751,
+  "2011-12": 241
+ },
+ "generated_utc": "2026-12-04T02:34:19+00:00"
+}

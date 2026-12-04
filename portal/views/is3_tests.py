@@ -39,7 +39,10 @@ st.markdown("""
 - **Pick-to-light only pays if picking takes about 15 minutes or more per order.** That is the one number to measure
   before buying automation.
 - **Adding staff never pays here:** at this company's volume, orders hardly wait.
-- **Known weakness:** on year 1 the realized saving was about half of the promise. The year-2 backtest checks it (B3).
+- **Year-2 backtest (sealed, run once): 7 of 7 passed.** Realized cost fell 50% against the old rule; coverage was 98.7%
+  against 99.3% predicted; machine learning was 4.8% cheaper than the best simple forecast on the new year.
+- **Known weakness, confirmed:** the realized saving was 49% of the promise in year 2 (51% in year 1). Treat the model's
+  money figure as about double the likely saving.
 """)
 with st.expander("Lost-sales sweep for the inventory change"):
     st.dataframe(pd.DataFrame([{"Share of a shortage that is a lost sale": f"{x['lost_share_of_margin']:.0%}", "Target (critical ratio)": f"{x['critical_ratio']:.3f}",

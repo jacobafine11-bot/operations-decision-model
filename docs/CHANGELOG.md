@@ -7,6 +7,19 @@ appear here.
 
 ---
 
+## C-020 — Year-2 backtest on the case company: 7 of 7 passed (IS3)
+**Date:** 2026-12-04
+**What was run:** the pre-registered Stage C backtest (rules e3fde07, B7 clarified e7abb0b), once, after
+Jacob lifted the seal (ca8d6ad). docs/is3/BACKTEST_RESULTS.md.
+**Results:** stock coverage 98.7% vs 99.3% predicted; realized cost -50.1% vs the old rule; saving
+401,589 a year (49% of the year-1 promise); LightGBM 4.8% cheaper than the best simple forecast; busy
+months and busy hours repeated; the decision ranking and the pick-to-light flip point held.
+**Finding:** the model's money estimate is about 2x the realized saving on both years (51%, 49%). Mechanism
+to investigate with new data: expected costs are computed under the model's own predictive distribution,
+which is tighter than reality (coverage short by 0.6 to 1.5 points at a 99.3% target, where each missed
+point carries most of the cost). No change made; the bias is reported with every money figure.
+**Script note:** B5's code included a partial 13th month (Spearman 0.71); on the rule's 12 months it is 0.78.
+
 ## C-018 — Stress benchmark: 40 sealed companies that break the model's assumptions
 **Date:** 2026-12-04
 **Triggered by:** the IS2 benchmark's honest limit (C-010): its companies followed the model's own
