@@ -43,6 +43,7 @@ from scipy import stats as sp  # noqa: E402
 
 import des as D  # noqa: E402
 import opsmodel as M  # noqa: E402
+import compound as CP  # noqa: E402
 import stats as ST  # noqa: E402
 from guardrails import ModelError  # noqa: E402
 
@@ -557,6 +558,66 @@ must_raise("Zero service rate", lambda: M.mm1(1.0, 0.0))
 must_raise("Negative abandonment rate", lambda: M.erlang_a(2.0, 4.0, 1, -1.0))
 must_raise("Network with overloaded station",
            lambda: M.evaluate(op_hr.with_changes(external_arrivals=(30.0, 0.0, 0.0))))
+
+
+# =====================================================================
+# IS3, D11: compound-Poisson demand (E3c), the stock rule for lumpy orders
+# =====================================================================
+section("IS3 D11: compound demand (E3c)",
+        "Weekly demand = a Poisson number of order lines, each with a size drawn from the "
+        "product's own order-size history. Exact pmf two ways (Panjer recursion, FFT), "
+        "checked against textbook special cases and an independent Monte Carlo simulation.")
+_rng = np.random.default_rng(20261204)
+for lam_, tau_ in [(0.5, 0.8), (3.0, 0.9), (40.0, 0.95)]:
+    f1 = np.array([0.0, 1.0])
+    got, want = CP.quantile(lam_, f1, tau_), int(sp.poisson.ppf(tau_, lam_))
+    check(f"L1 all sizes 1 -> Poisson quantile (lam={lam_}, tau={tau_})", got == want, f"{got} vs scipy {want}")
+for r_, q_ in [(2.0, 0.6), (0.7, 0.9)]:
+    m_ = 4000
+    j_ = np.arange(m_ + 1, dtype=float)
+    flog = np.zeros(m_ + 1); flog[1:] = -(q_ ** j_[1:]) / (j_[1:] * np.log(1 - q_)); flog /= flog.sum()
+    lamlog = -r_ * np.log(1 - q_)
+    pp = CP.pmf_panjer(lamlog, flog, 300)
+    nb = sp.nbinom.pmf(np.arange(301), r_, 1 - q_)
+    err = float(np.abs(pp - nb).max())
+    check(f"L1 logarithmic sizes -> negative binomial (r={r_}, q={q_})", err < 1e-10, f"max |diff| {err:.1e}")
+# a heavy-tailed size distribution shaped like the case company's order lines
+_sizes = np.concatenate([_rng.choice([1, 2, 3, 4, 6, 8, 12, 24], 900, p=[.2, .15, .1, .2, .1, .05, .15, .05]),
+                         _rng.choice([48, 72, 96, 144, 288, 600], 100)])
+fh = CP.size_pmf(_sizes)
+for lam_ in [0.3, 3.0, 30.0]:
+    pf_ = CP.pmf_fft(lam_, fh)
+    pp_ = CP.pmf_panjer(lam_, fh, pf_.size - 1)
+    err = float(np.abs(pp_ - pf_).max())
+    check(f"L2 Panjer vs FFT, heavy-tailed sizes (lam={lam_})", err < 1e-12, f"max |diff| {err:.1e}")
+    mu_, var_ = CP.moments(lam_, fh); k_ = np.arange(pf_.size)
+    em, ev = float((k_ * pf_).sum()), float((k_ * k_ * pf_).sum() - (k_ * pf_).sum() ** 2)
+    check(f"L2 mean and variance = lam E[X], lam E[X^2] (lam={lam_})",
+          abs(em / mu_ - 1) < 1e-9 and abs(ev / var_ - 1) < 1e-9, f"mean {em:.4f} vs {mu_:.4f}; var {ev:.2f} vs {var_:.2f}")
+# Layer 3: independent simulation (shares no code with compound.py)
+for lam_, tau_ in [(0.8, 0.8), (4.0, 0.9), (25.0, 0.95)]:
+    S_ = CP.quantile(lam_, fh, tau_)
+    exact = float(np.cumsum(CP.pmf_fft(lam_, fh))[S_])
+    n_ = 400_000
+    N_ = _rng.poisson(lam_, n_)
+    draws = _rng.choice(_sizes, N_.sum())
+    Dsim = np.bincount(np.repeat(np.arange(n_), N_), weights=draws, minlength=n_)
+    mc = float((Dsim <= S_).mean()); se = np.sqrt(exact * (1 - exact) / n_)
+    check(f"L3 P(D <= S) exact vs 400,000 simulated weeks (lam={lam_}, tau={tau_})", abs(mc - exact) < 4 * se,
+          f"S={S_}: exact {exact:.4f}, simulated {mc:.4f} (4 se = {4*se:.4f})")
+    if lam_ == 4.0:
+        h_, p_ = 1.0, 4.0
+        res = CP.newsvendor_compound(lam_, fh, p_, h_)
+        grid = np.arange(max(0, res.S_star - 40), res.S_star + 41)
+        cost = [h_ * np.clip(s - Dsim, 0, None).mean() + p_ * np.clip(Dsim - s, 0, None).mean() for s in grid]
+        best = int(grid[int(np.argmin(cost))])
+        gap = (cost[list(grid).index(res.S_star)] - min(cost)) / min(cost)
+        check("L3 newsvendor S* vs brute-force search over simulated weeks (p=4, h=1)", gap < 0.005,
+              f"formula S*={res.S_star}, brute force best {best}; cost gap {gap:.2%}")
+must_raise("E3c: non-positive order-line rate", lambda: CP.quantile(0.0, fh, 0.9))
+must_raise("E3c: size pmf with mass on 0 units", lambda: CP.pmf_fft(1.0, np.array([0.5, 0.5])))
+must_raise("E3c: size pmf not summing to 1", lambda: CP.pmf_fft(1.0, np.array([0.0, 0.7, 0.2])))
+must_raise("E3c: target outside (0, 1)", lambda: CP.quantile(2.0, fh, 1.0))
 
 # =====================================================================
 # Report + run record
