@@ -459,6 +459,7 @@ class Operation:
     demand_rate: float | None = None  # customer demand (orders/hr); default: total external arrivals
     rho_max: float = 0.95      # sustainable utilization cap used in X
     hours_per_year: float = 2000.0
+    arrival_batch_index: float = 1.0  # C-017: I = E[X^2]/E[X] of outside order batches; 1 = one at a time
 
     def with_changes(self, **kw) -> "Operation":
         return replace(self, **kw)
@@ -510,14 +511,41 @@ def arrival_variability(op: Operation, lam) -> list[float]:
     arrivals everywhere (cv 1), the pre-C-009 behavior; general-network
     propagation (splits and merges) is not implemented."""
     n = len(op.stations)
+    I = float(getattr(op, "arrival_batch_index", 1.0) or 1.0)
     if n == 0 or not is_serial_line(op):
-        return [1.0] * n
+        # Batch arrivals in a general network: apply C-017 at stations fed
+        # only by outside orders; others keep cv 1 (pre-C-009 behavior).
+        g = np.asarray(op.external_arrivals, dtype=float)
+        P = np.asarray(op.routing, dtype=float)
+        out = []
+        for j, (st, l) in enumerate(zip(op.stations, lam)):
+            fed_inside = n > 0 and P[:, j].sum() > 0
+            if I > 1.0 + 1e-12 and g[j] > 0 and not fed_inside and l > 0:
+                out.append(math.sqrt(_batch_scv(st, l, I)))
+            else:
+                out.append(1.0)
+        return out
     out, scv = [], 1.0               # outside orders arrive at random
-    for st, l in zip(op.stations, lam):
+    for k, (st, l) in enumerate(zip(op.stations, lam)):
+        if k == 0 and I > 1.0 + 1e-12 and l > 0:
+            scv = _batch_scv(st, l, I)   # C-017: picking waves at the first station
         out.append(math.sqrt(max(scv, 1e-12)))
         rho = l / (st.servers * st.service_rate)
         scv = max(departure_scv(scv, st.service_cv, min(rho, 0.999999), st.servers), 1e-12)
     return out
+
+
+def _batch_scv(st: "Station", lam: float, index: float) -> float:
+    """C-017: effective arrival SCV for a station fed by batches of outside
+    orders with batch index I (see model/batch.py for the derivation)."""
+    import batch as _batch
+    a = lam / st.service_rate
+    rho = a / st.servers
+    if not rho < 1.0:
+        return 1.0   # the stability guardrail in mmc() reports this station
+    C = erlang_c(st.servers, a)
+    wq, _, _ = _batch.crew_batch_wq(lam, st.service_rate, st.servers, st.service_cv, index, C)
+    return _batch.effective_arrival_scv(wq, lam, st.service_rate, st.servers, st.service_cv, C)
 
 
 def evaluate(op: Operation) -> ProfitBreakdown:
