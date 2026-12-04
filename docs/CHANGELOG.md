@@ -7,6 +7,33 @@ appear here.
 
 ---
 
+## C-015 — Stage B results: Olist queue test, forecast selection, PSA, lookalike rehearsal (failed)
+**Date:** 2026-12-04
+**What was run:** Stage B tests (pre-registered 9884d49), each once. docs/is3/STAGE_B_RESULTS.md.
+**T1 Olist (161 small sellers), 2 of 3, and the third is technical only.** Handling time rises in a
+seller's busier weeks (O1, 70% of sellers, p = 2e-10), but the rise is steepest at low volume and
+flattens (O2 fail), the opposite of a congested queue. O3 "passed" only because the fitted queues sit at
+2% utilization, so the queue curve collapsed into the constant baseline (ratio 0.9996). Treated as no
+evidence for the queue. **Finding:** small sellers' handling time (median 45 hours) is set by routines
+such as daily pickups (batch service), not by congestion. Same mechanism as the IS2 warehouse waves.
+**T2 forecasting, selection rule applied:** LightGBM (F2) total cost 3.5% below the best simple method
+(clears the 2% bar; wins in all 9 cost scenarios); the level-adjusted D12 (F1) beat the window mean by
+4.6%. F2 selected. Shortages were 97% of cost at the 0.90 target.
+**T3a PSA, 2 of 3:** year mean wait within 4.2% (pass); one steady rate misses by -93% (PSA better,
+pass); only 8 of 12 months within 15% (fail; PSA over-predicts quiet months by up to 38%, a few seconds
+in absolute terms, because short peaks don't reach steady state).
+**T3b lookalike rehearsal, 0 of 3 (FAILED):** coverage 82.3% at 0.90; true cost 7.7x the oracle; the
+model said switching to E3c saves 6,519 and the truth was a 93,896 loss.
+**Mechanisms (diagnosed after the results):**
+1. Fixed 0.90 target: with holding at 25% a year and a 40% margin the critical ratio is 0.993. A fixed
+   90% target under-stocks; the over-stocking normal rule then looks better in money. The model's own
+   newsvendor rule (D5) was not used by the test pipeline.
+2. Size tail from 12 weeks: rare large lines are missing from short windows (also C-014 finding 1).
+3. Line counts vary more than Poisson week to week (estimated rate plus real overdispersion).
+**Next (D13 to D15), each derived first and tested on a fresh lookalike with a new seed, then gated on
+year 2:** D13 target = critical ratio; D14 sizes from the product's full history before the week, rate
+from the recent window; D15 negative-binomial line counts when weekly line counts are overdispersed.
+
 ## C-014 — E3c: compound-Poisson demand (D11), the fix for skewed demand
 **Date:** 2026-12-04
 **Triggered by:** C-013 finding 1 (80% target overstocked at 86.3% on the IS2 warehouse) and the
