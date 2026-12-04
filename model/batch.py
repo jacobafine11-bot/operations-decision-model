@@ -58,13 +58,15 @@ from __future__ import annotations
 
 import numpy as np
 
+from guardrails import ModelError
+
 
 def batch_index(sizes) -> float:
     """I = E[X^2] / E[X] from observed batch sizes (orders per batch)."""
     x = np.asarray(sizes, dtype=float)
     x = x[x > 0]
     if x.size == 0:
-        raise ValueError("no batches")
+        raise ModelError("no batches")
     return float(np.mean(x ** 2) / np.mean(x))
 
 
@@ -84,7 +86,7 @@ def batch_arrival_scv(index: float, rho: float) -> float:
     """(B2): the arrival SCV that makes E2 exact for one worker under batch
     arrivals with batch index I. Requires 0 < rho < 1."""
     if not 0.0 < rho < 1.0:
-        raise ValueError("rho must be in (0, 1)")
+        raise ModelError("rho must be in (0, 1)")
     return 1.0 + (index - 1.0) / rho
 
 
@@ -95,7 +97,7 @@ def mxg1_wq(order_rate: float, service_rate: float, service_cv: float,
     es = 1.0 / service_rate
     rho = order_rate * es
     if not rho < 1.0:
-        raise ValueError(f"utilization {rho:.3f} is not below 1")
+        raise ModelError(f"utilization {rho:.3f} is not below 1")
     return es / (1.0 - rho) * (rho * (1.0 + service_cv ** 2) / 2.0 + (index - 1.0) / 2.0)
 
 
@@ -119,7 +121,7 @@ def crew_batch_wq(order_rate: float, service_rate: float, servers: int,
     c, mu, lam = servers, service_rate, order_rate
     rho = lam / (c * mu)
     if not 0.0 < rho < 1.0:
-        raise ValueError(f"utilization {rho:.3f} is not in (0, 1)")
+        raise ModelError(f"utilization {rho:.3f} is not in (0, 1)")
     base = erlang_c_value / (c * mu - lam)
     w_b2 = base * ((1.0 + (index - 1.0) / rho) + service_cv ** 2) / 2.0
     w_b3 = base * ((1.0 + (index - 1.0) / erlang_c_value) + service_cv ** 2) / 2.0

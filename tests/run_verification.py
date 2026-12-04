@@ -649,6 +649,42 @@ check("L1 D13 critical ratio = 0.4/(0.4 + 0.25 x 0.6 / 52)", abs(cr_ - 0.4 / (0.
 must_raise("D15: phi below 1", lambda: CP.pmf_nb_fft(2.0, 0.5, fh))
 must_raise("D13: margin outside (0, 1)", lambda: CP.critical_ratio(10.0, 1.2, 0.25))
 
+section("C-017: batch (wave) arrivals",
+        "Orders released in batches; batch index I = E[X^2]/E[X] measured from timestamps. "
+        "Simulator: simulation/stress.py (no shared code with model/batch.py).")
+import batch as BA
+from stress import stress_line as _sl, StressStation as _SS
+check("L1 batch index of fixed batches of 4 = 4", abs(BA.batch_index([4] * 50) - 4) < 1e-15, f"{BA.batch_index([4] * 50)}")
+check("L1 batches from timestamps: [0,0,0,1,2,2] -> sizes 3,1,2", list(BA.batches_from_timestamps([0, 0, 0, 1, 2, 2])) == [3, 1, 2], "grouping")
+for lam_, mu_, cv_ in [(4.0, 10.0, 1.0), (7.0, 10.0, 0.5)]:
+    pk = M.mmc(lam_, mu_, 1, cv_).Wq
+    check(f"L1 (B1) with I = 1 equals Pollaczek-Khinchine (rho {lam_/mu_:.1f}, cv {cv_})", abs(BA.mxg1_wq(lam_, mu_, cv_, 1.0) - pk) < 1e-12, f"{pk:.6f}")
+for I_ in (2.0, 5.0):
+    lam_, mu_, cv_ = 6.0, 10.0, 0.8
+    C_ = M.erlang_c(1, lam_ / mu_)
+    pt_, lo_, hi_ = BA.crew_batch_wq(lam_, mu_, 1, cv_, I_, C_)
+    ex_ = BA.mxg1_wq(lam_, mu_, cv_, I_)
+    check(f"L2 crew formula at one worker = exact (B1), I = {I_}", max(abs(pt_ - ex_), abs(lo_ - ex_), abs(hi_ - ex_)) < 1e-12, f"{pt_:.6f} vs {ex_:.6f}")
+    e2_ = M.mmc(lam_, mu_, 1, cv_, math.sqrt(BA.batch_arrival_scv(I_, lam_ / mu_))).Wq
+    check(f"L2 E2 with (B2) arrival SCV = exact (B1), I = {I_}", abs(e2_ - ex_) < 1e-12, f"{e2_:.6f}")
+_opA = M.Operation(stations=(M.Station("a", 8.0, 3, 0.8), M.Station("b", 12.0, 2, 0.6)), external_arrivals=(20.0, 0.0), routing=((0, 1), (0, 0)))
+_opB = M.Operation(stations=_opA.stations, external_arrivals=_opA.external_arrivals, routing=_opA.routing, arrival_batch_index=1.0)
+check("L2 batch index 1 leaves the model unchanged", M.evaluate(_opA).profit_per_hour == M.evaluate(_opB).profit_per_hour, "identical")
+_opC = M.Operation(stations=_opA.stations, external_arrivals=_opA.external_arrivals, routing=_opA.routing, arrival_batch_index=4.0)
+check("L2 larger batches never shorten the first station's wait", M.evaluate(_opC).station_results[0].Wq > M.evaluate(_opA).station_results[0].Wq, "monotone")
+for k_, (lam_, mu_, cv_, kind_, mean_) in enumerate([(6.0, 10.0, 1.0, "fixed", 3), (7.0, 10.0, 0.6, "geometric", 3)]):
+    w_, _, first_ = _sl(lam_, [_SS("s", mu_, 1, cv_)], 1_000_000, 777 + k_, process="batch", batch_kind=kind_, batch_mean=mean_, return_raw=True)
+    I_ = BA.batch_index(BA.batches_from_timestamps(first_))
+    m_ = len(w_[0]) // BATCHES; bm_ = np.array([w_[0][i * m_:(i + 1) * m_].mean() for i in range(BATCHES)])
+    est_ = D.Estimate(float(bm_.mean()), float(D.t975(BATCHES - 1) * bm_.std(ddof=1) / math.sqrt(BATCHES)))
+    equiv_check(f"M^X/G/1 Wq, {kind_} batches mean {mean_}, cv {cv_} (C-017 B1)", BA.mxg1_wq(lam_, mu_, cv_, I_), est_)
+w_, _, first_ = _sl(34.0, [_SS("s", 10.0, 4, 1.2)], 400_000, 790, process="batch", batch_kind="geometric", batch_mean=3, return_raw=True)
+I_ = BA.batch_index(BA.batches_from_timestamps(first_)); C_ = M.erlang_c(4, 3.4)
+pt_ = BA.crew_batch_wq(34.0, 10.0, 4, 1.2, I_, C_)[0]
+m_ = len(w_[0]) // BATCHES; bm_ = np.array([w_[0][i * m_:(i + 1) * m_].mean() for i in range(BATCHES)])
+approx_check("Crew of 4 with batch arrivals (C-017 crew approximation)", pt_, D.Estimate(float(bm_.mean()), float(D.t975(BATCHES - 1) * bm_.std(ddof=1) / math.sqrt(BATCHES))), 0.15, "held-out median 4.5%")
+must_raise("C-017: batch SCV needs 0 < rho < 1", lambda: BA.batch_arrival_scv(3.0, 1.2))
+
 # =====================================================================
 # Report + run record
 # =====================================================================

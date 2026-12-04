@@ -1,0 +1,19 @@
+{
+  "generated_utc": "2026-12-04T02:17:40+00:00",
+  "code_revision": "3d75c0e",
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39",
+  "packages": {
+    "numpy": "2.5.3",
+    "scipy": "1.18.1"
+  },
+  "checks_total": 133,
+  "checks_failed": 1,
+  "failures": [
+    "C-017: batch SCV needs 0 < rho < 1: raised wrong type ValueError: rho must be in (0, 1)"
+  ],
+  "equivalence_margin_relative": 0.05,
+  "alpha": 0.05,
+  "batch_means_batches": 20,
+  "wall_time_s": 12.8
+}
