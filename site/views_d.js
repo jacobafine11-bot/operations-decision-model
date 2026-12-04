@@ -35,10 +35,10 @@
 
   register({ id: "stress", key: "", title: "Waves and stress tests", group: "How we know it works", render(el) {
     el.innerHTML = `<section class="hero"><span class="eyebrow">After IS2 · making the model survive real behavior</span><h1>Orders that come in waves, and companies that break the rules</h1>
-      <p class="lede">The real footwear warehouse created 32,634 orders in only 768 different minutes, up to 594 at once. The model assumed orders arrive one at a time. This page shows the new formula for waves (C-017), lets you test it live, and reports a new benchmark of 40 sealed companies built to break the model's assumptions on purpose (C-018).</p></section>
+      <p class="lede">The real footwear warehouse created 32,634 orders in only 768 different minutes, up to 594 at once. The model assumed orders arrive one at a time. This page shows the new formula for waves (C-017), lets you test it live, reports a benchmark of companies built to break the model's assumptions on purpose (C-018), the failure that benchmark exposed, its fix (C-019), and a fresh replication.</p></section>
       <div id="st-body"></div>`;
     const body = $("#st-body", el);
-    tabs(body, ["The wave formula", "Try it live", "Stress benchmark", "Held-out test of the formula"], (i, pane) => [math, lab, bench, heldout][i](pane), "stress");
+    tabs(body, ["The wave formula", "Try it live", "Stress benchmark", "The failure and the fix (C-019)", "Held-out test of the formula"], (i, pane) => [math, lab, bench, fix, heldout][i](pane), "stress2");
   } });
 
   // ------------------------------------------------------------ tab 1
@@ -62,8 +62,10 @@
       <div class="grid g2x"><div class="card"><h4>Low bound (b2)</h4><p class="small">Use the one-worker answer, \\(c_a^2=1+(I_b-1)/\\rho\\). Too low for big crews, because it scales the in-wave delay down.</p></div>
         <div class="card"><h4>High bound (b3)</h4><p class="small">Assume every wave meets a fully busy crew, so the orders ahead of you are cleared at the whole crew's speed: \\(c_a^2=1+(I_b-1)/C(c,a)\\). Too high when workers are often idle.</p></div></div>
       <p>The model uses the <b>geometric mean</b> of the two waits, \\(\\sqrt{W_{b2}\\,W_{b3}}\\). At one worker \\(C=\\rho\\), so both bounds and the mean collapse to the exact formula. The geometric mean was chosen on an 81-case practice grid, then tested once on held-out cases (last tab).</p>
-      <h3>Step 4: lines</h3>
-      <p>The wave station's effective arrival unevenness is passed down the line by the same linking equation as before (C-009). This is the weakest piece: the station right after a wave station can be off by a lot (see the held-out tab).</p>
+      <h3>Step 4: lines (C-019)</h3>
+      <p>What leaves the wave station is not the effective unevenness from Step 2: that number only exists to make the wait formula come out right, and it blows up for idle crews (the "failure and fix" tab tells that story). Instead, the model passes on the stream's <b>long-run clumpiness</b> \\(I_b\\): a stable station sends on as many orders as it receives, so over long periods the waves are still there. The station right after the wave station blends two pictures, with the weights the linking equation already uses:</p>
+      <div class="eq"><div class="display">$$W_q=W_{\\text{smoothed}}^{\\;\\rho_w^2}\\;\\cdot\\;W_{\\text{intact}}^{\\;1-\\rho_w^2}$$</div></div>
+      <p>If the wave station is idle (\\(\\rho_w\\) near 0) the waves reach the next station intact. If it is busy (\\(\\rho_w\\) near 1) it smooths them out. There is no fitted constant. Stations further down use the linking equation as before.</p>
       ${explain("How the wave formula is built, from one worker (exact) to crews (approximate).", "The new input is one number, the wave size \\(I_b\\), measured from timestamps. Everything else is the model you already know.", "model/batch.py; docs/CHANGELOG.md C-017.")}`;
   }
 
@@ -97,43 +99,72 @@
         ${legend([["Simulation", "var(--sim)"], ["New formula", "var(--model)"], ["Old formula", "var(--ink3)"]])}
         ${f.exact ? `<div class="card"><h4>Equivalence test (TOST) at ±5%</h4><p>${chip(t.equivalent, "Equivalent within ±5%", "Not shown equivalent")} p = ${fmt.p(t.p)}. One worker is the case where the formula is exact, so it should pass whenever enough orders are simulated.</p></div>`
           : `<div class="card"><h4>Crew check</h4><p>For crews the formula is an approximation. The two bounds were ${fmt.min(f.lo)} and ${fmt.min(f.hi)}; the simulation ${bm.mean >= f.lo && bm.mean <= f.hi ? "fell between them" : "fell outside them"}. On the held-out grid the median error was 4.5%.</p></div>`}
-        ${explain("One simulated station fed by waves, compared with two formulas.", "The closer a bar is to the green simulation bar, the better. Waves add waiting that the old formula cannot see, so it usually lands far too low.", "Browser simulation (views_d.js, its own code); formulas from model/batch.py ported to JavaScript.")}`;
+        ${explain("One simulated station fed by waves, compared with two formulas.", "The closer a formula bar is to the simulation bar, the better. Waves add waiting that the old formula cannot see, so it usually lands far too low.", "Browser simulation (views_d.js, its own code); formulas from model/batch.py ported to JavaScript.")}`;
       bars($("#w-ch", out), { cats: ["Wait in line (minutes)"], series: [{ name: "Simulation", color: "var(--sim)", values: [bm.mean * 60] }, { name: "New formula", color: "var(--model)", values: [f.point * 60] }, { name: "Old formula", color: "var(--ink3)", values: [f.none * 60] }], height: 220, yf: (v) => v.toFixed(1), tf: (v) => v.toFixed(2) + " min" });
       UI.typeset(out);
     };
   }
 
   // ------------------------------------------------------------ tab 3
-  async function bench(el) {
+  async function load(el) {
+    if (S) return true;
     el.innerHTML = `<p class="muted">Loading results...</p>`;
-    try { if (!S) S = await (await fetch("stress.json")).json(); } catch (e) { el.innerHTML = `<div class="note">Could not load stress.json.</div>`; return; }
-    const H = S.hypotheses, BV = S.by_violation, pass = Object.values(H).filter((h) => h.pass).length;
+    try { S = await (await fetch("stress.json")).json(); return true; } catch (e) { el.innerHTML = `<div class="note">Could not load stress.json.</div>`; return false; }
+  }
+  async function bench(el) {
+    if (!(await load(el))) return;
+    el.innerHTML = `<p>The IS2 benchmark's companies followed the model's own assumptions. Here each company's true behavior was drawn to break them: <b>waves</b> (orders released in batches), <b>rush hours</b> (the order rate swings up and down each hour), <b>lognormal work times</b> (more very long tasks than the model's gamma shape), and <b>absences</b> (each worker misses some days). The model still saw only a 30,000-order history through the real pipeline, and never saw which rules were broken. Two versions were graded on the same companies: the frozen IS2 model (<b>old</b>, waves ignored) and the <b>refined</b> model, which measures the wave size from timestamps.</p>
+      <div id="sb-sets"></div>`;
+    tabs($("#sb-sets", el), ["Replication: 40 new companies (C-017 + C-019)", "First sealed run (C-017 only)"], (i, pane) => drawSet(pane, i === 0 ? S.replication : S.sealed, i === 0), "stress-set");
+  }
+  function drawSet(el, R, isRep) {
+    const H = R.hypotheses, BV = R.by_violation, pass = Object.values(H).filter((h) => h.pass).length;
     const val = (k, h) => (k === "S2" ? "p = " + fmt.p(h.value) : k === "S4" ? (h.value >= 0 ? "+" : "") + h.value : fmt.pct(h.value, 0));
     el.innerHTML = `<div class="grid g4">
         <div class="card stat"><span class="v">${pass}/4</span><span class="l">pre-registered rules passed</span></div>
-        <div class="card stat"><span class="v">${S.n}</span><span class="l">sealed companies; ${S.n - S.n_clean} broke at least one assumption, ${S.n_clean} broke none (a control)</span></div>
-        <div class="card stat"><span class="v">${S.m1_near}/${S.n}</span><span class="l">near-best plans, refined model (old model ${S.m0_near}, rule of thumb ${S.rule_near})</span></div>
-        <div class="card stat"><span class="v">${fmt.pct(S.wave_err_m1, 0)}</span><span class="l">median time error on wave companies with C-017 (without: ${fmt.pct(S.wave_err_m0, 0)})</span></div></div>
-      <h2>What breaks</h2>
-      <p>The IS2 benchmark's companies followed the model's own assumptions. Here each company's true behavior was drawn to break them: <b>waves</b> (orders released in batches), <b>rush hours</b> (the order rate swings up and down each hour), <b>lognormal work times</b> (more very long tasks than the model's gamma shape), and <b>absences</b> (each worker misses some days). The model still saw only a 30,000-order history through the real pipeline, and never saw which rules were broken.</p>
-      <p>Two versions were graded on the same companies: the frozen IS2 model (<b>old</b>, waves ignored) and the <b>refined</b> model with C-017, which measures the wave size from the history's timestamps.</p>
-      <h2>Scorecard</h2>
+        <div class="card stat"><span class="v">${R.m1_near}/${R.n}</span><span class="l">near-best plans, refined model (old model ${R.m0_near}, rule of thumb ${R.rule_near})</span></div>
+        <div class="card stat"><span class="v">${fmt.pct(R.wave_err_m1, 0)}</span><span class="l">median time error on wave companies, refined (old: ${fmt.pct(R.wave_err_m0, 0)})</span></div>
+        <div class="card stat"><span class="v">${fmt.spct(R.worst_over_m1, 0)}</span><span class="l">worst overprediction of time by the refined model</span></div></div>
+      ${isRep ? `<div class="note"><b>Why a replication.</b> The first sealed run exposed a defect (next tab over). After fixing it, re-scoring the same companies would not be a test, because their answers were already known. So 40 companies no test had ever touched were made and run once, with the same rules (committed first, ${esc(R.prereg_commit)}).</div>`
+        : `<div class="note"><b>This run exposed a defect.</b> In 4 companies the refined model overpredicted time by +114% to +65,377%. See "The failure and the fix". The scores below are exactly as they came out.</div>`}
+      <h3>Scorecard</h3>
       ${table(["ID", "Claim", "Result", "Pass if", ""], Object.entries(H).map(([k, h]) => [k, esc(h.criterion) + (h.detail ? `<br><span class="small muted">${esc(h.detail)}</span>` : ""), val(k, h), esc(h.pass_if), chip(h.pass)]))}
-      <div class="note"><b>Rules first.</b> These rules were committed to git (${esc(S.prereg_commit)}) before the sealed companies were run, and the run happened once. Nothing in the model changed because of these results.</div>
-      <h2>By what was broken</h2>
+      <h3>By what was broken</h3>
       <p>Median error in time through the line, and near-best plans, for each kind of violation. A company can be in more than one row.</p>
       ${table(["Violation", "Companies", "Time error, old", "Time error, refined", "Near-best, old", "Near-best, refined", "Near-best, rule of thumb"], Object.entries(BV).map(([g, v]) => [esc(g), v.companies, fmt.pct(v.M0_total_err, 1), fmt.pct(v.M1_total_err, 1), `${v.M0_near_best}/${v.companies}`, `${v.M1_near_best}/${v.companies}`, `${v.rule_near_best}/${v.companies}`]), { align: ["", "r", "r", "r", "r", "r", "r"] })}
-      <div id="sb-ch"></div>${legend([["Old model", "var(--ink3)"], ["Refined model", "var(--model)"]])}
-      ${explain("Median error in predicted time through the line, by what each company broke.", "Lower is better. Waves are where C-017 should help; elsewhere the two versions should be about equal, because the refined model reduces to the old one when the measured wave size is 1.", "results/stress_sealed.json (analysis/stress_benchmark.py).")}
-      ${S.findings ? `<h2>What it found</h2>${S.findings.map((f) => `<p>${f}</p>`).join("")}` : ""}`;
+      <div class="sbch"></div>${legend([["Old model", "var(--ink3)"], ["Refined model", "var(--model)"]])}
+      ${explain("Median error in predicted time through the line, by what each company broke.", "Lower is better. Waves are where the refinement should help; with random arrivals the two versions agree, because the measured wave size is 1. Absences hurt both versions equally: the order history does not record who was at work, so the model assumes full crews.", `results/stress_${isRep ? "replication" : "sealed"}.json (analysis/stress_benchmark.py).`)}`;
     const ks = Object.keys(BV);
-    bars($("#sb-ch", el), { cats: ks, series: [{ name: "Old model", color: "var(--ink3)", values: ks.map((k) => BV[k].M0_total_err * 100) }, { name: "Refined model", color: "var(--model)", values: ks.map((k) => BV[k].M1_total_err * 100) }], height: 260, yf: (v) => v.toFixed(0) + "%", tf: (v) => v.toFixed(1) + "%", yl: "Median time error" });
+    bars($(".sbch", el), { cats: ks, series: [{ name: "Old model", color: "var(--ink3)", values: ks.map((k) => BV[k].M0_total_err * 100) }, { name: "Refined model", color: "var(--model)", values: ks.map((k) => BV[k].M1_total_err * 100) }], height: 260, yf: (v) => v.toFixed(0) + "%", tf: (v) => v.toFixed(1) + "%", yl: "Median time error" });
+  }
+
+  // ------------------------------------------------------------ tab: C-019
+  const big = (x) => (Math.abs(x) >= 9 ? `${fmt.int(x + 1)}× too high` : fmt.spct(x, 0));
+  const bigAbs = (x) => (x >= 9 ? `${fmt.int(x + 1)}× off` : fmt.pct(x, 1));
+  async function fix(el) {
+    if (!(await load(el))) return;
+    const F = S.c019, Hh = F.hypotheses, RS = S.rescore;
+    const vh = (k, h) => (k === "H1" ? fmt.spct(h.value, 0) : fmt.pct(h.value, k === "H4" ? 0 : 1));
+    el.innerHTML = `<h2>What broke</h2>
+      <p>In the first sealed run, four companies had a wave station staffed by a big crew that was mostly idle. The C-017 line rule passed down an "effective unevenness" built to make the wait formula come out right at the wave station. That number divides by the chance an order has to wait, which is almost 0 for an idle crew, so it exploded. At company S50 the next station's true wait was 4.3 minutes. The model predicted 6,770 minutes.</p>
+      <p>The C-017 held-out test never had a lightly loaded wave station, so it could not catch this. That was a gap in the test's design, and it is recorded in the journal as one.</p>
+      <h2>The fix</h2>
+      <p>Pass on the stream's long-run clumpiness instead of the effective unevenness, and let the next station blend "waves smoothed out" with "waves intact" by how busy the wave station is (formula in the first tab). It was picked from five candidates on 72 practice lines, then tested once.</p>
+      <h2>Held-out test: ${esc(F.score)}</h2>
+      <p>${F.lines} new three-station lines, wave crews of 3 to 30 at loads from 0.2 to 0.9, rules committed first (${esc(F.prereg_commit)}).</p>
+      ${table(["ID", "Claim", "Result", "Pass if", ""], Object.entries(Hh).map(([k, h]) => [k, esc(h.what), vh(k, h), esc(h.pass_if), chip(h.pass)]))}
+      <p class="small muted">For comparison, the C-017 rule on the same lines: next-station median error ${fmt.pct(F.reference.C017_next_median, 0)}, worst ${big(F.reference.C017_next_max)}.</p>
+      <h3>Why H4 failed</h3>
+      ${table(["Wave-station load", "Lines", "New rule wins", "New rule, median error", "C-017 rule, median error"], Object.entries(F.by_load).map(([k, v]) => [k, v.lines, `${v.wins}/${v.lines}`, fmt.pct(v.new_median, 1), bigAbs(v.old_median)]), { align: ["r", "r", "r", "r", "r"] })}
+      <div class="note"><b>Honest reading.</b> The new rule removes the explosions entirely and wins whenever the wave station is not very busy. At 90% load it predicts the next station about 40% too high, because it still gives 19% weight to "waves intact" when a busy station has already smoothed them out. Changing that weight now would be tuning to this test, so it is left for a new derivation and a new test. C-019 stays the default because a 40% overprediction in one corner beats predictions that are off by a factor of a thousand.</div>
+      <h3>The first sealed set, re-scored (descriptive, not a test)</h3>
+      <p>Worst overprediction ${fmt.spct(RS.worst_total_err_new, 0)} (was ${big(RS.worst_total_err_old_M1)}); wave companies' median time error ${fmt.pct(RS.waves_median_err.old_M1, 0)} → ${fmt.pct(RS.waves_median_err.new, 0)}; near-best plans ${RS.near_best_new} of 40 (C-017 alone: ${RS.near_best_old_M1}, because in one company the explosion had pushed toward the right plan by accident).</p>
+      ${explain("The defect found by the stress benchmark, the fix, and the fix's own pre-registered test.", "Read the scorecard first, then the load table: it shows exactly where the fix works and where it does not.", "results/c019_dev.json, c019_heldout.json, stress_sealed_rescored.json; docs/PREREGISTRATION_C019.md; CHANGELOG C-019.")}`;
   }
 
   // ------------------------------------------------------------ tab 4
   async function heldout(el) {
-    el.innerHTML = `<p class="muted">Loading results...</p>`;
-    try { if (!S) S = await (await fetch("stress.json")).json(); } catch (e) { el.innerHTML = `<div class="note">Could not load stress.json.</div>`; return; }
+    if (!(await load(el))) return;
     const C = S.c017;
     el.innerHTML = `<p>Before the formula was used anywhere, it was tested once on cases it had never seen, with pass rules committed first (commit ${esc(C.prereg_commit)}). Result: <b>${esc(C.score)}</b>.</p>
       <h3>H1: one worker, where the formula should be exact</h3>
@@ -143,7 +174,7 @@
       ${explain("Median absolute error of each way of handling waves for crews, across 36 held-out cases.", `Ignoring waves was off by ${fmt.pct(C.H2.median_abs_none, 0)}. The method the model uses was off by ${fmt.pct(C.H2.median_abs, 1)} (90th percentile ${fmt.pct(C.H2.p90_abs, 1)}), and beat ignoring waves in ${fmt.pct(C.H2.beats_none, 0)} of cases.`, "results/c017_heldout.json.")}
       <h3>H3: eight three-station lines</h3>
       <p>Time through the whole line: median error <b>${fmt.pct(C.H3.median_abs_total, 1)}</b> (ignoring waves: ${fmt.pct(C.H3.median_abs_total_ignoring, 0)}). Waits at stations after the wave station: <b>${fmt.pct(C.H3.median_abs_downstream, 1)}</b>, just inside the 20% limit.</p>
-      <div class="note"><b>Weak point, found after the results.</b> The station right after a wave station can be off by up to +103% when the wave station is lightly loaded: the linking equation passes too much of the wave pattern down the line. Total time stays accurate because the first station dominates. Fixing it needs a new derivation and its own test.</div>`;
+      <div class="note"><b>Weak point, found after the results.</b> The station right after a wave station could be off by up to +103% when the wave station was lightly loaded. The stress benchmark later showed it could be far worse with big idle crews. Fixed by C-019 (previous tab).</div>`;
     const M = [C.H2.median_abs_none, C.H2.median_abs_b2, C.H2.median_abs_b3, C.H2.median_abs];
     bars($("#ho-ch", el), { cats: ["Ignoring waves", "Low bound b2", "High bound b3", "Geometric mean"], series: [{ name: "Median error", color: "var(--model)", values: M.map((x) => x * 100) }], height: 240, yf: (v) => v.toFixed(0) + "%", tf: (v) => v.toFixed(1) + "%" });
   }

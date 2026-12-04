@@ -709,6 +709,28 @@ from stress import work_times as _wt
 _x = _wt(_lg, 10.0, 0.8, 2_000_000, "lognormal")
 check("Lognormal work times keep the stated mean and cv", abs(_x.mean() * 10 - 1) < 0.005 and abs(_x.std() / _x.mean() / 0.8 - 1) < 0.01, f"mean {_x.mean()*60:.3f} min, cv {_x.std()/_x.mean():.3f}")
 
+section("C-019: the station after a wave station",
+        "Pass on the wave stream's long-run dispersion I; blend 'smoothed' and 'intact' by the linking equation's weights.")
+_C = M.erlang_c(3, 2.4); _lk = M.departure_scv(6.0, 0.9, 0.5, 4)
+_wi = BA.crew_batch_wq(24.0, 10.0, 3, 0.9, 6.0, _C)[0]; _ws = _C / (30.0 - 24.0) * (_lk + 0.81) / 2
+check("L1 idle wave station (rho_w = 0): next station gets the waves intact", abs(BA.after_wave_wq(24.0, 10.0, 3, 0.9, 6.0, _C, _lk, 0.0) - _wi) < 1e-15, f"{_wi:.6f}")
+check("L1 saturated wave station (rho_w = 1): next station gets the smoothed stream", abs(BA.after_wave_wq(24.0, 10.0, 3, 0.9, 6.0, _C, _lk, 1.0) - _ws) < 1e-15, f"{_ws:.6f}")
+_mid = BA.after_wave_wq(24.0, 10.0, 3, 0.9, 6.0, _C, _lk, 0.6)
+check("L1 in between, the blend lies between the two mechanisms", min(_wi, _ws) <= _mid <= max(_wi, _ws), f"{_mid:.6f}")
+_mk = lambda I: M.Operation(stations=(M.Station("w", 4.0, 30, 1.0), M.Station("n", 10.0, 3, 0.9), M.Station("t", 8.0, 4, 1.0)),
+                            external_arrivals=(24.0, 0.0, 0.0), routing=((0, 1, 0), (0, 0, 1), (0, 0, 0)), arrival_batch_index=I)
+_r1, _r6 = M.evaluate(_mk(1.0)).station_results, M.evaluate(_mk(6.0)).station_results
+_cw = M.erlang_c(30, 6.0); _w0 = BA.crew_batch_wq(24.0, 4.0, 30, 1.0, 6.0, _cw)[0]
+check("L2 wave station's own wait unchanged from C-017", abs(_r6[0].Wq - _w0) < 1e-12, f"{_w0*60:.4f} min")
+check("L2 C-018 blow-up case (idle crew of 30): next-station wait stays bounded by the 'intact' mechanism",
+      _r6[1].Wq <= BA.crew_batch_wq(24.0, 10.0, 3, 0.9, 6.0, M.erlang_c(3, 2.4))[0] * (1 + 1e-12), f"{_r6[1].Wq*60:.2f} min")
+check("L2 batch index 1 still leaves a line unchanged", all(abs(a.Wq - b.Wq) < 1e-15 for a, b in zip(_r1, M.evaluate(M.Operation(stations=_mk(1.0).stations, external_arrivals=(24.0, 0.0, 0.0), routing=_mk(1.0).routing)).station_results)), "identical")
+w_, _, first_ = _sl(24.0, [_SS("w", 4.0, 30, 1.0), _SS("n", 10.0, 3, 0.9), _SS("t", 8.0, 4, 1.0)], 600_000, 901, process="batch", batch_kind="fixed", batch_mean=6, return_raw=True)
+_I = BA.batch_index(BA.batches_from_timestamps(first_)); _p = M.evaluate(_mk(_I)).station_results[1].Wq
+m_ = len(w_[1]) // BATCHES; bm_ = np.array([w_[1][i * m_:(i + 1) * m_].mean() for i in range(BATCHES)])
+approx_check("Next station after an idle wave crew of 30 (C-019; the old rule was off by orders of magnitude here)", _p,
+             D.Estimate(float(bm_.mean()), float(D.t975(BATCHES - 1) * bm_.std(ddof=1) / math.sqrt(BATCHES))), 0.25, "held-out median 11.3% at the next station")
+
 # =====================================================================
 # Report + run record
 # =====================================================================

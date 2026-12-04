@@ -20,6 +20,42 @@ which is tighter than reality (coverage short by 0.6 to 1.5 points at a 99.3% ta
 point carries most of the cost). No change made; the bias is reported with every money figure.
 **Script note:** B5's code included a partial 13th month (Spearman 0.71); on the rule's 12 months it is 0.78.
 
+---
+
+## C-019 — The station after a wave station: pass on long-run dispersion, blend by load
+**Date:** 2026-12-04
+**Triggered by:** C-018 finding 1 (C-017 propagated a waiting-matched SCV that divides by Erlang C and
+exploded for idle big crews: +114% to +65,377% on 4 sealed companies).
+**Mechanism (model/batch.py after_wave_wq, model/opsmodel.py arrival_variability):**
+(1) the wave station's own wait is unchanged (C-017); (2) what is passed down is the stream's long-run
+dispersion I (a stable station sends on as many orders as it receives, so long-run count variance is
+preserved); (3) the next station blends two mechanisms in log space with the linking equation's own weights,
+Wq = W_smoothed^(rho_w^2) x W_intact^(1 - rho_w^2), where W_smoothed is E2 with the linking equation applied
+to I and W_intact is the C-017 crew formula with the same I. No fitted constant.
+**Chosen on** a 72-line development grid (results/c019_dev.json; candidates A to D written first, E added
+after seeing them, at the development stage): next-station median error 101% -> 8.7%, total time 53% -> 3.8%.
+**Pre-registered (066c25b), run once:**
+- Held-out grid, 144 new lines (results/c019_heldout.json): **4 of 5.** H1 worst next-station
+  overprediction +143% (limit +150%; the C-017 rule's worst was +94 million %): PASS. H2 next-station median
+  11.3%: PASS. H3a total time median 3.4%: PASS. H3b total time 90th percentile 8.8%: PASS. H4 beats the
+  C-017 rule at the next station in 73% of lines (rule >= 90%): **FAIL.**
+- Stress replication, 40 new companies S100-S119, L100-L119 (results/stress_replication.json): **4 of 4.**
+  S1 near-best 35 of 40 (87.5%); S2 vs rule of thumb 35 vs 11, discordant 25 vs 1, p = 8.0e-7; S3 wave
+  companies improved 18 of 18 (median time error 36.9% -> 13.1%); S4 35 vs 31. Worst overprediction +8%.
+**Why H4 failed (after the results):** by wave-station load the new rule wins 36/36 lines at 0.2, 36/36 at
+0.45, 29/36 at 0.75 and 4/36 at 0.9. At 0.9 it overpredicts by a median +40%: the 19% weight on "intact"
+(itself +286% there) is too much, because a busy station smooths waves faster than rho^2 implies (B alone was
++11%). The weight's shape is the next thing to derive; it was not tuned on this grid.
+**Decision:** C-019 stays the default. It removes the catastrophic failure (no prediction above +143% vs
++94,000,000%) and passed every other rule, but at very busy wave stations the next station runs about 40%
+high; this is stated wherever C-019 is shown. Jacob's call whether to keep this default for the paper.
+**Descriptive re-score of the C-018 set (results/stress_sealed_rescored.json; not a test, results known):**
+worst total-time overprediction +3% (was +65,377%); wave companies median error 41% -> 29%, better than M0
+in 15 of 15; near-best 32 of 40 (C-017 alone 33: in one company the blow-up had pushed toward the right
+plan by accident).
+
+---
+
 ## C-018 — Stress benchmark: 40 sealed companies that break the model's assumptions
 **Date:** 2026-12-04
 **Triggered by:** the IS2 benchmark's honest limit (C-010): its companies followed the model's own
@@ -46,7 +82,7 @@ waves 48.4% -> 41.0% (8/12/2 of 15); absences 47.9% -> 45.1% (10/12/2 of 17); no
 2. *Absences are the largest unmodeled effect.* 17 companies; median time error near 47% for both
    versions, near-best 12 of 17. The order table does not record who was present, so the model sees full
    crews. Days with a missing worker run far busier than average (waits are convex in load).
-   Candidate fix: measure present workers per day from overlapping start and finish times (C-020).
+   Candidate fix: measure present workers per day from overlapping start and finish times (a future entry).
 3. *Where nothing is broken the model is still exact:* random-arrival companies 1.6% median error,
    11 of 11 near-best. On waves without absences C-017 cut the median error from 23.6% to 7.9%.
 
