@@ -46,6 +46,12 @@ rule. Costs as in Part 1.
 | B6 | Busy hours: share of orders from 10:00 to 14:59 | year 2 within ±3 points of year 1's share, and the same peak hour |
 | B7 | Decision stability: re-run Part 1's flow sweep on year-2 arrival patterns, base assumptions | inventory strategy still ranked first (by its realized year-2 saving), and pick-to-light still turns positive between 10 and 15 minutes per order |
 
+**Clarification added before year 2 was opened (with the backtest code, after a dry run on year 1 only):**
+B7's flip is operationalized as pick-to-light below GBP 5,000 a year at 10 minutes per order and above
+GBP 5,000 at 15 minutes (year 1: 1,045 and 16,930), with the inventory strategy's realized year-2 saving per
+year above the best flow change at 10 minutes. B5's "same month last year" pairs each year-2 month with
+the same calendar month of year 1. The code that runs B1 to B7 is `analysis/is3_backtest.py` at this commit.
+
 **Reported, not gated:** the same by month; coverage at the old rule; MAPE of the monthly forecast;
 lumpy products separately.
 

@@ -35,6 +35,14 @@ check("kept + removed = raw", int(vc.sum()) == len(df) and int(vc.get("kept", 0)
 kept = df[fate.fate.values == "kept"]
 check("N1: product count after uppercasing matches audit", kept.StockCode.str.upper().nunique() == A["skus_total"],
       f"{kept.StockCode.nunique():,} raw codes -> {kept.StockCode.str.upper().nunique():,} products")
+sys.path.insert(0, str(ROOT / "analysis"))
+import is3_clean  # noqa: E402
+check("shared cleaning function reproduces every year-1 fate", (is3_clean.clean(df).values == fate.fate.values).all())
+try:
+    ORI.load_year2("/nonexistent.xlsx"); sealed_ok = False
+except SystemExit as e:
+    sealed_ok = "sealed" in str(e) or not ORI.APPROVAL.exists()
+check("year-2 loader refuses while sealed", sealed_ok and not ORI.APPROVAL.exists())
 before = (ORI.OUT / "derived" / "row_fate.csv.gz").read_bytes()
 subprocess.run([sys.executable, str(ROOT / "analysis" / "is3_year1_audit.py")], check=True, capture_output=True)
 check("audit is reproducible (identical fates on re-run)", (ORI.OUT / "derived" / "row_fate.csv.gz").read_bytes() == before)

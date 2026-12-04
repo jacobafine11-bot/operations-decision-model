@@ -83,3 +83,19 @@ def load_year1() -> pd.DataFrame:
 
 if __name__ == "__main__":
     print(json.dumps(convert(sys.argv[1]), indent=1))
+
+
+APPROVAL = OUT / "UNSEAL_APPROVED.txt"
+
+
+def load_year2(xlsx: str) -> pd.DataFrame:
+    """Year 2, for the pre-registered backtest only. Refuses unless UNSEAL_APPROVED.txt exists (written only
+    after Jacob approves opening the seal) and the original file matches its recorded hash.
+    Drops the 2009-2010 sheet's rows dated on or after the seal (duplicates of the 2010-2011 sheet)."""
+    if not APPROVAL.exists():
+        raise SystemExit("Year 2 is sealed. It opens only after the go/no-go decision is recorded in UNSEAL_APPROVED.txt.")
+    if sha256(Path(xlsx)) != SOURCE_SHA256:
+        raise SystemExit("Checksum mismatch: not the downloaded file.")
+    s2 = pd.read_excel(xlsx, sheet_name="Year 2010-2011", dtype={"Invoice": str, "StockCode": str, "Description": str, "Country": str})
+    s2 = s2[COLS].copy(); s2["source_sheet"] = "Year 2010-2011"; s2["source_row"] = s2.index + 2
+    return s2
