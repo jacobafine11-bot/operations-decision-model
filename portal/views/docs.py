@@ -23,6 +23,9 @@ DOCS = {
     "D11 derivation (compound demand)": ("docs/is3/D11_DERIVATION.md", "Whiteboard derivation of the Panjer recursion, with a hand example"),
     "Pre-registration D11": ("docs/is3/PREREGISTRATION_D11.md", "Rules for the compound-demand test, committed first"),
     "D11 results": ("docs/is3/D11_RESULTS.md", "Generated: the compound-demand test, run once"),
+    "Pre-registration Stage B": ("docs/is3/PREREGISTRATION_STAGE_B.md", "Olist, forecasting, PSA, lookalike, practice backtest"),
+    "Pre-registration Stage B2": ("docs/is3/PREREGISTRATION_STAGE_B2.md", "Fixes D13 to D15 on a fresh lookalike"),
+    "Pre-registration Stage C": ("docs/is3/PREREGISTRATION_STAGE_C.md", "The year-1 decision and the year-2 backtest rules, with the gate"),
     "Commit history": ("docs/GIT_HISTORY.txt", "Plain-text copy of the git log"),
 }
 name = st.selectbox("Document", list(DOCS), format_func=lambda k: f"{k}: {DOCS[k][1]}")

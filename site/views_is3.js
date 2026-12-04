@@ -40,14 +40,23 @@
   // ================================================================= STEP 2 TESTS
   let PAIRS = null;
   register({ id: "is3tests", key: "", title: "IS3 Step 2 tests", group: "Independent Study 3", render(el) {
-    el.innerHTML = `<section class="hero"><span class="eyebrow">Independent Study 3 · fixing what the audit found</span><h1>Stock levels for lumpy demand: the D11 test</h1>
+    el.innerHTML = `<section class="hero"><span class="eyebrow">Independent Study 3 · fixing what the audit found</span><h1>Every test, and what it decided</h1>
       <p class="lede">The old stock rule assumes weekly demand follows a bell curve. This company's orders come in a few huge lines and many small ones. D11 replaces the bell curve with the exact distribution of a random number of order lines with sizes from the product's own history, then tests it on weeks the rule never saw.</p></section><div id="t-body"><p class="muted">Loading...</p></div>`;
     (async () => { try { if (!J) J = await (await fetch("is3.json")).json(); } catch (e) { $("#t-body", el).innerHTML = `<div class="note">Could not load is3.json.</div>`; return; } drawTests($("#t-body", el)); })();
   } });
 
   function drawTests(el) {
     const R = J.d11, s = R.gated, T = [0.8, 0.9, 0.95], pc = (x) => fmt.pct(x, 1), k = (r, t) => s[`${r}_${t}`];
-    el.innerHTML = `<div class="grid g4">
+    const SBd = J.scoreboard, tone = { pass: "pass", fail: "fail", info: "info", audit: "info" };
+    const sbHTML = SBd ? `<h2 style="margin-top:0">Every IS3 test so far</h2>${table(["Stage", "Test", "Type", "Result"], SBd.rows.map((r) => [esc(r[0]), esc(r[1]), esc(r[2]), `<span class="chip ${tone[r[4]]}">${r[4] === "pass" ? "Pass" : r[4] === "fail" ? "Failed or partial" : "Recorded"}</span> ${esc(r[3])}`]))}
+      <p class="small muted">Every gated test had its rules committed before it ran, and ran once. Failures stay in the record with their mechanism.</p>
+      <h2>The decision for the case company, from year 1 only</h2>${table(["Change", "GBP per year (base case)"], SBd.ranked.map((x) => [esc(x.change.replace(/_/g, " ")), fmt.int(x.value_per_year)]), { align: ["", "r"] })}
+      <ul><li><b>Inventory strategy comes first in every scenario,</b> even if only 10% of shortages are lost sales (${fmt.int(SBd.lost_sales_sweep[0].model_value_per_year)} a year).</li>
+      <li><b>Pick-to-light only pays if picking takes about 15 minutes or more per order.</b> Measure that before buying automation.</li>
+      <li><b>Adding staff never pays here:</b> at this volume, orders hardly wait.</li>
+      <li><b>Known weakness:</b> on year 1 the realized saving was about half the promise. The year-2 backtest checks it.</li></ul>
+      <h2>Step 2a in detail: the D11 test</h2>` : "";
+    el.innerHTML = sbHTML + `<div class="grid g4">
         <div class="card stat"><span class="v">${R.passed}/${R.card.length}</span><span class="l">pre-registered criteria passed</span></div>
         <div class="card stat"><span class="v">${fmt.int(s.pairs)}</span><span class="l">product-weeks scored, Mar to Aug 2010</span></div>
         <div class="card stat"><span class="v">${pc(k("compound", 0.8))}</span><span class="l">delivered at an 80% target (old rule: ${pc(k("normal", 0.8))})</span></div>

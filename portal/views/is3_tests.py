@@ -22,6 +22,28 @@ Each fix the year-1 audit called for goes through the same cycle as IS2: **deriv
 system works, verify the math, write the test rules and commit them, then run the test once.**
 """)
 
+import sys as _sys
+_sys.path.insert(0, str(core.ROOT / "analysis"))
+import is3_scoreboard as SB  # noqa: E402
+B = SB.scoreboard()
+st.header("Every IS3 test so far")
+st.dataframe(pd.DataFrame([r[:4] for r in B["rows"]], columns=["Stage", "Test", "Type", "Result"]), hide_index=True, width="stretch")
+st.caption("Every gated test had its rules committed to GitHub before it ran, and ran once. Failures stay in the record "
+           "with their mechanism (docs/CHANGELOG.md, C-014 to C-016).")
+st.header("The decision for the case company (from year 1 only)")
+st.dataframe(pd.DataFrame([{"Change": r["change"].replace("_", " "), "GBP per year (base case)": round(r["value_per_year"])} for r in B["ranked"]]),
+             hide_index=True, width="stretch")
+st.markdown("""
+- **Inventory strategy comes first in every scenario:** positive across holding costs, margins and lost-sales shares
+  (even if only 10% of shortages are lost sales, the rest back-ordered).
+- **Pick-to-light only pays if picking takes about 15 minutes or more per order.** That is the one number to measure
+  before buying automation.
+- **Adding staff never pays here:** at this company's volume, orders hardly wait.
+- **Known weakness:** on year 1 the realized saving was about half of the promise. The year-2 backtest checks it (B3).
+""")
+with st.expander("Lost-sales sweep for the inventory change"):
+    st.dataframe(pd.DataFrame([{"Share of a shortage that is a lost sale": f"{x['lost_share_of_margin']:.0%}", "Target (critical ratio)": f"{x['critical_ratio']:.3f}",
+                                "GBP per year": round(x["model_value_per_year"])} for x in B["lost_sales_sweep"]]), hide_index=True, width="stretch")
 st.header("D11: stock levels for lumpy demand (compound Poisson)")
 s, card = R["gated"], R["card"]
 a, b, c, d = st.columns(4)

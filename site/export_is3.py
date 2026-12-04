@@ -36,6 +36,9 @@ if d11.exists():
     cols_p = ["product", "week", "gated", "demand", "lam"] + [f"{c}_{t}" for t in (0.8, 0.9, 0.95) for c in ("Sc", "Sn")]
     pr["lam"] = pr["lam"].round(3); pr["gated"] = pr["gated"].astype(int)
     pr[cols_p].to_csv(ROOT / "site" / "is3_d11_pairs.csv", index=False)
+sys.path.insert(0, str(ROOT / "analysis"))
+import is3_scoreboard as SB  # noqa: E402
+J["scoreboard"] = SB.scoreboard()
 (ROOT / "site" / "is3.json").write_text(json.dumps(J, separators=(",", ":"), default=str))
 tot = sum(v["rows"] for v in months.values())
 assert tot == A["raw_rows"], tot
