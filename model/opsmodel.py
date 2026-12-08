@@ -460,6 +460,7 @@ class Operation:
     rho_max: float = 0.95      # sustainable utilization cap used in X
     hours_per_year: float = 2000.0
     arrival_batch_index: float = 1.0  # C-017: I = E[X^2]/E[X] of outside order batches; 1 = one at a time
+    arrival_scv: float = 1.0   # C-021: Ca,1^2 of outside arrivals, measured by pipeline/arrivals.py; 1 = Poisson
 
     def with_changes(self, **kw) -> "Operation":
         return replace(self, **kw)
@@ -512,6 +513,12 @@ def arrival_variability(op: Operation, lam) -> list[float]:
     propagation (splits and merges) is not implemented."""
     n = len(op.stations)
     I = float(getattr(op, "arrival_batch_index", 1.0) or 1.0)
+    ca2 = float(getattr(op, "arrival_scv", 1.0))
+    if not (ca2 > 0 and math.isfinite(ca2)):
+        raise ModelError(f"arrival_scv must be positive and finite, got {ca2!r}")
+    if abs(ca2 - 1.0) > 1e-12 and I > 1.0 + 1e-12:
+        raise ModelError("arrival_scv and arrival_batch_index both describe clumping of outside orders; "
+                         "set one of them (C-021 guardrail against double counting)")
     if n == 0 or not is_serial_line(op):
         # Batch arrivals in a general network: apply C-017 at stations fed
         # only by outside orders; others keep cv 1 (pre-C-009 behavior).
@@ -522,10 +529,12 @@ def arrival_variability(op: Operation, lam) -> list[float]:
             fed_inside = n > 0 and P[:, j].sum() > 0
             if I > 1.0 + 1e-12 and g[j] > 0 and not fed_inside and l > 0:
                 out.append(math.sqrt(_batch_scv(st, l, I)))
+            elif g[j] > 0 and not fed_inside:
+                out.append(math.sqrt(ca2))   # C-021: measured outside variability
             else:
-                out.append(1.0)
+                out.append(1.0)              # merges and internal feeds: not propagated (documented limit)
         return out
-    out, scv = [], 1.0               # outside orders arrive at random
+    out, scv = [], ca2               # C-021: outside orders' measured Ca,1^2 (1.0 = Poisson)
     waves = I > 1.0 + 1e-12
     rho_wave = None
     for k, (st, l) in enumerate(zip(op.stations, lam)):

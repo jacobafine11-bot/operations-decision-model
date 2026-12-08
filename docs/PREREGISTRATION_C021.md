@@ -90,3 +90,24 @@ only), so this tests Equation 8 itself.
 
 Whatever happens is recorded in docs/CHANGELOG.md as C-021. No rule above changes after results are seen; any
 change becomes a dated amendment and is reported as such.
+
+## Amendment 1 (2026-12-08, after A1 failed; written before the held-out run below)
+
+**What failed.** A1 as pre-registered failed in all three cases: estimates 4% to 9% below the truth, and the 90%
+intervals did not cover it. B1 to B4 passed.
+
+**Mechanism (diagnosed on the same development seeds 11 to 13 only).** The rate curve is estimated from the same
+arrivals it rescales. A month x weekday x hour cell holds about four days, so the fitted curve absorbs part of
+the randomness and the rescaled gaps look steadier than they are. Pooling weekdays removes the bias when weekdays
+are alike but overstates by up to 16% when they differ (tested with Monday 1.3x, Sunday 0.6x). A month x hour
+curve times a weekday level factor (`cells="month_weekday_month"`) stayed within 4% in all six development cases,
+with a residual bias of about -3%. The bootstrap interval holds the curve fixed, so it is too narrow to cover a
+bias that size: it is a sampling-only interval.
+
+**Amended method.** `cells="month_weekday_month"` becomes the default. The interval is reported as sampling-only;
+the measured method error (about -3% on development data) is reported beside it. Materiality: a 3% error in
+Ca,1^2 changes the Kingman factor (Ca^2 + Cs^2)/2 by about 1.5% when Cs^2 is near 1.
+
+**Held-out test H1 (run once, after this commit).** Six fresh synthetic sets, seeds 21 to 26: true SCV 0.5, 1.0,
+2.0, each without and with the weekday effect above. Pass if every estimate is within ±8% of the truth. Interval
+coverage is reported, not gated.

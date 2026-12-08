@@ -734,6 +734,11 @@ approx_check("Next station after an idle wave crew of 30 (C-019; the old rule wa
 # =====================================================================
 # Report + run record
 # =====================================================================
+# C-021 Part A (Upgrade 2): measured outside-arrival variability
+sys.path.insert(0, str(ROOT / "tests"))
+import c021_upgrade2  # noqa: E402
+c021_upgrade2.run(check, section, op_hr)
+
 n_fail = len(FAILURES)
 elapsed = time.time() - T0
 
