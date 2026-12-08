@@ -47,7 +47,11 @@ with t1:
             with tempfile.TemporaryDirectory() as td:
                 p = Path(td) / "o.parquet"
                 df.to_parquet(p, index=False)
-                est = estimate_stations(str(p))
+                try:
+                    est = estimate_stations(str(p))
+                except Exception as e:  # ModelError from the estimator: say why, never crash the page
+                    st.error(f"The data passed the gate but cannot be turned into rates: {e}")
+                    st.stop()
             out = pd.DataFrame([{"Station": e.station, "Arrivals/hr": e.arrival_rate,
                                  "Speed/hr per worker": e.service_rate,
                                  "Variability (cv)": e.service_cv, "Orders": e.n_orders} for e in est])

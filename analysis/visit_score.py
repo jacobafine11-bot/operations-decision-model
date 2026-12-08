@@ -163,10 +163,10 @@ def score(orders_csv, presence_csv):
     return out
 
 
-def make_synthetic(path, absences=True, seed=7, drift=1.0):
+def make_synthetic(path, absences=True, seed=7, drift=1.0, mu=None):
     """A fake visit with a known truth, for checking this script (not for any claim about the model)."""
     rng = np.random.default_rng(seed); rows, pres = [], []
-    MU = {"picking": 8.0, "packing": 13.0, "loading": 25.0}; CV = {"picking": 0.8, "packing": 0.6, "loading": 1.0}
+    MU = mu or {"picking": 8.0, "packing": 13.0, "loading": 25.0}; CV = {"picking": 0.8, "packing": 0.6, "loading": 1.0}
     CREW = {"picking": 3, "packing": 2, "loading": 1}
     for d in range(8):
         ses = f"2027-01-{d + 4:02d}"; t0 = pd.Timestamp(ses + " 08:00"); H = 6.0
@@ -204,7 +204,8 @@ if __name__ == "__main__":
         with tempfile.TemporaryDirectory() as td:
             td = Path(td)
             for name, kw in (("A truth = model, with absences", {}), ("B truth = model, no absences", {"absences": False}),
-                             ("C picking 30% slower on test days (must fail)", {"drift": 1.3})):
+                             ("C picking 30% slower on test days (must fail)", {"drift": 1.3}),
+                             ("D clear bottleneck at packing (V3 must be scored)", {"mu": {"picking": 9.5, "packing": 10.0, "loading": 30.0}})):
                 make_synthetic(td, **kw)
                 r = score(td / "orders.csv", td / "presence.csv")
                 print(name, "|", r["status"], "|", "; ".join(f"{c['id']} {'PASS' if c['pass'] else ('n/a' if c['pass'] is None else 'FAIL')} ({c['value']})" for c in r["card"]))

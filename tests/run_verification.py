@@ -38,7 +38,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "model"))
 sys.path.insert(0, str(ROOT / "simulation"))
 
-import numpy as np  # noqa: E402
+import numpy as np
+import pandas as pd  # noqa: E402
 from scipy import stats as sp  # noqa: E402
 
 import des as D  # noqa: E402
@@ -208,6 +209,35 @@ _lr = np.log(_a.waits[1].hi / M.evaluate(_lineop).station_results[1].Wq)
 check("Approximation term alone gives the measured spread (C-012)",
       abs(_lr - 1.645 * U.APPROX_SD_DOWNSTREAM) < 0.02,
       f"log(upper/point) {_lr:.3f} vs 1.645 x {U.APPROX_SD_DOWNSTREAM} = {1.645 * U.APPROX_SD_DOWNSTREAM:.3f}")
+
+# C-022 regression: draws past capacity must give an unbounded range, never nan.
+import math as _m  # noqa: E402
+_tight = M.Operation(stations=(M.Station("P", 8.0, 3, 0.8), M.Station("K", 13.0, 2, 0.6), M.Station("L", 25.0, 1, 1.0)),
+                     external_arrivals=(20.0, 0.0, 0.0), routing=((0, 1, 0), (0, 0, 1), (0, 0, 0)))
+_iv2 = U.intervals(_tight, [30, 30, 30], 30, draws=1000, seed=1)
+_vals = [x for w in _iv2.waits for x in (w.lo, w.hi)] + [_iv2.total.lo, _iv2.total.hi]
+check("Ranges with past-capacity draws are unbounded, not nan (C-022)",
+      not any(_m.isnan(v) for v in _vals) and _iv2.total.hi == _m.inf and _iv2.total.p_unstable > 0.05,
+      f"{_iv2.total.p_unstable:.0%} of draws past capacity; total range {_iv2.total.lo*60:.1f} to {_iv2.total.hi} min")
+_iv3 = U.intervals(_tight, [10**6] * 3, 10**6, draws=400, seed=1)
+check("Fully stable inputs keep finite ranges after the fix (C-022)",
+      all(_m.isfinite(w.hi) for w in _iv3.waits) and _m.isfinite(_iv3.total.hi), "1,000,000 observations per input")
+
+# C-022 regression: estimator refuses, with a reason, inputs it cannot estimate (was a crash).
+import tempfile as _tf  # noqa: E402
+sys.path.insert(0, str(ROOT / "pipeline"))
+from estimate import estimate_stations as _es  # noqa: E402
+_t = pd.Timestamp("2027-01-12 08:00")
+_df = pd.DataFrame({"order_id": ["a", "b"], "station": ["s", "s"], "arrived_at": [_t, _t],
+                    "started_at": [_t, _t], "finished_at": [_t + pd.Timedelta(minutes=5), _t + pd.Timedelta(minutes=7)]})
+with _tf.TemporaryDirectory() as _d:
+    _df.to_parquet(_d + "/o.parquet", index=False)
+    try:
+        _es(_d + "/o.parquet"); _msg = None
+    except ModelError as _e:
+        _msg = str(_e)
+check("Estimator refuses a station whose orders all arrive at once, with the reason (C-022)",
+      _msg is not None and "same moment" in _msg, _msg or "no error raised")
 
 # C-006 Erlang A exact identities.
 ea, ec = M.erlang_a(10.0, 4.0, 3, 1e-9), M.mmc(10.0, 4.0, 3)

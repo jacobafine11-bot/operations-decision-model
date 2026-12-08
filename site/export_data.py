@@ -106,5 +106,5 @@ print(type(plan));
 try:
   out['mock']['plan']=json.loads(json.dumps(plan.__dict__ if hasattr(plan,'__dict__') else plan, default=lambda x: x.__dict__ if hasattr(x,'__dict__') else str(x)))
 except Exception as ex: print('plan',ex); out['mock']['plan']=str(plan)[:3000]
-json.dump(out,open('/home/claude/site/data.json','w'),default=float,separators=(',',':'))
-import os;print(os.path.getsize('/home/claude/site/data.json'))
+json.dump(out,open('site/data.json','w'),default=float,separators=(',',':'))
+import os;print(os.path.getsize('site/data.json'))
