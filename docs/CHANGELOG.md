@@ -7,6 +7,25 @@ appear here.
 
 ---
 
+## C-022 — Two bugs fixed: nan ranges near capacity, and an estimator crash
+**Date:** 2026-12-08
+**Bug 1 (model/uncertainty.py):** when some draws pushed a station past capacity, the 90% range's upper
+end came out as nan instead of "unbounded": np.quantile interpolates, and between two infinite draws that is
+inf - inf. Found while sizing the visit kit (30 jobs per station: 28% of draws unstable, every upper end nan).
+**Fix:** a percentile that touches an unbounded draw is reported as unbounded; finite cases are unchanged
+(the C-011/C-012 checks still pass). **Did it affect past results?** No: results/coverage.json and
+coverage2.json contain no nan, so no coverage test hit this case. The portal pages already printed
+"unbounded" for inf; with nan they printed "nan".
+**Bug 2 (pipeline/estimate.py):** a station whose orders all share one arrival time (one wave), all-zero
+work times or a single timed job made the estimator return None and crashed the portal's Data pipeline page.
+**Fix:** the estimator raises ModelError naming the station and the reason; the page shows it. Nothing is
+estimated silently.
+**Checks:** 3 new suite checks (149/149). Visit self-test now includes a case with a clear bottleneck so V3
+is exercised. Removed a dead loop in analysis/is3_pipeline.py (no behavior change). Stale check counts in the
+README and site updated; the site's verification and changelog data re-exported.
+
+---
+
 ## C-021 — The inventory saving reported as a range across lost-sales shares (reporting only)
 **Date:** 2026-12-08
 **Why:** the 816,632 headline assumes every short unit is a lost sale, and the realized saving has been
