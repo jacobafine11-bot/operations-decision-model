@@ -1,4 +1,23 @@
-# Operations Decision Model — Independent Study 2 build
+# Operations Decision Model
+
+## Status (December 8, 2026)
+
+- **Model frozen for the paper.** Verification suite 146/146 on the merged code (rev bc8b6e2 plus this sync).
+- **IS1** foundations and derivations D1-D10: done. **IS2** product (engine, simulator, 160-company
+  benchmark, real-data rounds 1-2, uncertainty ranges): done 11/23. **IS3** case company (Online Retail II)
+  plus Olist: all pre-registered testing done; sealed year-2 backtest 7/7 (C-020).
+- **Model refinements after IS2:** C-014 to C-016 (lumpy-demand stock rule D11, fixes D13-D15),
+  C-017 to C-019 (wave arrivals, stress benchmark, after-wave station rule). Changelog runs C-001 to C-020.
+- **Single source of truth for the equations:** `site/modelmap2/index.html` (Model Map 2.0, includes
+  4b, 5b and 9b-9e). `docs/equations/model.tex` is the 11/29 IS2 version and predates C-014 to C-019.
+- **Open decisions (Jacob):** keep C-019 as the default (recommended) or revert to C-017; whether to drop
+  automation as a model option (needs Ms. Badalian's OK on the research-question wording).
+- **What remains is the write-up:** APA 7 paper, hand derivations, AI-use statement, presentation.
+
+The sections below describe the IS2 build and are kept as written; counts there (87/87) are historical.
+
+---
+
 
 A mathematical decision framework for small distribution and production
 operations (2–30 workers): given measured data about an operation, decide
