@@ -19,8 +19,8 @@ The sections below describe the IS2 build and are kept as written; counts there 
 ---
 
 
-A mathematical decision framework for small distribution and production
-operations (2–30 workers): given measured data about an operation, decide
+A mathematical decision framework for small distribution
+warehouses (2–30 workers; scope: docs/SCOPE_DISTRIBUTION.md): given measured data about an operation, decide
 which changes are worth making, in dollars per year, and whether a
 strategy change beats automation.
 
@@ -53,7 +53,7 @@ Decision rule: do a change set S iff V(S) > 0 **and** the sign survives
 sensitivity sweeps on every assumed cost input (the sensitivity()
 function reports flip points: "A beats B unless waiting cost exceeds $X").
 
-## Verification (four layers, 87/87 passing)
+## Verification (four layers, 149/149 passing as of C-022)
 
 0. The statistical tests themselves are validated: TOST against its
    independent CI formulation (400/400), its firing rate at the margin
@@ -117,7 +117,7 @@ Run it: `pip install -r requirements.txt` then `streamlit run portal/app.py`
 | Benchmark (160 companies) | Sealed scorecards for 2 to 100 and 100 to 250 workers, model vs a rule of thumb, predicted vs true, promised vs delivered savings, uncertainty coverage, a company explorer |
 | Fine-tuning journal | Every changelog entry with mechanism, evidence, and a live demonstration |
 | Real-data tests | Round 1 (call center) and round 2 (real warehouse inventory, real factory flow): pre-registered, run once, diagnosed |
-| Verification suite | Run all 84 checks from the page; run history; the full report |
+| Verification suite | Run all 149 checks from the page; run history; the full report |
 | Data pipeline | Upload an order CSV and run the gate and estimation; the standard format; scale proof |
 | Documents | Every document in the repository |
 
@@ -128,7 +128,7 @@ clicks the buttons that run real work (13 checks).
 
 | Part | Against simulation | 160 made-up companies (sealed) | Real data |
 |---|---|---|---|
-| Waiting lines (stations, crews, lines, give-ups) | exactly verified, 87/87 checks | time through the line: median error 0.4% to 1.3% | call center **failed 1/6** (effective capacity hard to measure) |
+| Waiting lines (stations, crews, lines, give-ups) | exactly verified, 149/149 checks | time through the line: median error 0.4% to 1.3% | call center **failed 1/6** (effective capacity hard to measure) |
 | Uncertainty ranges (C-011, C-012) | exact limits checked | 90% ranges held 89% of the time | not yet |
 | Decisions (value of a change, best plan) | behavior tested | exact best plan **78/80**; rule of thumb near-best 31/80 | not yet |
 | Inventory (best stock level) | verified vs brute force | not in the benchmark | real warehouse: 90.6% at a 90% target, 92.9% at 95%, overstocks at 80% |

@@ -7,6 +7,45 @@ appear here.
 
 ---
 
+## C-022 — Two bugs fixed: nan ranges near capacity, and an estimator crash
+**Date:** 2026-12-08
+**Bug 1 (model/uncertainty.py):** when some draws pushed a station past capacity, the 90% range's upper
+end came out as nan instead of "unbounded": np.quantile interpolates, and between two infinite draws that is
+inf - inf. Found while sizing the visit kit (30 jobs per station: 28% of draws unstable, every upper end nan).
+**Fix:** a percentile that touches an unbounded draw is reported as unbounded; finite cases are unchanged
+(the C-011/C-012 checks still pass). **Did it affect past results?** No: results/coverage.json and
+coverage2.json contain no nan, so no coverage test hit this case. The portal pages already printed
+"unbounded" for inf; with nan they printed "nan".
+**Bug 2 (pipeline/estimate.py):** a station whose orders all share one arrival time (one wave), all-zero
+work times or a single timed job made the estimator return None and crashed the portal's Data pipeline page.
+**Fix:** the estimator raises ModelError naming the station and the reason; the page shows it. Nothing is
+estimated silently.
+**Checks:** 3 new suite checks (149/149). Visit self-test now includes a case with a clear bottleneck so V3
+is exercised. Removed a dead loop in analysis/is3_pipeline.py (no behavior change). Stale check counts in the
+README and site updated; the site's verification and changelog data re-exported.
+
+---
+
+## C-021 — The inventory saving reported as a range across lost-sales shares (reporting only)
+**Date:** 2026-12-08
+**Why:** the 816,632 headline assumes every short unit is a lost sale, and the realized saving has been
+about half the promise. docs/is3/SAVING_REPORT.md; spec written first in docs/is3/SAVING_REPORT_SPEC.md.
+**What changed:** how the saving is reported. No equation, estimator or rule changed. Year 2 had already
+been scored (C-020), so year-2 figures here are a descriptive re-score, not a test.
+**Results (realized, year 2; GBP a year):** 4,260 at 10% lost, 32,152 at 25%, 135,688 at 50%, 401,589 at
+100%. Realized over promised: 0.10, 0.22, 0.36, 0.46 (year 1: 0.12, 0.28, 0.41, 0.51).
+**Findings:**
+1. The 2x over-promise holds only at 100% lost; at 25% the realized saving is about a fifth of the promise.
+2. The holding side is predicted almost exactly; the whole gap is the shortage side. Year 1: the new rule
+   ran short about 13x more units than predicted (C-020's mechanism). Year 2: one third is that, two thirds
+   is the model expecting the old rule to run short 1.6x more than it did. Not yet diagnosed.
+3. At 10% lost the realized inventory saving (4,260) falls below re-slotting (15,205): the ranking depends
+   on the lost share being above some value between 10% and 25%.
+4. 942 of 3,367 products are worse off under the new rule at 100% lost; the top 1% deliver 20% of the saving.
+**Next (written, not run):** D16 and a forecast-bias diagnostic, tested only on data not yet used.
+
+---
+
 ## C-020 — Year-2 backtest on the case company: 7 of 7 passed (IS3)
 **Date:** 2026-12-04
 **What was run:** the pre-registered Stage C backtest (rules e3fde07, B7 clarified e7abb0b), once, after

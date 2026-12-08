@@ -44,4 +44,4 @@ for b in ['S','L','all']:
 print(out['compare'])
 for b in out:
     if b!='compare': out[b].pop('tt_abs'); out[b].pop('sw_abs')
-json.dump(out,open('/home/claude/site/bandstats.json','w'))
+json.dump(out,open('site/bandstats.json','w'))

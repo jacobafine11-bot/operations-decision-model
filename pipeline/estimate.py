@@ -19,6 +19,14 @@ from dataclasses import dataclass
 
 import duckdb
 
+try:
+    from model.guardrails import ModelError  # type: ignore
+except ImportError:  # pragma: no cover
+    import sys as _sys
+    from pathlib import Path as _P
+    _sys.path.insert(0, str(_P(__file__).resolve().parents[1] / "model"))
+    from guardrails import ModelError  # type: ignore
+
 
 @dataclass(frozen=True)
 class StationEstimate:
@@ -63,6 +71,19 @@ def estimate_stations(orders_parquet: str) -> list[StationEstimate]:
         ORDER BY station
     """).fetchall()
     con.close()
+    bad = []
+    for st, n, ar, sr, cv in rows:
+        why = []
+        if ar is None:
+            why.append("every order arrived at the same moment, so no arrival rate (need arrivals spread over time)")
+        if sr is None:
+            why.append("recorded work times are all zero")
+        if cv is None:
+            why.append("only one timed job, so no variability")
+        if why:
+            bad.append(f"{st} ({n} orders): " + "; ".join(why))
+    if bad:
+        raise ModelError("cannot estimate some stations: " + " | ".join(bad))
     return [StationEstimate(st, float(ar), float(sr), float(cv), int(n))
             for st, n, ar, sr, cv in rows]
 

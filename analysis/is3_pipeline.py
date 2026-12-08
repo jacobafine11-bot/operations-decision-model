@@ -31,10 +31,6 @@ FEAT = ["lag1", "lag2", "lag3", "lag4", "m4", "m12", "lines_wk", "size_mean", "s
 def features(U, Lc, lines, price, start, end):
     """Rows for every eligible product-week i in [start, end). price: (P, W) mean price per week or (P,) fixed."""
     C = U.sum(0); rows = []
-    hist = defaultdict(list)
-    for p in range(U.shape[0]):
-        for j in range(0, start - 0):
-            pass
     P, W = U.shape
     for i in range(WIN, end):
         r_i = C[i - 4:i].mean() / C[i - WIN:i].mean()

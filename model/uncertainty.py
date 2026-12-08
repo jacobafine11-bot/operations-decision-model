@@ -104,7 +104,22 @@ def intervals(op: M.Operation, n_jobs: list[int], n_arrivals: int, level: float 
             totals[d] = np.inf
             unstable[d] = True
     a = (1 - level) / 2
-    q = lambda x: (float(np.quantile(x, a)), float(np.quantile(x, 1 - a)))  # noqa: E731
+
+    def q(x):
+        # np.quantile interpolates; next to a past-capacity draw (inf) that gives inf - inf = nan.
+        # A percentile that touches an unbounded draw is unbounded, so compute on the finite values
+        # with inf replaced by a sentinel and map anything beyond the largest finite draw back to inf.
+        x = np.asarray(x, dtype=float)
+        if np.isfinite(x).all():
+            return float(np.quantile(x, a)), float(np.quantile(x, 1 - a))
+        fin = x[np.isfinite(x)]
+        top = float(fin.max()) if fin.size else 0.0
+        y = np.where(np.isfinite(x), x, top * 2 + 1.0)
+        out = []
+        for p_ in (a, 1 - a):
+            v = float(np.quantile(y, p_))
+            out.append(math.inf if v > top else v)
+        return tuple(out)
     w_int = []
     sensitive = []
     for j, (st, r) in enumerate(zip(op.stations, base.station_results)):
