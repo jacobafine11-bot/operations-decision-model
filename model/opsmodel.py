@@ -444,6 +444,7 @@ class Product:
     underage_cost: float  # $/unit short per cycle
     overage_cost: float   # $/unit held per cycle
     cycles_per_year: float = 52.0
+    demand: object = None  # C-021: a model/demand.py DemandModel; None = Equation 8 with a bell curve (as before)
 
 
 @dataclass(frozen=True)
@@ -617,7 +618,11 @@ def evaluate(op: Operation) -> ProfitBreakdown:
     waiting = op.waiting_cost * sum(r.L for r in results)
     inv_hr = 0.0
     for p in op.products:
-        r = newsvendor_normal(p.demand_mean, p.demand_sd, p.underage_cost, p.overage_cost)
+        if getattr(p, "demand", None) is None:
+            r = newsvendor_normal(p.demand_mean, p.demand_sd, p.underage_cost, p.overage_cost)
+        else:  # C-021: same critical ratio, the product's real demand distribution
+            import demand as _demand
+            r = _demand.newsvendor(p.demand, p.underage_cost, p.overage_cost)
         inv_hr += r.cost_per_cycle * p.cycles_per_year / op.hours_per_year
     pi = revenue - waiting - inv_hr - op.hourly_overhead
 
