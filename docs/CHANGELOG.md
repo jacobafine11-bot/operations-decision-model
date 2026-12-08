@@ -7,6 +7,26 @@ appear here.
 
 ---
 
+## C-021 — The inventory saving reported as a range across lost-sales shares (reporting only)
+**Date:** 2026-12-08
+**Why:** the 816,632 headline assumes every short unit is a lost sale, and the realized saving has been
+about half the promise. docs/is3/SAVING_REPORT.md; spec written first in docs/is3/SAVING_REPORT_SPEC.md.
+**What changed:** how the saving is reported. No equation, estimator or rule changed. Year 2 had already
+been scored (C-020), so year-2 figures here are a descriptive re-score, not a test.
+**Results (realized, year 2; GBP a year):** 4,260 at 10% lost, 32,152 at 25%, 135,688 at 50%, 401,589 at
+100%. Realized over promised: 0.10, 0.22, 0.36, 0.46 (year 1: 0.12, 0.28, 0.41, 0.51).
+**Findings:**
+1. The 2x over-promise holds only at 100% lost; at 25% the realized saving is about a fifth of the promise.
+2. The holding side is predicted almost exactly; the whole gap is the shortage side. Year 1: the new rule
+   ran short about 13x more units than predicted (C-020's mechanism). Year 2: one third is that, two thirds
+   is the model expecting the old rule to run short 1.6x more than it did. Not yet diagnosed.
+3. At 10% lost the realized inventory saving (4,260) falls below re-slotting (15,205): the ranking depends
+   on the lost share being above some value between 10% and 25%.
+4. 942 of 3,367 products are worse off under the new rule at 100% lost; the top 1% deliver 20% of the saving.
+**Next (written, not run):** D16 and a forecast-bias diagnostic, tested only on data not yet used.
+
+---
+
 ## C-020 — Year-2 backtest on the case company: 7 of 7 passed (IS3)
 **Date:** 2026-12-04
 **What was run:** the pre-registered Stage C backtest (rules e3fde07, B7 clarified e7abb0b), once, after

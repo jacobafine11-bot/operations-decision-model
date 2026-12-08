@@ -1,0 +1,418 @@
+{
+ "note": "Descriptive report. Year 2 was already scored once (C-020); this is not a test.",
+ "year1": {
+  "0.1": {
+   "weeks": 30,
+   "product_weeks": 62605,
+   "target": 0.9327354260089687,
+   "units_demanded_per_year": 5482540.266666667,
+   "sales_value_scored_per_year": 11602848.964262292,
+   "coverage_old": 0.8749620637329287,
+   "coverage_new": 0.9238399488858717,
+   "predicted_coverage_new": 0.9377019536072988,
+   "expected": {
+    "saving": 47662.83370296289,
+    "shortage_cost_avoided": 52522.447628112146,
+    "extra_holding_cost": 4859.6139251492605,
+    "short_cost_old": 95118.40078904976,
+    "short_cost_new": 42595.95316093762,
+    "hold_cost_old": 47624.635261063166,
+    "hold_cost_new": 52484.24918621243,
+    "units_short_old": 1113903.90075701,
+    "units_short_new": 532961.3630591892,
+    "avg_units_left_old": 153297.99558326093,
+    "avg_units_left_new": 160617.95703779013
+   },
+   "realized": {
+    "saving": 5568.773224656031,
+    "shortage_cost_avoided": 13259.826195431267,
+    "extra_holding_cost": 7691.052970775237,
+    "short_cost_old": 98428.98130087859,
+    "short_cost_new": 85169.15510544732,
+    "hold_cost_old": 47584.56259020051,
+    "hold_cost_new": 55275.61556097575,
+    "units_short_old": 1095444.1333333333,
+    "units_short_new": 966184.2666666667,
+    "avg_units_left_old": 151475.06666666668,
+    "avg_units_left_new": 167481.23333333334
+   },
+   "realized_over_expected": 0.1168368053683274,
+   "products": 3010,
+   "top1pct_share_of_realized_saving": 0.8494356320658084,
+   "top10_products_share": 0.4248478551438667,
+   "products_that_lose_money": 1457
+  },
+  "0.25": {
+   "weeks": 30,
+   "product_weeks": 62605,
+   "target": 0.9719626168224299,
+   "units_demanded_per_year": 5482540.266666667,
+   "sales_value_scored_per_year": 11602848.964262292,
+   "coverage_old": 0.8749620637329287,
+   "coverage_new": 0.9586454756009903,
+   "predicted_coverage_new": 0.9741278306359842,
+   "expected": {
+    "saving": 151753.64869963797,
+    "shortage_cost_avoided": 198214.68894458035,
+    "extra_holding_cost": 46461.0402449424,
+    "short_cost_old": 237796.0019726244,
+    "short_cost_new": 39581.31302804405,
+    "hold_cost_old": 47624.635261063166,
+    "hold_cost_new": 94085.67550600556,
+    "units_short_old": 1113903.90075701,
+    "units_short_new": 201516.2338733592,
+    "avg_units_left_old": 153297.99558326093,
+    "avg_units_left_new": 299326.84557908936
+   },
+   "realized": {
+    "saving": 41927.117812792574,
+    "shortage_cost_avoided": 91467.40658727245,
+    "extra_holding_cost": 49540.28877447987,
+    "short_cost_old": 246072.4532521965,
+    "short_cost_new": 154605.04666492404,
+    "hold_cost_old": 47584.56259020051,
+    "hold_cost_new": 97124.85136468038,
+    "units_short_old": 1095444.1333333333,
+    "units_short_new": 687630.6666666667,
+    "avg_units_left_old": 151475.06666666668,
+    "avg_units_left_new": 307207.26666666666
+   },
+   "realized_over_expected": 0.27628408392194787,
+   "products": 3010,
+   "top1pct_share_of_realized_saving": 0.3464083034810007,
+   "top10_products_share": 0.16465664495354096,
+   "products_that_lose_money": 1180
+  },
+  "0.5": {
+   "weeks": 30,
+   "product_weeks": 62605,
+   "target": 0.9857819905213271,
+   "units_demanded_per_year": 5482540.266666667,
+   "sales_value_scored_per_year": 11602848.964262292,
+   "coverage_old": 0.8749620637329287,
+   "coverage_new": 0.971152463860714,
+   "predicted_coverage_new": 0.9869440889643082,
+   "expected": {
+    "saving": 364348.3298145797,
+    "shortage_cost_avoided": 441162.0089724192,
+    "extra_holding_cost": 76813.67915783952,
+    "short_cost_old": 475592.0039452488,
+    "short_cost_new": 34429.994972829554,
+    "hold_cost_old": 47624.635261063166,
+    "hold_cost_new": 124438.31441890268,
+    "units_short_old": 1113903.90075701,
+    "units_short_new": 82654.4516002779,
+    "avg_units_left_old": 153297.99558326093,
+    "avg_units_left_new": 406064.27540717175
+   },
+   "realized": {
+    "saving": 150520.0410323263,
+    "shortage_cost_avoided": 230373.93282687993,
+    "extra_holding_cost": 79853.89179455364,
+    "short_cost_old": 492144.906504393,
+    "short_cost_new": 261770.97367751304,
+    "hold_cost_old": 47584.56259020051,
+    "hold_cost_new": 127438.45438475415,
+    "units_short_old": 1095444.1333333333,
+    "units_short_new": 574170.1333333333,
+    "avg_units_left_old": 151475.06666666668,
+    "avg_units_left_new": 414048.56666666665
+   },
+   "realized_over_expected": 0.4131212598365069,
+   "products": 3010,
+   "top1pct_share_of_realized_saving": 0.23315788968421933,
+   "top10_products_share": 0.10918099718467558,
+   "products_that_lose_money": 992
+  },
+  "1.0": {
+   "weeks": 30,
+   "product_weeks": 62605,
+   "target": 0.9928400954653939,
+   "units_demanded_per_year": 5482540.266666667,
+   "sales_value_scored_per_year": 11602848.964262292,
+   "coverage_old": 0.8749620637329287,
+   "coverage_new": 0.9785320661289034,
+   "predicted_coverage_new": 0.9934168710632487,
+   "expected": {
+    "saving": 816631.5409991303,
+    "shortage_cost_avoided": 917375.0393428098,
+    "extra_holding_cost": 100743.49834367953,
+    "short_cost_old": 951184.0078904976,
+    "short_cost_new": 33808.96854768766,
+    "hold_cost_old": 47624.635261063166,
+    "hold_cost_new": 148368.1336047427,
+    "units_short_old": 1113903.90075701,
+    "units_short_new": 39202.78208606825,
+    "avg_units_left_old": 153297.99558326093,
+    "avg_units_left_new": 484947.4663780528
+   },
+   "realized": {
+    "saving": 420065.674183422,
+    "shortage_cost_avoided": 523648.5462751849,
+    "extra_holding_cost": 103582.87209176287,
+    "short_cost_old": 984289.813008786,
+    "short_cost_new": 460641.26673360105,
+    "hold_cost_old": 47584.56259020051,
+    "hold_cost_new": 151167.43468196338,
+    "units_short_old": 1095444.1333333333,
+    "units_short_new": 492505.8666666667,
+    "avg_units_left_old": 151475.06666666668,
+    "avg_units_left_new": 492196.9
+   },
+   "realized_over_expected": 0.5143882560174948,
+   "products": 3010,
+   "top1pct_share_of_realized_saving": 0.19197852624526346,
+   "top10_products_share": 0.09084433646434778,
+   "products_that_lose_money": 883
+  }
+ },
+ "year2": {
+  "0.1": {
+   "weeks": 51,
+   "product_weeks": 110611,
+   "target": 0.9327354260089687,
+   "units_demanded_per_year": 4939841.960784313,
+   "sales_value_scored_per_year": 10868032.459149767,
+   "coverage_old": 0.8842700997188345,
+   "coverage_new": 0.9394544846353436,
+   "predicted_coverage_new": 0.9362058407423994,
+   "expected": {
+    "saving": 41931.692159821265,
+    "shortage_cost_avoided": 51632.597903211536,
+    "extra_holding_cost": 9700.905743390267,
+    "short_cost_old": 106821.8793292919,
+    "short_cost_new": 55189.28142608036,
+    "hold_cost_old": 46920.718588575764,
+    "hold_cost_new": 56621.62433196603,
+    "units_short_old": 1302077.8245438877,
+    "units_short_new": 666338.6487076201,
+    "avg_units_left_old": 138561.76318949816,
+    "avg_units_left_new": 180384.97059234572
+   },
+   "realized": {
+    "saving": 4260.363338738107,
+    "shortage_cost_avoided": 16495.214966954467,
+    "extra_holding_cost": 12234.85162821636,
+    "short_cost_old": 75322.0989207113,
+    "short_cost_new": 58826.883953756835,
+    "hold_cost_old": 48721.202043200225,
+    "hold_cost_new": 60956.05367141658,
+    "units_short_old": 822993.8039215686,
+    "units_short_new": 624338.5098039216,
+    "avg_units_left_old": 143104.82352941178,
+    "avg_units_left_new": 193333.49019607843
+   },
+   "realized_over_expected": 0.10160246628015565,
+   "products": 3367,
+   "top1pct_share_of_realized_saving": 1.0285921518882577,
+   "top10_products_share": 0.5252488172227118,
+   "products_that_lose_money": 1628
+  },
+  "0.25": {
+   "weeks": 51,
+   "product_weeks": 110611,
+   "target": 0.9719626168224299,
+   "units_demanded_per_year": 4939841.960784313,
+   "sales_value_scored_per_year": 10868032.459149767,
+   "coverage_old": 0.8842700997188345,
+   "coverage_new": 0.9698492916617696,
+   "predicted_coverage_new": 0.973393147556186,
+   "expected": {
+    "saving": 149457.55074721057,
+    "shortage_cost_avoided": 209868.51673916663,
+    "extra_holding_cost": 60410.96599195608,
+    "short_cost_old": 267054.69832322974,
+    "short_cost_new": 57186.1815840631,
+    "hold_cost_old": 46920.718588575764,
+    "hold_cost_new": 107331.68458053184,
+    "units_short_old": 1302077.8245438877,
+    "units_short_new": 271713.67549169663,
+    "avg_units_left_old": 138561.76318949816,
+    "avg_units_left_new": 344990.1856624784
+   },
+   "realized": {
+    "saving": 32152.378718198284,
+    "shortage_cost_avoided": 95852.27476704208,
+    "extra_holding_cost": 63699.896048843795,
+    "short_cost_old": 188305.2473017782,
+    "short_cost_new": 92452.97253473612,
+    "hold_cost_old": 48721.202043200225,
+    "hold_cost_new": 112421.09809204402,
+    "units_short_old": 822993.8039215686,
+    "units_short_new": 373849.41176470584,
+    "avg_units_left_old": 143104.82352941178,
+    "avg_units_left_new": 360710.54901960783
+   },
+   "realized_over_expected": 0.21512716190953884,
+   "products": 3367,
+   "top1pct_share_of_realized_saving": 0.38698426601719343,
+   "top10_products_share": 0.17477728460479144,
+   "products_that_lose_money": 1326
+  },
+  "0.5": {
+   "weeks": 51,
+   "product_weeks": 110611,
+   "target": 0.9857819905213271,
+   "units_demanded_per_year": 4939841.960784313,
+   "sales_value_scored_per_year": 10868032.459149767,
+   "coverage_old": 0.8842700997188345,
+   "coverage_new": 0.9811863196246304,
+   "predicted_coverage_new": 0.9865648152578506,
+   "expected": {
+    "saving": 378672.9885568494,
+    "shortage_cost_avoided": 483146.62143081176,
+    "extra_holding_cost": 104473.63287396231,
+    "short_cost_old": 534109.3966464595,
+    "short_cost_new": 50962.775215647765,
+    "hold_cost_old": 46920.718588575764,
+    "hold_cost_new": 151394.3514625381,
+    "units_short_old": 1302077.8245438877,
+    "units_short_new": 124524.39911911295,
+    "avg_units_left_old": 138561.76318949816,
+    "avg_units_left_new": 482017.07363570627
+   },
+   "realized": {
+    "saving": 135687.99872650235,
+    "shortage_cost_avoided": 243616.39448904718,
+    "extra_holding_cost": 107928.39576254482,
+    "short_cost_old": 376610.4946035564,
+    "short_cost_new": 132994.10011450923,
+    "hold_cost_old": 48721.202043200225,
+    "hold_cost_new": 156649.59780574506,
+    "units_short_old": 822993.8039215686,
+    "units_short_new": 258030.1176470588,
+    "avg_units_left_old": 143104.82352941178,
+    "avg_units_left_new": 498340.70588235295
+   },
+   "realized_over_expected": 0.3583250002690165,
+   "products": 3367,
+   "top1pct_share_of_realized_saving": 0.23947476423502562,
+   "top10_products_share": 0.10542049457995406,
+   "products_that_lose_money": 1100
+  },
+  "1.0": {
+   "weeks": 51,
+   "product_weeks": 110611,
+   "target": 0.9928400954653939,
+   "units_demanded_per_year": 4939841.960784313,
+   "sales_value_scored_per_year": 10868032.459149767,
+   "coverage_old": 0.8842700997188345,
+   "coverage_new": 0.9870718102177902,
+   "predicted_coverage_new": 0.9932608420938728,
+   "expected": {
+    "saving": 880375.1485299314,
+    "shortage_cost_avoided": 1025116.4630341132,
+    "extra_holding_cost": 144741.3145041818,
+    "short_cost_old": 1068218.793292919,
+    "short_cost_new": 43102.33025880589,
+    "hold_cost_old": 46920.718588575764,
+    "hold_cost_new": 191662.03309275754,
+    "units_short_old": 1302077.8245438877,
+    "units_short_new": 50738.8803367198,
+    "avg_units_left_old": 138561.76318949816,
+    "avg_units_left_new": 616995.376253391
+   },
+   "realized": {
+    "saving": 401588.7192840599,
+    "shortage_cost_avoided": 549758.0989141063,
+    "extra_holding_cost": 148169.37963004637,
+    "short_cost_old": 753220.9892071128,
+    "short_cost_new": 203462.8902930066,
+    "hold_cost_old": 48721.202043200225,
+    "hold_cost_new": 196890.58167324663,
+    "units_short_old": 822993.8039215686,
+    "units_short_new": 190996.0,
+    "avg_units_left_old": 143104.82352941178,
+    "avg_units_left_new": 633448.8431372549
+   },
+   "realized_over_expected": 0.45615635556573925,
+   "products": 3367,
+   "top1pct_share_of_realized_saving": 0.19990102759431713,
+   "top10_products_share": 0.08847172480053313,
+   "products_that_lose_money": 942
+  }
+ },
+ "year2_by_month_full_share": {
+  "2010-12": {
+   "expected": 83668.98615782069,
+   "realized": 15161.457728600764
+  },
+  "2011-01": {
+   "expected": 101093.9095871474,
+   "realized": 18708.145883039862
+  },
+  "2011-02": {
+   "expected": 49730.95697774835,
+   "realized": 10750.536881376871
+  },
+  "2011-03": {
+   "expected": 59146.0983122375,
+   "realized": 30127.741164097377
+  },
+  "2011-04": {
+   "expected": 43245.02440298934,
+   "realized": 16728.27304441068
+  },
+  "2011-05": {
+   "expected": 67547.7522496056,
+   "realized": 36112.989980126906
+  },
+  "2011-06": {
+   "expected": 67053.11544272049,
+   "realized": 28883.09640329018
+  },
+  "2011-07": {
+   "expected": 65964.64561700197,
+   "realized": 27319.57403344125
+  },
+  "2011-08": {
+   "expected": 62680.289286080035,
+   "realized": 31251.56691867242
+  },
+  "2011-09": {
+   "expected": 54360.65282208776,
+   "realized": 60069.36754695609
+  },
+  "2011-10": {
+   "expected": 100886.17561471617,
+   "realized": 63215.7282693472
+  },
+  "2011-11": {
+   "expected": 108067.25074189264,
+   "realized": 55537.38144446836
+  }
+ },
+ "generated_utc": "2026-12-08T17:17:40+00:00",
+ "reproduction": [
+  {
+   "check": "year-1 expected b=0.1",
+   "got": 47662.83370296289,
+   "recorded": 47663,
+   "ok": true
+  },
+  {
+   "check": "year-1 expected b=0.25",
+   "got": 151753.64869963797,
+   "recorded": 151754,
+   "ok": true
+  },
+  {
+   "check": "year-1 expected b=0.5",
+   "got": 364348.3298145797,
+   "recorded": 364348,
+   "ok": true
+  },
+  {
+   "check": "year-1 expected b=1.0",
+   "got": 816631.5409991303,
+   "recorded": 816632,
+   "ok": true
+  },
+  {
+   "check": "year-2 realized b=1",
+   "got": 401588.7192840599,
+   "recorded": 401589,
+   "ok": true
+  }
+ ]
+}
