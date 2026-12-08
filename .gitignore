@@ -8,3 +8,6 @@ data/clean/*.parquet
 site/is3_raw/
 site/is3_d11_pairs.csv
 data/raw/online_retail_ii/
+
+# client data never enters the repository
+clients/
