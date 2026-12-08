@@ -242,7 +242,7 @@
   };
   register({ id: "verify", key: "11", title: "Verification suite", group: "How we know it works", render(el, D) {
     const V = D.verification.tables;
-    el.innerHTML = `<section class="hero"><span class="eyebrow">149 of 149 checks</span><h1>Verification suite</h1>
+    el.innerHTML = `<section class="hero"><span class="eyebrow">186 of 186 checks</span><h1>Verification suite</h1>
       <p class="lede">Every equation is checked three independent ways: against textbook values, against a second computation, and against a simulation that shares no code with it. The statistical tests are checked before they are used. The latest run is shown here in full, and a sample of checks can be re-run in your browser right now.</p></section>
       <p class="small muted">${md(D.verification.header.replace(/\`/g, ""))}</p>
       <div class="card"><h4>Re-run checks in your browser</h4><p class="small">Runs closed-form checks and three simulation checks with TOST, using the browser version of the model and simulator.</p><button class="btn" id="vr-run" type="button">Run checks now</button> <span class="busy" id="vr-st"></span><div id="vr-out"></div></div>`;

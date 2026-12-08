@@ -1,0 +1,35 @@
+{
+ "month_weekday_month": {
+  "scv": 1.3877395244328892,
+  "lo": 1.217197100408616,
+  "hi": 1.6573333193251025,
+  "raw_same_day_scv": 1.6220987099104076,
+  "naive_scv": 58.86254152453932,
+  "n_gaps": 19444,
+  "n_days": 299,
+  "mean_rescaled_gap": 0.9002132566156044,
+  "method": "same-day gaps, tick jitter, rate-rescaled (month_weekday_month x hour)"
+ },
+ "month_weekday": {
+  "scv": 1.2214054363107938,
+  "lo": 1.1205315420750979,
+  "hi": 1.3654603744761191,
+  "raw_same_day_scv": 1.6220987099104076,
+  "naive_scv": 58.86254152453932,
+  "n_gaps": 19444,
+  "n_days": 299,
+  "mean_rescaled_gap": 0.9304853312315782,
+  "method": "same-day gaps, tick jitter, rate-rescaled (month_weekday x hour)"
+ },
+ "month": {
+  "scv": 1.3590721231115943,
+  "lo": 1.208082509196284,
+  "hi": 1.597717627031607,
+  "raw_same_day_scv": 1.6220987099104076,
+  "naive_scv": 58.86254152453932,
+  "n_gaps": 19444,
+  "n_days": 299,
+  "mean_rescaled_gap": 0.7653682175877615,
+  "method": "same-day gaps, tick jitter, rate-rescaled (month x hour)"
+ }
+}

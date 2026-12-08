@@ -40,7 +40,7 @@
     <h2>Where the project stands</h2>
     <p class="muted">Every test below had its pass rule written down and committed before the test ran. Failures are kept and shown.</p>
     <div class="tablewrap"><table><thead><tr><th>Test</th><th>What it checked</th><th>Result</th><th>Verdict</th></tr></thead><tbody>
-      <tr><td><a href="#verify">Equations vs simulation</a></td><td>Every formula against a separate simulator that shares no code with it</td><td class="num">149 of 149 checks; 19 exact formulas proven within ±5%</td><td>${chip(true)}</td></tr>
+      <tr><td><a href="#verify">Equations vs simulation</a></td><td>Every formula against a separate simulator that shares no code with it</td><td class="num">186 of 186 checks; 19 exact formulas proven within ±5%</td><td>${chip(true)}</td></tr>
       <tr><td><a href="#benchmark">Benchmark</a></td><td>The full pipeline on 80 sealed made-up companies with a known answer key, 2 to 250 workers</td><td class="num">${passC} of ${crit.length} sealed criteria; exact best plan in ${exact} of 80</td><td>${chip(true, "Pass, 1 miss")}</td></tr>
       <tr><td><a href="#ranges">Uncertainty ranges</a></td><td>Do the 90% ranges contain the truth about 90% of the time?</td><td class="num">Round 1 failed (73.4%); round 2 ${fmt.pct(c2.c1)}, ${fmt.pct(c2.c2)}, ${fmt.pct(c2.c3)}</td><td>${chip(true)}</td></tr>
       <tr><td><a href="#realdata">Real data, round 1</a></td><td>417,149 real calls at a bank call center, predicted blind</td><td class="num">1 of 6 criteria</td><td>${chip(false)}</td></tr>
@@ -212,7 +212,7 @@
       ["2. Build a program that runs the equations on any data, including large amounts", "Model engine E1 to E7, Erlang A, variability down a line, uncertainty ranges; a data pipeline with a validation gate; 5,000,000 rows processed in about 5 seconds", "#workbench", "Model workbench", true],
       ["3. Test on real public data, holding some back and predicting it blind", `Three real datasets, rules written first, each run once. Call center failed 1 of 6. Warehouse stock rule delivered ${fmt.pct(ra["R-A1"].realized)} at a 90% target. Factory: right bottleneck; workload test flawed by a data cutoff`, "#realdata", "Real data", "mixed"],
       ["4. Build a warehouse simulation with random arrivals, random work, absences and lumpy demand", "Independent simulators that share no code with the model: crews, lines of stations, customers who give up, absent workers, order-by-order histories, brute-force stock levels", "#sim", "Simulation lab", true],
-      ["5. Compare equations to simulation with statistical tests and investigate every gap", "149 of 149 checks; every exact formula shown equivalent within ±5% by TOST; every gap fixed with a mechanism or recorded as a limit", "#verify", "Verification", true],
+      ["5. Compare equations to simulation with statistical tests and investigate every gap", "186 of 186 checks; every exact formula shown equivalent within ±5% by TOST; every gap fixed with a mechanism or recorded as a limit", "#verify", "Verification", true],
       ["6. Define how a change is valued in $/yr and test that rule", `V(S) in dollars per year with interactions and flip points; tested on 80 sealed companies against re-simulation of every plan: exact best plan in ${exact} of 80`, "#benchmark", "Benchmark", true],
       ["7. Run everything at different scales", "Two size bands, 2 to 100 and 100 to 250 workers, 160 companies; a 5,000,000-row data test", "#benchmark", "Benchmark", true],
     ];

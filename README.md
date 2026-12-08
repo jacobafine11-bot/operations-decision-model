@@ -1,18 +1,23 @@
 # Operations Decision Model
 
-## Status (December 8, 2026)
+## Status (December 8, 2026, evening: all branches merged)
 
-- **Model frozen for the paper.** Verification suite 146/146 on the merged code (rev bc8b6e2 plus this sync).
-- **IS1** foundations and derivations D1-D10: done. **IS2** product (engine, simulator, 160-company
-  benchmark, real-data rounds 1-2, uncertainty ranges): done 11/23. **IS3** case company (Online Retail II)
-  plus Olist: all pre-registered testing done; sealed year-2 backtest 7/7 (C-020).
-- **Model refinements after IS2:** C-014 to C-016 (lumpy-demand stock rule D11, fixes D13-D15),
-  C-017 to C-019 (wave arrivals, stress benchmark, after-wave station rule). Changelog runs C-001 to C-020.
-- **Single source of truth for the equations:** `site/modelmap2/index.html` (Model Map 2.0, includes
-  4b, 5b and 9b-9e). `docs/equations/model.tex` is the 11/29 IS2 version and predates C-014 to C-019.
-- **Open decisions (Jacob):** keep C-019 as the default (recommended) or revert to C-017; whether to drop
-  automation as a model option (needs Ms. Badalian's OK on the research-question wording).
-- **What remains is the write-up:** APA 7 paper, hand derivations, AI-use statement, presentation.
+- **Scope (Jacob, 12/08): distribution warehouses only.** Factory, call-center and restaurant work stays as
+  history (docs/SCOPE_DISTRIBUTION.md, with the ranked list of distributor gaps).
+- **One line of history.** Branches `saving-report-and-visit-kit` (C-021, C-022) and `upgrades-ca-demand`
+  (its C-021, renumbered C-023) are merged into main. Work from here goes on main only.
+- **Verification suite 186/186** on the merged code; data-room 12/12; portal smoke tests pass.
+- **IS1, IS2, IS3 testing done.** Year 2 of the case company is spent (C-020, 7/7). It cannot be a blind test
+  for anything built after 12/04, including C-023.
+- **Since IS3:** C-021 saving reported as a range over the lost-sales share (reporting only); C-022 two bugs
+  fixed; C-023 measured outside-order unevenness (Year 1: 1.39) and any demand shape in the general engine.
+  Warehouse visit kit with pass rules V1-V4 committed before any data (docs/visit/).
+- **Equations:** `site/modelmap2/index.html` (Model Map 2.0) is current through C-023.
+  `docs/equations/model.tex` and its PDF are the 11/29 IS2 version and are out of date.
+- **Open decisions (Jacob):** a new sealed holdout for C-023 and later work (second public wholesaler, or a
+  distributor's export sealed before anyone looks); C-019 as default (recommended); automation as an option
+  (needs Ms. Badalian's OK on the research-question wording).
+- **Write-up still to do:** APA 7 paper, hand derivations, AI-use statement, presentation.
 
 The sections below describe the IS2 build and are kept as written; counts there (87/87) are historical.
 

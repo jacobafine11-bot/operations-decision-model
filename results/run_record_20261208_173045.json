@@ -1,0 +1,21 @@
+{
+  "generated_utc": "2026-12-08T17:30:45+00:00",
+  "code_revision": "dd0f257",
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v1362-x86_64-with-glibc2.39",
+  "packages": {
+    "numpy": "2.5.3",
+    "scipy": "1.18.1"
+  },
+  "checks_total": 165,
+  "checks_failed": 3,
+  "failures": [
+    "A1 synthetic recovery, true SCV 0.5: estimate 0.480 [0.472, 0.488], 22,906 gaps; raw same-day 1.09",
+    "A1 synthetic recovery, true SCV 1.0: estimate 0.923 [0.904, 0.942], 22,722 gaps; raw same-day 1.64",
+    "A1 synthetic recovery, true SCV 2.0: estimate 1.815 [1.773, 1.859], 22,577 gaps; raw same-day 2.60"
+  ],
+  "equivalence_margin_relative": 0.05,
+  "alpha": 0.05,
+  "batch_means_batches": 20,
+  "wall_time_s": 19.4
+}
