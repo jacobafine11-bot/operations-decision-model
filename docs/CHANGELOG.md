@@ -7,6 +7,42 @@ appear here.
 
 ---
 
+## C-021: Measured outside-arrival variability (Upgrade 2) and Equation 8 for skewed demand (Upgrade 1)
+**Date:** 2026-12-08. **Rules:** docs/PREREGISTRATION_C021.md (dd0f257), Amendment 1 (06895e2). Year 1 only; Year 2
+was spent by C-020 and is not touched. Year 1 helped develop D11 to D15, so R1 to R4 are consistency checks of the
+general engine, not independent evidence. An independent sealed holdout is still needed (open decision).
+
+**Upgrade 2 (Equation 4).** `Operation.arrival_scv` replaces the hardcoded Ca,1 = 1; `pipeline/arrivals.py`
+measures it from timestamps (same-day gaps, tick jitter, time-rescaled by the rate curve).
+- A1 FAILED as pre-registered: the month x weekday x hour rate curve, fitted to the same arrivals, absorbed part of
+  their randomness (estimates 4% to 9% low, intervals missed). Diagnosed on development seeds; Amendment 1 uses a
+  month x hour curve times a weekday level. Held-out H1 (6 fresh sets, with and without weekday effects) passed
+  6/6 within -5.2% to +0.9%. The interval is sampling-only; method error about -3% is reported beside it.
+- B1 to B4 passed: default 1.0 reproduces every earlier number; Equation 4 receives the measured value; guardrail
+  refuses arrival_scv together with the C-017 batch index; model vs an independent GI/G/c simulator within the
+  stated Kingman tolerance.
+- **Year 1 (A3): Ca,1^2 = 1.39 (90% sampling interval 1.22 to 1.66).** Naive all-gap SCV is 58.9 and raw same-day
+  SCV is 1.62; neither should be used. The excess over 1 is mostly day-to-day swings beyond the month pattern.
+
+**Upgrade 1 (Equation 8).** `model/demand.py`: Normal (Equation 8 as written), CompoundNB, Empirical (refuses below
+10/(1-CR) periods), GammaFit; same critical ratio, G as an exact sum. `Product.demand`; None keeps the old result.
+D1 to D4 passed (exact agreement with newsvendor_normal and compound.py).
+- **R1 PASSED:** on 79,824 Year-1 product-weeks (38 weeks from 2010-03-08), the selection rule's realized cost was
+  20.5% below Equation 8 at the same critical ratio (GBP 552,621 vs 694,879 a year).
+- **R2 PASSED:** realized coverage 97.7% vs 99.3% predicted (-1.7 points). Sep to Nov (R3, reported): -2.2 points.
+- Equation 8 itself promised 99.4% and delivered 94.0% (92.0% in Sep to Nov): the bell curve overpromises by
+  5.4 points, worst at peak. That is the mechanism behind its higher cost.
+- Price of the win: the rule carries about 68% more stock at cost (GBP 782k vs 467k on hand per week). Holding cost
+  is in the comparison; warehouse space and cash limits are not.
+- Empirical never qualified (needs about 1,400 weeks at CR 0.993). Families used: compound 69,537, gamma 10,287.
+- **R4 bulk (reported):** on 26,277 product-weeks with a threshold, bulk lines are 19.4% of units. Splitting them
+  off cost GBP 64k a year if big customers give notice vs 205k keeping them, but 329k without notice. The
+  "with notice" figure prices special orders at zero, so it is an upper bound on the value of notice. Decision
+  rule: keep (notice unconfirmed). The pre-registered "median share of sd from bulk lines" came out 0 because most
+  12-week windows hold no bulk line; it is uninformative as a median and is reported as such.
+
+---
+
 ## C-020 — Year-2 backtest on the case company: 7 of 7 passed (IS3)
 **Date:** 2026-12-04
 **What was run:** the pre-registered Stage C backtest (rules e3fde07, B7 clarified e7abb0b), once, after

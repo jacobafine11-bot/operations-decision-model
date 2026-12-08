@@ -1,0 +1,81 @@
+{
+ "all": {
+  "product_weeks": 79824,
+  "cost_per_year": {
+   "eq8_normal": 694879.0876036002,
+   "selection_rule": 552621.4746444086
+  },
+  "coverage": {
+   "eq8_normal_realized": 0.9404565043094809,
+   "eq8_normal_predicted": 0.9938602619994282,
+   "rule_realized": 0.9766862096612547,
+   "rule_predicted": 0.9933504329003606
+  },
+  "stock_value_per_week": {
+   "eq8_normal": 466928.19802884856,
+   "selection_rule": 782273.8975863003
+  }
+ },
+ "sep_nov": {
+  "product_weeks": 25586,
+  "cost_per_year": {
+   "eq8_normal": 246852.11292508373,
+   "selection_rule": 166813.67425148454
+  },
+  "coverage": {
+   "eq8_normal_realized": 0.9197608066911592,
+   "eq8_normal_predicted": 0.9937624737528115,
+   "rule_realized": 0.9711561009927304,
+   "rule_predicted": 0.9933462915954893
+  },
+  "stock_value_per_week": {
+   "eq8_normal": 157982.75796603368,
+   "selection_rule": 265162.482222602
+  }
+ },
+ "off_peak": {
+  "product_weeks": 54238,
+  "cost_per_year": {
+   "eq8_normal": 448026.9746785165,
+   "selection_rule": 385807.80039292393
+  },
+  "coverage": {
+   "eq8_normal_realized": 0.9502194033703307,
+   "eq8_normal_predicted": 0.9939063922047809,
+   "rule_realized": 0.9792949592536598,
+   "rule_predicted": 0.9933523865016449
+  },
+  "stock_value_per_week": {
+   "eq8_normal": 308945.4400628149,
+   "selection_rule": 517111.4153636983
+  }
+ },
+ "families": {
+  "compound_nb": 69537,
+  "gamma": 10287
+ },
+ "weeks_scored": 38,
+ "first_week": "2010-03-08",
+ "R1": {
+  "rule_vs_eq8": -0.20472282947784404,
+  "pass": true
+ },
+ "R2": {
+  "gap_points": -1.666422323910588,
+  "pass": true
+ },
+ "R3_sep_nov_gap_points": -2.219019060275884,
+ "R4_bulk": {
+  "product_weeks_with_threshold": 26277,
+  "cost_per_year_on_those": {
+   "keep": 205048.98262284757,
+   "split_with_notice": 64357.76448722666,
+   "split_without_notice": 329030.02867453685
+  },
+  "units_in_bulk_lines_share": 0.1938606182030698,
+  "median_sd_share_from_bulk_lines": 0.0,
+  "split_notice_vs_keep": -0.6861346802895301,
+  "recommend_split": false
+ },
+ "generated_utc": "2026-12-08T17:35:27+00:00"
+}
