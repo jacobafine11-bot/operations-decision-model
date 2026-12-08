@@ -64,7 +64,8 @@ cl=open('docs/CHANGELOG.md').read()
 entries=[]
 for e in cl.split('\n## ')[1:]:
     head,body=e.split('\n',1)
-    entries.append({'head':head.strip(),'body':body.strip().rstrip('-').strip()})
+    m=re.match(r'(C-\d{3})\s*(?:\u2014|:|-)\s*(.*)',head.strip())
+    entries.append({'id':m.group(1),'title':m.group(2).strip(),'body':body.strip().rstrip('-').strip()})
 out['changelog']=entries
 # ---- Tyler's grill
 arr=pd.read_csv('data/public/tylers_grill_arrivals.csv').iloc[:,0].to_numpy()
@@ -106,5 +107,10 @@ print(type(plan));
 try:
   out['mock']['plan']=json.loads(json.dumps(plan.__dict__ if hasattr(plan,'__dict__') else plan, default=lambda x: x.__dict__ if hasattr(x,'__dict__') else str(x)))
 except Exception as ex: print('plan',ex); out['mock']['plan']=str(plan)[:3000]
-json.dump(out,open('site/data.json','w'),default=float,separators=(',',':'))
+def _nonan(x):
+    if isinstance(x,float) and x!=x: return None
+    if isinstance(x,dict): return {k:_nonan(v) for k,v in x.items()}
+    if isinstance(x,list): return [_nonan(v) for v in x]
+    return x
+json.dump(_nonan(json.loads(json.dumps(out,default=float))),open('site/data.json','w'),separators=(',',':'),allow_nan=False)
 import os;print(os.path.getsize('site/data.json'))
