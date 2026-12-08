@@ -1,5 +1,11 @@
 # Scope: distribution warehouses only (decided 2026-12-08)
 
+**Research question (reworded 2026-12-08):** How can a general mathematical model, built from a distribution
+warehouse's own order, staffing and inventory data, decide whether a change is worth making in dollars per year,
+and when is a change in inventory or warehouse operations a better investment than automation?
+
+Standing decisions: automation stays a model option; C-019 is the default after-wave station rule.
+
 From here on the model is for **distributors and their warehouses**: goods come in on trucks, are stored,
 picked to customer orders, packed and loaded out. Factories, assembly lines and job shops are out of scope.
 Past factory, call-center and restaurant work (C-006 to C-008, C-013 factory half, Tyler's Grill, Olist queue)

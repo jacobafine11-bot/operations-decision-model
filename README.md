@@ -14,10 +14,10 @@
   Warehouse visit kit with pass rules V1-V4 committed before any data (docs/visit/).
 - **Equations:** `site/modelmap2/index.html` (Model Map 2.0) is current through C-023.
   `docs/equations/model.tex` and its PDF are the 11/29 IS2 version and are out of date.
-- **Open decisions (Jacob):** a new sealed holdout for C-023 and later work (second public wholesaler, or a
-  distributor's export sealed before anyone looks); C-019 as default (recommended); automation as an option
-  (needs Ms. Badalian's OK on the research-question wording).
-- **Write-up still to do:** APA 7 paper, hand derivations, AI-use statement, presentation.
+- **Decisions (Jacob, 12/08):** C-019 is the default wave rule; automation stays a model option; research
+  question reworded to distribution warehouses (docs/SCOPE_DISTRIBUTION.md). Priority is the product: a model
+  a paying distributor can use. Still open: a new sealed holdout for work after 12/04.
+- **Write-up (parked while the product is finished):** APA 7 paper, hand derivations, AI-use statement, presentation.
 
 The sections below describe the IS2 build and are kept as written; counts there (87/87) are historical.
 
