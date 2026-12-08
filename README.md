@@ -1,7 +1,7 @@
 # Operations Decision Model — Independent Study 2 build
 
-A mathematical decision framework for small distribution and production
-operations (2–30 workers): given measured data about an operation, decide
+A mathematical decision framework for small distribution
+warehouses (2–30 workers; scope: docs/SCOPE_DISTRIBUTION.md): given measured data about an operation, decide
 which changes are worth making, in dollars per year, and whether a
 strategy change beats automation.
 
