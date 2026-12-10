@@ -27,6 +27,54 @@
     return RAWCACHE[m];
   }
 
+  register({ id: "is3", key: "", title: "Independent Study 3", group: "Independent Study 3", render(el) {
+    const ok = (t) => chip(true, t || "Done"), mixed = (t) => `<span class="chip warn">${t || "Done, mixed"}</span>`, open = (t) => `<span class="chip">${t}</span>`;
+    const rows = [
+      ["1. Build a data room for a real company and audit year 1", "Online Retail II (a real UK giftware wholesaler, about 80 staff). Every one of 502,938 year-1 rows has a recorded fate; cleaning reconciles exactly; the audit found that invoice time is order time and that sales hide demand when an item is out of stock", "#is3data", "IS3 data room", ok()],
+      ["2. Derive and test fixes for waves, skewed demand and seasons", "D11 exact stock rule for lumpy demand (Panjer recursion, checked against FFT), passed 6 of 6. Wave arrivals C-017 to C-019: stress benchmark exposed a defect, fixed, replication 4 of 4. Hour-by-hour queue method 2 of 3", "#is3tests", "IS3 Step 2 tests", ok()],
+      ["3. Machine learning vs a simple forecast, scored in dollars", "LightGBM kept because it was 3.5% cheaper in stock cost on year 1, and it stayed 4.8% cheaper on the unseen year 2", "#is3tests", "IS3 Step 2 tests", ok()],
+      ["4. Rehearse on a lookalike company before touching the real holdout", "First rehearsal failed 0 of 3 (fixed 90% target, short size history). Fixes D13 to D15 written down first; a fresh lookalike then passed 2 of 3 (value within 7%, cost still 2x the best possible)", "#is3tests", "IS3 Step 2 tests", mixed()],
+      ["5. Run the full model on the company and rank every change", "Change inventory strategy: about GBP 400k a year realized if every short unit is a lost sale (model promised 817k). Re-slot fast movers: about 15k. Pick-to-light: pays only if picking takes 15+ minutes per order. Extra staff: never pays", "#is3tests", "IS3 Step 2 tests", ok()],
+      ["6. Pre-registered backtest on sealed year 2, opened once", "7 of 7 criteria passed: stock cost down 50% vs the old rule, coverage 98.7% vs 99.3% promised over 110,611 product-weeks, ranking of changes held", "#is3tests", "IS3 Step 2 tests", ok("Done, 7 of 7")],
+      ["7. Check the flow side on a second dataset (Olist)", "Not supported: small sellers' handling time is set by routines such as daily pickups, not by queues. Stated as a limit of the queue model", "#is3tests", "IS3 Step 2 tests", mixed("Done, not supported")],
+    ];
+    const after = [
+      ["C-021", "Saving reported as a range over the share of short units that are lost sales: year 2 realized GBP 4,260 / 32,152 / 135,688 / 401,589 at 10 / 25 / 50 / 100% lost, 0.10 to 0.46 of the promise"],
+      ["C-022", "Two bugs fixed: ranges near capacity, and a crash on unusual uploads"],
+      ["C-023", "Outside-order unevenness measured instead of assumed (1.39 for this company); the general engine takes any demand shape"],
+      ["C-024", "Independent simulation test of the demand-shape rule on three fresh companies built from this wholesaler's traits: 6 of 6 passed, 28% to 46% cheaper than the bell-curve rule"],
+      ["Pilot", "Reads a distributor's QuickBooks or NetSuite export and backtests the stock rule on its own past months under locked rules (17 of 17 checks)"],
+    ];
+    const diff = [
+      ["Data", "Simulations, 160 test companies, three public datasets", "One real company end to end, year 2 sealed then opened once, plus three research-calibrated simulated companies"],
+      ["Stock rule", "Bell curve at a fixed 90% target", "Each product's real mix of small and bulk orders, target set by the cost of running short"],
+      ["Arrivals", "Random arrivals assumed", "Waves (batches) handled; outside unevenness measured"],
+      ["Forecast", "Average of recent weeks", "Machine learning, kept only because it saved money"],
+      ["Money", "One dollar value per change", "A range over the lost-sales share, shown next to what actually happened"],
+      ["Scope", "Distribution and production", "Distribution warehouses only"],
+      ["Evidence", "87 checks, change log C-001 to C-013", "186 checks plus 17 pilot checks, change log C-001 to C-024"],
+    ];
+    el.innerHTML = `<section class="hero"><span class="eyebrow">Independent Study 3 · December 2026</span><h1>From a tested model to a real decision</h1>
+      <p class="lede">The proposal: run the model on a real distributor end to end, keep the last year sealed, and see whether its recommendation holds up. Without a company to share data, the case company is a real UK wholesaler's public order history, and the model's newest pieces are tested on simulated companies built from that wholesaler's measured traits.</p></section>
+      <h2 style="margin-top:0">What was promised and what was delivered</h2>
+      ${table(["Plan step", "What was delivered", "See it", "Status"], rows.map((r) => [esc(r[0]), esc(r[1]), `<a href="${r[2]}">${r[3]}</a>`, r[4]]))}
+      <p class="small">Still to write: the first full draft of the paper in APA 7, set aside while the model was finished.</p>
+      <h2>Answer to the research question, for this company</h2>
+      <div class="card"><p>Changing inventory strategy was the most valuable change at every lost-sales share above about 25%: if every short unit is a lost sale it was worth more than 25 times the best floor change (about GBP 400k vs 15k a year); at 25% lost it was worth about twice as much (32k vs 15k); below 10% to 25%, re-slotting fast movers wins. Adding staff never paid. Automation (pick-to-light) paid only if picking took 15 minutes or more per order. The model's dollar promise ran about 2 times too high, and further at realistic lost-sales shares, so every dollar figure is now given as a range.</p></div>
+      <h2>What changed from Independent Study 2</h2>
+      ${table(["", "Independent Study 2", "Independent Study 3"], diff.map((r) => r.map(esc)))}
+      <h2>After the sealed test: changes and their tests</h2>
+      ${table(["Entry", "What it did"], after.map((r) => [`<a href="#journal">${esc(r[0])}</a>`, esc(r[1])]))}
+      <h2>Known limits</h2>
+      <ul>
+        <li><b>Promise vs reality.</b> Realized savings were 10% to 46% of the model's promise, depending on how many short units are lost sales. The lost-sales share has to be measured at a real company.</li>
+        <li><b>Sales are not demand.</b> Weeks an item was out of stock show low sales. Stock-on-hand records would fix this; the public data has none.</li>
+        <li><b>Supplier lead times.</b> The stock rule assumes stock arrives within the week. Reorder points with lead times are the next model piece.</li>
+        <li><b>Queue model on tiny sellers.</b> Not supported by Olist; it needs warehouse scan times from a real distributor.</li>
+        <li><b>Simulation tests prove the logic for demand like this wholesaler's.</b> A real distributor's own backtest is the next proof, and the pilot tooling for it is built.</li>
+      </ul>`;
+  } });
+
   register({ id: "is3data", key: "", title: "IS3 data room", group: "Independent Study 3", render(el) {
     el.innerHTML = `<section class="hero"><span class="eyebrow">Independent Study 3 · the case company</span><h1>The data room: every raw row, every cleaning step</h1>
       <p class="lede">The model's case company is a UK online giftware wholesaler, founded in 1981, with about 80 staff, many of whose customers are wholesalers themselves (Chen, Sain, & Guo, 2012). This page holds its first year of transactions exactly as published, shows what happened to each row, and reports what the year-one audit found before the model is run.</p></section>
