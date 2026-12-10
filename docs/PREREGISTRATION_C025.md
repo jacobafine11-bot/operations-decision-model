@@ -37,3 +37,17 @@ counts, phi from real windows), **20261215** (rates x 0.3).
 - **P2 fails (true also far below promise):** the model itself over-promises even with demand fully known in its
   scoring; the over-promise is a model problem and stays the top open weakness.
 - No setting is changed and re-run on these seeds.
+
+---
+
+## Result of the test above (recorded before the follow-up was written)
+H **not supported as written**: P1 and P2 held in all three companies, P3 failed in all three because the measured
+saving was **negative** (measured/promised -0.15 to -0.18), not just smaller. True/promised was 2.32 to 2.62. The
+companies' own 90% rule, fed by their own cut-off sales, lost 34% to 58% of demand (the "spiral-down" effect), far
+more censoring than a functioning wholesaler is likely to have.
+
+## Follow-up C-025b (written after the result above, before its script is run)
+Same design, three new seeds **20261216** (Poisson), **20261217** (negative binomial), **20261218** (rates x 0.3), with
+one change: the company stocks more generously, to the normal rule at **98%** instead of 90%, so far less demand is
+cut off. Same P1, P2, P3. Also reported: the share of demand cut off, to compare with the real company.
+If H holds here, censoring of a realistic size is enough to explain a measured saving well below the promise.
