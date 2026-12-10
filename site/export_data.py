@@ -108,9 +108,10 @@ try:
   out['mock']['plan']=json.loads(json.dumps(plan.__dict__ if hasattr(plan,'__dict__') else plan, default=lambda x: x.__dict__ if hasattr(x,'__dict__') else str(x)))
 except Exception as ex: print('plan',ex); out['mock']['plan']=str(plan)[:3000]
 def _nonan(x):
-    if isinstance(x,float) and x!=x: return None
+    if isinstance(x,float) and (x!=x or x in (float('inf'),float('-inf'))): return None
     if isinstance(x,dict): return {k:_nonan(v) for k,v in x.items()}
     if isinstance(x,list): return [_nonan(v) for v in x]
     return x
-json.dump(_nonan(json.loads(json.dumps(out,default=float))),open('site/data.json','w'),separators=(',',':'),allow_nan=False)
+_txt=json.dumps(_nonan(json.loads(json.dumps(out,default=float))),separators=(',',':'),allow_nan=False)
+open('site/data.json','w').write(_txt)  # serialize fully before touching the file
 import os;print(os.path.getsize('site/data.json'))

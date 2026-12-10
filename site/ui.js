@@ -181,7 +181,7 @@
       const pm = (window.PAGEMAP || {})[v.id], hero = el.querySelector(".hero");
       if (pm && hero) hero.insertAdjacentHTML("afterend", `<div class="onpage"><div><b>What this page is for</b>${esc(pm.job)}</div><div><b>Math it uses</b>${esc(pm.math)}</div><div><b>What it outputs</b>${esc(pm.out)}</div>${pm.say ? `<div><b>What to say about it</b>${esc(pm.say)}</div>` : ""}</div>`);
     } catch (e) { el.innerHTML += `<div class="note">This section hit an error: ${esc(e.message)}</div>`; console.error(e); }
-    el.insertAdjacentHTML("beforeend", `<div class="footer">Operations Decision Model · Jacob Fine · Mathematics Research with Ms. Badalian, Jericho High School · Results as of the last verification run (November 23, 2026). Every simulation on this site runs in your browser.</div>`);
+    el.insertAdjacentHTML("beforeend", `<div class="footer">Operations Decision Model · Jacob Fine · Mathematics Research with Ms. Badalian, Jericho High School · Results as of the last verification run (December 10, 2026). Every simulation on this site runs in your browser.</div>`);
     document.title = v.id === "home" ? "Operations Decision Model" : `${v.title} · Operations Decision Model`;
     window.scrollTo(0, 0); typeset(el);
   }
