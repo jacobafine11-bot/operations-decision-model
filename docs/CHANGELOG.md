@@ -7,6 +7,23 @@ appear here.
 
 ---
 
+## C-024 — Independent simulation test of the demand-shape rule (C-023 Upgrade 1): 6 of 6 passed
+**Date:** 2026-12-10. **Rules:** docs/PREREGISTRATION_C024.md (fd8cc7f), committed before the script existed. Run once:
+analysis/c024_sim_demand.py → results/c024_sim_demand.json.
+**Why:** C-023 checked Upgrade 1 only on year 1, which helped build it; year 2 is spent. Three fresh companies from the
+IS3 lookalike generator (real rates, real donor size histories, real prices, real season), with true demand known.
+- **S1:** rule -46.3% vs Equation 8 (G1 PASS); coverage 97.9% vs 99.3% promised (-1.41 points, G2 PASS); Equation 8 covered 93.6%; vs oracle: rule +80%, Equation 8 +234%; stock value +63%; 12,870 product-weeks.
+- **S2:** rule -45.2% vs Equation 8 (G1 PASS); coverage 97.8% vs 99.3% promised (-1.54 points, G2 PASS); Equation 8 covered 93.4%; vs oracle: rule +48%, Equation 8 +170%; stock value +59%; 12,104 product-weeks. (S2: negative-binomial line counts, phi drawn from 21,719 real windows, median 1.24.)
+- **S3:** rule -27.6% vs Equation 8 (G1 PASS); coverage 98.2% vs 99.4% promised (-1.21 points, G2 PASS); Equation 8 covered 94.4%; vs oracle: rule +94%, Equation 8 +168%; stock value +98%; 6,983 product-weeks. (S3: rates x 0.3, a smaller distributor.)
+- **By demand class (Syntetos-Boylan), rule vs Equation 8:** biggest gains on erratic products (-48% to -51%); smallest
+  on intermittent products in the small company (-4%). The rule never lost to Equation 8 in any class or company.
+- **Still open, as before:** cost 48% to 94% above the oracle (the forecast window, not the shape, is the gap), and the
+  rule holds 59% to 98% more stock value than Equation 8. Coverage runs 1.2 to 1.5 points under its promise.
+- **Meaning:** Upgrade 1 now has independent support beyond the case company. It is a simulation test: it shows the rule
+  works when demand behaves like this wholesaler's, not that every distributor's demand does.
+
+---
+
 ## C-023 — Measured outside-arrival variability (Upgrade 2) and Equation 8 for skewed demand (Upgrade 1)
 **Numbering:** filed as C-021 on branch `upgrades-ca-demand`; renumbered C-023 when merged to main on 2026-12-08, because
 the parallel branch `saving-report-and-visit-kit` had already claimed C-021 (17:26) and C-022 (17:34). File names

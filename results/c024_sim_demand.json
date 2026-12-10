@@ -1,0 +1,214 @@
+{
+ "S1": {
+  "product_weeks": 12870,
+  "rule_vs_eq8": -0.4626144099804721,
+  "rule_vs_oracle": 0.7965448736784573,
+  "eq8_vs_oracle": 2.3431206698586267,
+  "coverage_rule_realized": 0.9794094794094794,
+  "coverage_rule_predicted": 0.9934800137940215,
+  "coverage_eq8_realized": 0.9358197358197358,
+  "stock_value_rule_vs_eq8": 0.6258164155801917,
+  "G1_pass": true,
+  "G2_gap_points": -1.4070534384542088,
+  "G2_pass": true,
+  "by_class": {
+   "erratic": {
+    "product_weeks": 5814,
+    "rule_vs_eq8": -0.5138547724923046,
+    "rule_vs_oracle": 0.689315964916043,
+    "eq8_vs_oracle": 2.474920392773581,
+    "coverage_rule_realized": 0.977640178878569,
+    "coverage_rule_predicted": 0.9932447154919504,
+    "coverage_eq8_realized": 0.9294805641554867,
+    "stock_value_rule_vs_eq8": 0.6068806011467673
+   },
+   "intermittent": {
+    "product_weeks": 516,
+    "rule_vs_eq8": -0.35936213787201765,
+    "rule_vs_oracle": 0.3978921733318612,
+    "eq8_vs_oracle": 1.1820317779666287,
+    "coverage_rule_realized": 1.0,
+    "coverage_rule_predicted": 0.9942320771387176,
+    "coverage_eq8_realized": 0.9728682170542635,
+    "stock_value_rule_vs_eq8": 0.45678052152062976
+   },
+   "lumpy": {
+    "product_weeks": 4792,
+    "rule_vs_eq8": -0.38214497802137704,
+    "rule_vs_oracle": 0.9949559286277598,
+    "eq8_vs_oracle": 2.228841488152188,
+    "coverage_rule_realized": 0.9793405676126878,
+    "coverage_rule_predicted": 0.9936429444727805,
+    "coverage_eq8_realized": 0.9348914858096828,
+    "stock_value_rule_vs_eq8": 0.9443785534223856
+   },
+   "smooth": {
+    "product_weeks": 1748,
+    "rule_vs_eq8": -0.3312915140744429,
+    "rule_vs_oracle": 0.8689938014249887,
+    "eq8_vs_oracle": 1.794930587486296,
+    "coverage_rule_realized": 0.9794050343249427,
+    "coverage_rule_predicted": 0.9935939702183741,
+    "coverage_eq8_realized": 0.948512585812357,
+    "stock_value_rule_vs_eq8": 0.2126432659808164
+   }
+  },
+  "families": {
+   "gamma": 1887,
+   "compound_nb": 10983
+  },
+  "refused_product_weeks": 0,
+  "products_by_class": {
+   "lumpy": 176,
+   "erratic": 153,
+   "smooth": 46,
+   "intermittent": 25
+  }
+ },
+ "S2": {
+  "product_weeks": 12104,
+  "rule_vs_eq8": -0.45205596012173155,
+  "rule_vs_oracle": 0.47892943565665624,
+  "eq8_vs_oracle": 1.6990519615565414,
+  "coverage_rule_realized": 0.9779411764705882,
+  "coverage_rule_predicted": 0.9933498628342081,
+  "coverage_eq8_realized": 0.9336582947785856,
+  "stock_value_rule_vs_eq8": 0.5858905177674674,
+  "G1_pass": true,
+  "G2_gap_points": -1.5408686363619917,
+  "G2_pass": true,
+  "by_class": {
+   "erratic": {
+    "product_weeks": 5358,
+    "rule_vs_eq8": -0.48989575355975723,
+    "rule_vs_oracle": 0.42032809156458395,
+    "eq8_vs_oracle": 1.784387900074012,
+    "coverage_rule_realized": 0.9779768570362075,
+    "coverage_rule_predicted": 0.9931630870788879,
+    "coverage_eq8_realized": 0.9288913773796192,
+    "stock_value_rule_vs_eq8": 0.5532124543912582
+   },
+   "intermittent": {
+    "product_weeks": 643,
+    "rule_vs_eq8": -0.33132462096092774,
+    "rule_vs_oracle": 0.4597678306109938,
+    "eq8_vs_oracle": 1.18307399430314,
+    "coverage_rule_realized": 0.9891135303265941,
+    "coverage_rule_predicted": 0.9941286955144544,
+    "coverage_eq8_realized": 0.9580093312597201,
+    "stock_value_rule_vs_eq8": 0.4719130118095649
+   },
+   "lumpy": {
+    "product_weeks": 4849,
+    "rule_vs_eq8": -0.33903328211107864,
+    "rule_vs_oracle": 0.6424535240104761,
+    "eq8_vs_oracle": 1.484926214222027,
+    "coverage_rule_realized": 0.9748401732315941,
+    "coverage_rule_predicted": 0.9934511161955105,
+    "coverage_eq8_realized": 0.9309135904310167,
+    "stock_value_rule_vs_eq8": 1.030010434922719
+   },
+   "smooth": {
+    "product_weeks": 1254,
+    "rule_vs_eq8": -0.37647073037616285,
+    "rule_vs_oracle": 0.5683442261253131,
+    "eq8_vs_oracle": 1.5152696152844016,
+    "coverage_rule_realized": 0.9840510366826156,
+    "coverage_rule_predicted": 0.9933570219527499,
+    "coverage_eq8_realized": 0.9521531100478469,
+    "stock_value_rule_vs_eq8": 0.21461933412651613
+   }
+  },
+  "families": {
+   "compound_nb": 10580,
+   "gamma": 1524
+  },
+  "refused_product_weeks": 0,
+  "products_by_class": {
+   "lumpy": 191,
+   "erratic": 141,
+   "intermittent": 33,
+   "smooth": 33,
+   "too_sparse": 2
+  }
+ },
+ "S3": {
+  "product_weeks": 6983,
+  "rule_vs_eq8": -0.2755295399011436,
+  "rule_vs_oracle": 0.9400923539572272,
+  "eq8_vs_oracle": 1.6779454247071652,
+  "coverage_rule_realized": 0.9815265645138193,
+  "coverage_rule_predicted": 0.9936058335785899,
+  "coverage_eq8_realized": 0.9438636689102106,
+  "stock_value_rule_vs_eq8": 0.982127029608016,
+  "G1_pass": true,
+  "G2_gap_points": -1.2079269064770637,
+  "G2_pass": true,
+  "by_class": {
+   "erratic": {
+    "product_weeks": 2166,
+    "rule_vs_eq8": -0.4844544451131976,
+    "rule_vs_oracle": 0.5175676865272154,
+    "eq8_vs_oracle": 1.9436151124616439,
+    "coverage_rule_realized": 0.981994459833795,
+    "coverage_rule_predicted": 0.9933558191556969,
+    "coverage_eq8_realized": 0.938134810710988,
+    "stock_value_rule_vs_eq8": 0.846428190251189
+   },
+   "intermittent": {
+    "product_weeks": 608,
+    "rule_vs_eq8": -0.043248900734501716,
+    "rule_vs_oracle": 0.5501708127466087,
+    "eq8_vs_oracle": 0.6202446110975792,
+    "coverage_rule_realized": 0.993421052631579,
+    "coverage_rule_predicted": 0.9942406441908277,
+    "coverage_eq8_realized": 0.9769736842105263,
+    "stock_value_rule_vs_eq8": 0.40042026970517863
+   },
+   "lumpy": {
+    "product_weeks": 3943,
+    "rule_vs_eq8": -0.18960931573761808,
+    "rule_vs_oracle": 1.2380267247028138,
+    "eq8_vs_oracle": 1.761663933414865,
+    "coverage_rule_realized": 0.9786964240426071,
+    "coverage_rule_predicted": 0.9935786407935671,
+    "coverage_eq8_realized": 0.9393862541212274,
+    "stock_value_rule_vs_eq8": 1.1427523076119286
+   },
+   "smooth": {
+    "product_weeks": 266,
+    "rule_vs_eq8": -0.33559337355738805,
+    "rule_vs_oracle": 0.455243148403474,
+    "eq8_vs_oracle": 1.1902899376473486,
+    "coverage_rule_realized": 0.9924812030075187,
+    "coverage_rule_predicted": 0.9945937566578786,
+    "coverage_eq8_realized": 0.981203007518797,
+    "stock_value_rule_vs_eq8": 0.25609540314975576
+   }
+  },
+  "families": {
+   "gamma": 2061,
+   "compound_nb": 4922
+  },
+  "refused_product_weeks": 0,
+  "products_by_class": {
+   "lumpy": 239,
+   "intermittent": 96,
+   "erratic": 57,
+   "smooth": 7,
+   "too_sparse": 1
+  }
+ },
+ "phi_pool": {
+  "n": 21719,
+  "median": 1.244755244755245,
+  "p90": 3.488549230322393
+ },
+ "passed": {
+  "S1": true,
+  "S2": true,
+  "S3": true
+ },
+ "all_passed": true,
+ "generated_utc": "2026-12-10T17:02:03+00:00"
+}
