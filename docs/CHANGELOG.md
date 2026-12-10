@@ -7,6 +7,27 @@ appear here.
 
 ---
 
+## C-025 — Is the over-promise the model or the measurement? Censored sales (hypothesis not supported as written)
+**Date:** 2026-12-10. **Rules:** docs/PREREGISTRATION_C025.md (a5754d1; follow-up added after part A's result, before
+part B ran). analysis/c025_censoring.py → results/c025_censoring.json, c025b_censoring.json. Each run once.
+**Question:** year 2's realized saving was 0.46 of the promise (C-020/C-021), but on the lookalike, where demand is
+fully seen, the value estimate was within 7% (C-016). Is the gap the measurement (sales cut off by stockouts)?
+**Design:** six fresh simulated companies (real rates, order sizes, prices, season) whose **own** stocking cuts off their
+sales; the model sees only those sales. Promised (model's distribution), measured (on sales, as C-020), true (on the
+true demand distribution).
+- Part A, company stocks to 90%: C1: measured/promised -0.15, true/promised 2.34, demand cut off 34%; C2: measured/promised -0.18, true/promised 2.62, demand cut off 37%; C3: measured/promised -0.18, true/promised 2.32, demand cut off 58%. P1, P2 held; **P3 failed** in all three:
+  the measured saving was negative, not just smaller (the better rule looked worse).
+- Part B, company stocks to 98%: B1: measured/promised 0.76, true/promised 2.23, demand cut off 26%; B2: measured/promised 0.70, true/promised 1.69, demand cut off 24%; B3: measured/promised 0.29, true/promised 2.03, demand cut off 51%. **P1 failed in B1** (0.76 vs 0.70); P2, P3 held.
+- **Verdict:** H not supported as pre-registered. **What held in all six:** the true saving exceeded the promise
+  (1.7 to 2.6 times), and the saving measured on sales was far below the true saving (by 2.4 to 7 times, or of the wrong
+  sign). Sales-based measurement is biased **down**, and the model built on censored sales under-promises.
+- **Consequence:** year 2's 0.46 cannot be read as "the model promises twice too much"; sales data cannot settle it.
+  Reports now call the year-2 figure a measurement on sales, likely a floor. The decisive data is stock on hand, which
+  the pilot asks for. Caveat: these simulated companies cut off 25% to 58% of demand (spiral-down), likely more than
+  the real wholesaler, so the size of the effect there is unknown.
+
+---
+
 ## C-024 — Independent simulation test of the demand-shape rule (C-023 Upgrade 1): 6 of 6 passed
 **Date:** 2026-12-10. **Rules:** docs/PREREGISTRATION_C024.md (fd8cc7f), committed before the script existed. Run once:
 analysis/c024_sim_demand.py → results/c024_sim_demand.json.

@@ -1,0 +1,58 @@
+{
+ "C1": {
+  "product_weeks": 12031,
+  "promised": 30399.669578601617,
+  "measured_on_sales": -4671.028374537794,
+  "true": 70991.49085251844,
+  "measured_over_promised": -0.15365391924607427,
+  "true_over_promised": 2.335271791983209,
+  "true_over_measured": -15.19825724876766,
+  "censored_product_weeks": 4525,
+  "censored_share_of_demand": 0.337277455972185,
+  "families": {
+   "gamma": 1849,
+   "compound_nb": 10182
+  },
+  "P1": 1.0,
+  "P2": 1.0,
+  "P3": false
+ },
+ "C2": {
+  "product_weeks": 10871,
+  "promised": 35698.85617421614,
+  "measured_on_sales": -6320.028110309028,
+  "true": 93708.29611193006,
+  "measured_over_promised": -0.17703727199174893,
+  "true_over_promised": 2.624966347790488,
+  "true_over_measured": -14.827196094124341,
+  "censored_product_weeks": 4430,
+  "censored_share_of_demand": 0.36801871265603703,
+  "families": {
+   "gamma": 1643,
+   "compound_nb": 9228
+  },
+  "P1": 1.0,
+  "P2": 1.0,
+  "P3": false
+ },
+ "C3": {
+  "product_weeks": 6280,
+  "promised": 9931.648996401847,
+  "measured_on_sales": -1798.002519136707,
+  "true": 23066.124263085236,
+  "measured_over_promised": -0.18103766250580422,
+  "true_over_promised": 2.3224868570608868,
+  "true_over_measured": -12.828749691719123,
+  "censored_product_weeks": 3581,
+  "censored_share_of_demand": 0.5826277288174644,
+  "families": {
+   "gamma": 1818,
+   "compound_nb": 4462
+  },
+  "P1": 1.0,
+  "P2": 1.0,
+  "P3": false
+ },
+ "H_supported_in_all": false,
+ "generated_utc": "2026-12-10T17:22:00+00:00"
+}
