@@ -193,3 +193,49 @@ def choose_demand_model(line_history, window_line_counts, period_totals, cr: flo
     if (tot > 0).sum() >= 4:
         return GammaFit(float(tot.mean()), float(tot.std(ddof=1))), "gamma (thin history)"
     raise ModelError("too little history to set a stock level by rule; set it by judgment (flagged)")
+
+
+# ------------------------------------------------------------------ D16: supplier lead times (C-026)
+
+@dataclass(frozen=True)
+class Tabulated(DemandModel):
+    """A demand distribution given directly as a pmf (used for k-fold sums of empirical demand)."""
+    probs: tuple
+    family = "tabulated"
+
+    def pmf(self):
+        return np.asarray(self.probs, float)
+
+    def describe(self):
+        pm = np.asarray(self.probs); j = np.arange(pm.size)
+        return {"family": self.family, "mean": float((j * pm).sum())}
+
+
+def over_interval(dm: DemandModel, k: int) -> DemandModel:
+    """Demand over k independent periods (D16). Exact for compound Poisson / negative binomial with a common phi,
+    empirical (k-fold convolution) and normal; moment-matched for gamma."""
+    if k < 1 or int(k) != k:
+        raise ModelError("the protection interval must be a whole number of periods, at least 1")
+    k = int(k)
+    if k == 1:
+        return dm
+    if isinstance(dm, CompoundNB):
+        return CompoundNB(dm.lines_per_period * k, dm.phi, dm.size_pmf)
+    if isinstance(dm, Normal):
+        return Normal(dm.mean * k, dm.sd * math.sqrt(k))
+    if isinstance(dm, GammaFit):
+        return GammaFit(dm.mean * k, dm.sd * math.sqrt(k))
+    pm = np.asarray(dm.pmf(), float); out = np.array([1.0])
+    for _ in range(k):
+        out = np.convolve(out, pm)
+    return Tabulated(tuple(out))
+
+
+def reorder_level(dm: DemandModel, review_periods: int, lead_periods: int, underage_cost: float,
+                  holding_cost_per_period: float) -> StockResult:
+    """D16: order-up-to level S for an (R, S) policy with lead time L. Covers demand over R + L periods at the target
+    p / (p + R h). R = 1, L = 0 is exactly D13."""
+    if review_periods < 1 or lead_periods < 0:
+        raise ModelError("review period must be at least 1 and lead time at least 0")
+    return newsvendor(over_interval(dm, review_periods + lead_periods), underage_cost,
+                      review_periods * holding_cost_per_period)

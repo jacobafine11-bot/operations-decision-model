@@ -7,6 +7,38 @@ appear here.
 
 ---
 
+## C-026 — Supplier lead times (D16): order-up-to level over review + lead time (all 27 gates passed)
+**Date:** 2026-12-10. **Rules:** docs/PREREGISTRATION_C026.md (fee5906, committed before any code). Code:
+model/demand.py (`Tabulated`, `over_interval`, `reorder_level`), tests/c026_leadtime.py (9 checks in the suite).
+Test: analysis/c026_leadtime.py → results/c026_leadtime.json, run once.
+**Why:** every earlier stock rule assumed an order placed this week arrives this week. Real distributors wait 1 to 4
+weeks for suppliers, so the stock has to cover review period plus lead time (R+L), and the hold cost is charged over R.
+**Equation (D16):** S = smallest s with P(D over R+L periods <= s) >= p / (p + R·h). Compound negative binomial scales
+its rate with R+L at the same dispersion; anything else is convolved R+L times exactly. R=1, L=0 reproduces D13.
+**Test:** three fresh lookalike companies (seeds 20261219/20/21), 200 products, season repeated 3 years, weekly review,
+lead time 1, 2, 4 weeks, backorders, real pipeline of orders in transit, 16-week warmup. D16 vs a normal curve over R+L
+(the textbook rule) and vs the one-week rule that ignores lead time, all at the same target.
+
+| company | lead | predicted in-stock | realized | gap (pts) | D16 vs normal R+L | D16 vs one-week | one-week in-stock |
+|---|---|---|---|---|---|---|---|
+| 20261219 | 1 wk | 99.3% | 98.4% | -0.95 | -21.4% | -25.6% | 93.9% |
+| 20261219 | 2 wk | 99.3% | 98.0% | -1.33 | -19.5% | -56.1% | 85.2% |
+| 20261219 | 4 wk | 99.3% | 97.4% | -1.90 | -16.7% | -74.7% | 67.4% |
+| 20261220 | 1 wk | 99.3% | 98.4% | -0.95 | -23.6% | -30.1% | 93.9% |
+| 20261220 | 2 wk | 99.3% | 98.0% | -1.30 | -22.8% | -62.1% | 85.9% |
+| 20261220 | 4 wk | 99.3% | 97.4% | -1.92 | -21.2% | -76.6% | 68.2% |
+| 20261221 | 1 wk | 99.3% | 98.3% | -1.09 | -22.0% | -34.5% | 93.7% |
+| 20261221 | 2 wk | 99.3% | 97.8% | -1.49 | -19.4% | -61.7% | 84.9% |
+| 20261221 | 4 wk | 99.3% | 97.2% | -2.17 | -18.6% | -76.2% | 66.3% |
+
+**Result:** G1 9/9 (calibration within 2.5 points; D16 runs 1 to 2 points under its promise, widening with lead time),
+G2 9/9 (16.7% to 23.6% cheaper than normal over R+L), G3 9/9 (25.6% to 76.6% cheaper than ignoring lead time; that
+rule's in-stock share collapses to about 67% at 4 weeks).
+**Honest limits:** lead times are fixed here; real supplier lead times vary, which adds variance this test does not
+include. By demand class (company 20261219, L=2) the gain is concentrated in smooth (-35%) and erratic (-25%) items,
+smaller on intermittent (-10%), and lumpy items are slightly worse than the normal rule (+2.7%). The small, growing
+under-delivery on calibration points the same way as the 12-week estimation window lagging the season.
+
 ## C-025 — Is the over-promise the model or the measurement? Censored sales (hypothesis not supported as written)
 **Date:** 2026-12-10. **Rules:** docs/PREREGISTRATION_C025.md (a5754d1; follow-up added after part A's result, before
 part B ran). analysis/c025_censoring.py → results/c025_censoring.json, c025b_censoring.json. Each run once.
