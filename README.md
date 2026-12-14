@@ -1,6 +1,6 @@
 # Operations Decision Model
 
-## Status (December 14, 2026): model frozen for the paper, tag `v1.0-paper`
+## Status (December 14, 2026): model frozen for the paper at commit `2dfe539`
 
 - **Decision (Jacob, 12/14):** no outside distributor case study. The paper's evidence is the real public wholesaler
   (Online Retail II), the public bank, warehouse and factory datasets, and research-calibrated simulations. Limits

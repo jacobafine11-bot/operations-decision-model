@@ -1,11 +1,11 @@
-<!-- Copy of the Claude Doc https://claude.ai/artifact/SGziYHS3UsSaTgF4zoXdit as of 2026-12-14 (model tag v1.0-paper). The doc is the living version. -->
+<!-- Copy of the Claude Doc https://claude.ai/artifact/SGziYHS3UsSaTgF4zoXdit as of 2026-12-14 (frozen at commit 2dfe539). The doc is the living version. -->
 # Paper Evidence Map: Operations Decision Model
 
 Dec 14, 2026 · @Jacob
 
 ## Status
 
-The model is finished and frozen for the paper (GitHub tag `v1.0-paper`, December 14, 2026). Every equation is in Model Map 2.0, every change and test is in the change journal (C-001 to C-027, failures included), and all 201 automated verification checks pass.
+The model is finished and frozen for the paper (frozen at GitHub commit `2dfe539`, December 14, 2026). Every equation is in Model Map 2.0, every change and test is in the change journal (C-001 to C-027, failures included), and all 201 automated verification checks pass.
 
 Decision, December 14: there will be no outside distributor case study. The evidence is real public data (a UK wholesaler, a bank call center, a warehouse and a factory) plus simulated companies built from that real data. Every limit that follows from this is stated in the Limits section below.
 
