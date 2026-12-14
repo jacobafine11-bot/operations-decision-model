@@ -7,6 +7,38 @@ appear here.
 
 ---
 
+## C-027 — Random supplier lead times (D17): all 18 gates passed under the pre-registered rules
+**Date:** 2026-12-14. **Rules:** docs/PREREGISTRATION_C027.md (f4a3cb3, committed before the sealed run; one
+development seed disclosed there). Code: `reorder_level_random_lead` in model/demand.py; 6 suite checks (one is a
+200,000-draw Monte Carlo check of the mixture). Test: analysis/c027_random_lead.py → results/c027_sealed.json, run once.
+**Why:** C-026 assumed every delivery takes exactly L weeks. Real suppliers vary. No real distributor data is
+available (decision 12/14), so this is a simulation test.
+**Equation (D17):** P(D_prot <= s) = Σ_L P(L) · P(D over 1 + L weeks <= s); S = smallest s reaching p / (p + h).
+A fixed lead time gives back D16 exactly.
+**Test:** three fresh companies (seeds 20261222/23/24), 200 products, 3 years; each weekly order draws its own lead
+time (V1: 1 to 3 weeks; V2: 1 to 7 weeks), same draws for every rule. D17 vs D16 at the mean lead time vs the
+textbook normal rule with lead-time variance (Silver, Pyke and Thomas).
+
+| company | case | D17 in-stock vs promised | vs textbook normal | vs D16 at mean |
+|---|---|---|---|---|
+| 20261222 | V1 | 97.7% vs 99.3% | -19.6% | -2.5% |
+| 20261222 | V2 | 97.6% vs 99.3% | -7.5% | -5.4% |
+| 20261223 | V1 | 97.7% vs 99.3% | -16.7% | -4.7% |
+| 20261223 | V2 | 97.6% vs 99.3% | -1.8% | -4.3% |
+| 20261224 | V1 | 97.7% vs 99.3% | -23.4% | -6.2% |
+| 20261224 | V2 | 97.7% vs 99.3% | -12.5% | -12.3% |
+
+**Result:** G1 6/6 (gap 1.6 to 1.7 points), G2 6/6, G3 6/6.
+**Scoring slip, disclosed:** the script as first run scored G2 with C-026's 10% bar instead of the pre-registered
+"lower cost", printing 4/6. G2 was re-scored from the saved results to the committed rule; nothing was re-run. Read
+honestly: against the textbook rule the gain is large when lead times vary a little (17% to 23%) and small to modest
+when they vary a lot (2% to 13%).
+**What it means:** knowing only the average lead time costs 2.5% to 12% more and loses about 1 point of in-stock;
+the textbook formula, which assumes a bell curve, costs more again. D17 needs the lead-time spread, which a
+distributor gets from purchase-order receipt dates.
+
+---
+
 ## C-026 — Supplier lead times (D16): order-up-to level over review + lead time (all 27 gates passed)
 **Date:** 2026-12-10. **Rules:** docs/PREREGISTRATION_C026.md (fee5906, committed before any code). Code:
 model/demand.py (`Tabulated`, `over_interval`, `reorder_level`), tests/c026_leadtime.py (9 checks in the suite).

@@ -1,0 +1,190 @@
+{
+ "20261222": {
+  "V1": {
+   "d17": {
+    "cost": 102320.91987503777,
+    "holding": 64990.16241151928,
+    "shortage": 37330.75746351848,
+    "in_stock_share": 0.9768656716417911
+   },
+   "d16_mean": {
+    "cost": 104933.9087245489,
+    "holding": 58828.15898304919,
+    "shortage": 46105.74974149971,
+    "in_stock_share": 0.9711194029850746
+   },
+   "normal_ltv": {
+    "cost": 127224.52980829042,
+    "holding": 53043.202550654,
+    "shortage": 74181.32725763643,
+    "in_stock_share": 0.9495149253731343
+   },
+   "predicted": 0.9932571870953071,
+   "G1_gap_points": -1.6391515453516026,
+   "G1": true,
+   "d17_vs_normal_ltv": -0.19574534856429737,
+   "G2": true,
+   "d16mean_gap_points": -2.2137784110232483,
+   "d17_vs_d16_mean": -0.024901281971399958,
+   "G3": 1.0,
+   "G2_as_scored_by_script_10pct": 1.0
+  },
+  "V2": {
+   "d17": {
+    "cost": 119286.14833436953,
+    "holding": 92982.18180133296,
+    "shortage": 26303.96653303657,
+    "in_stock_share": 0.9763805970149254
+   },
+   "d16_mean": {
+    "cost": 126143.61607851533,
+    "holding": 73747.69786556777,
+    "shortage": 52395.91821294756,
+    "in_stock_share": 0.9623134328358209
+   },
+   "normal_ltv": {
+    "cost": 129003.84061877323,
+    "holding": 86120.70489990387,
+    "shortage": 42883.135718869366,
+    "in_stock_share": 0.9638805970149253
+   },
+   "predicted": 0.9931424499896819,
+   "G1_gap_points": -1.676185297475652,
+   "G1": true,
+   "d17_vs_normal_ltv": -0.0753287052369318,
+   "G2": true,
+   "d16mean_gap_points": -3.0829017153860994,
+   "d17_vs_d16_mean": -0.05436238437843355,
+   "G3": 1.0,
+   "G2_as_scored_by_script_10pct": 0.0
+  }
+ },
+ "20261223": {
+  "V1": {
+   "d17": {
+    "cost": 83875.6339045642,
+    "holding": 59400.89228156695,
+    "shortage": 24474.74162299724,
+    "in_stock_share": 0.9774253731343283
+   },
+   "d16_mean": {
+    "cost": 88010.27851719546,
+    "holding": 54917.2276688262,
+    "shortage": 33093.050848369254,
+    "in_stock_share": 0.9712686567164179
+   },
+   "normal_ltv": {
+    "cost": 100733.60314603067,
+    "holding": 47542.056868952735,
+    "shortage": 53191.546277077934,
+    "in_stock_share": 0.9499253731343283
+   },
+   "predicted": 0.9932837010594725,
+   "G1_gap_points": -1.5858327925144189,
+   "G1": true,
+   "d17_vs_normal_ltv": -0.16735199292958824,
+   "G2": true,
+   "d16mean_gap_points": -2.201504434305457,
+   "d17_vs_d16_mean": -0.04697911064812088,
+   "G3": 1.0,
+   "G2_as_scored_by_script_10pct": 1.0
+  },
+  "V2": {
+   "d17": {
+    "cost": 102780.90790044067,
+    "holding": 84910.60307943118,
+    "shortage": 17870.30482100949,
+    "in_stock_share": 0.9761194029850746
+   },
+   "d16_mean": {
+    "cost": 107361.46457651464,
+    "holding": 68685.18662475572,
+    "shortage": 38676.27795175892,
+    "in_stock_share": 0.9624253731343284
+   },
+   "normal_ltv": {
+    "cost": 104633.23116494407,
+    "holding": 74636.16795668611,
+    "shortage": 29997.063208257958,
+    "in_stock_share": 0.9654850746268657
+   },
+   "predicted": 0.9931613285156995,
+   "G1_gap_points": -1.704192553062489,
+   "G1": true,
+   "d17_vs_normal_ltv": -0.01770301121240725,
+   "G2": true,
+   "d16mean_gap_points": -3.0735955381371083,
+   "d17_vs_d16_mean": -0.042664811756638166,
+   "G3": 1.0,
+   "G2_as_scored_by_script_10pct": 0.0
+  }
+ },
+ "20261224": {
+  "V1": {
+   "d17": {
+    "cost": 75154.4832734657,
+    "holding": 48637.19030481949,
+    "shortage": 26517.29296864621,
+    "in_stock_share": 0.9773507462686567
+   },
+   "d16_mean": {
+    "cost": 80096.69326049676,
+    "holding": 44861.08018110419,
+    "shortage": 35235.61307939257,
+    "in_stock_share": 0.9718283582089552
+   },
+   "normal_ltv": {
+    "cost": 98071.48102999867,
+    "holding": 36790.67998446191,
+    "shortage": 61280.80104553676,
+    "in_stock_share": 0.9504850746268657
+   },
+   "predicted": 0.9932627065264109,
+   "G1_gap_points": -1.591196025775421,
+   "G1": true,
+   "d17_vs_normal_ltv": -0.233676472669185,
+   "G2": true,
+   "d16mean_gap_points": -2.143434831745572,
+   "d17_vs_d16_mean": -0.061703046478555845,
+   "G3": 1.0,
+   "G2_as_scored_by_script_10pct": 1.0
+  },
+  "V2": {
+   "d17": {
+    "cost": 92145.09545771028,
+    "holding": 67843.5170256753,
+    "shortage": 24301.578432034974,
+    "in_stock_share": 0.9772761194029851
+   },
+   "d16_mean": {
+    "cost": 105100.81451701334,
+    "holding": 54723.67950083827,
+    "shortage": 50377.13501617507,
+    "in_stock_share": 0.9630223880597015
+   },
+   "normal_ltv": {
+    "cost": 105333.14830577378,
+    "holding": 58744.97142497037,
+    "shortage": 46588.17688080341,
+    "in_stock_share": 0.9630970149253731
+   },
+   "predicted": 0.9931437043190227,
+   "G1_gap_points": -1.586758491603757,
+   "G1": true,
+   "d17_vs_normal_ltv": -0.12520325329856874,
+   "G2": true,
+   "d16mean_gap_points": -3.012131625932113,
+   "d17_vs_d16_mean": -0.12326944485483349,
+   "G3": 1.0,
+   "G2_as_scored_by_script_10pct": 1.0
+  }
+ },
+ "passed": {
+  "G1": 6,
+  "G2": 6,
+  "G3": 6
+ },
+ "all_passed": true,
+ "generated_utc": "2026-12-14T17:32:56+00:00",
+ "scoring_note": "G2 re-scored from the saved results to the pre-registered rule (D17 cost lower than the textbook normal rule; docs/PREREGISTRATION_C027.md, commit f4a3cb3). The script as first run used C-026's 10% bar by mistake; under that stricter bar 4 of 6 pass. No simulation was re-run."
+}

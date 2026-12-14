@@ -126,7 +126,7 @@ def run_company(seed):
                    "in_stock_share": tot[r]["instock"] / tot[r]["weeks"]} for r in RULES}
         out["predicted"] = float(np.mean(pred)); out["G1_gap_points"] = 100 * (out["d17"]["in_stock_share"] - out["predicted"])
         out["G1"] = abs(out["G1_gap_points"]) <= 2.5
-        out["d17_vs_normal_ltv"] = out["d17"]["cost"] / out["normal_ltv"]["cost"] - 1; out["G2"] = out["d17_vs_normal_ltv"] <= -0.10
+        out["d17_vs_normal_ltv"] = out["d17"]["cost"] / out["normal_ltv"]["cost"] - 1; out["G2"] = out["d17_vs_normal_ltv"] < 0  # pre-registered rule: lower cost
         out["d16mean_gap_points"] = 100 * (out["d16_mean"]["in_stock_share"] - out["predicted"])
         out["d17_vs_d16_mean"] = out["d17"]["cost"] / out["d16_mean"]["cost"] - 1; out["G3"] = out["d17_vs_d16_mean"] < 0
         res[case] = out
