@@ -239,3 +239,34 @@ def reorder_level(dm: DemandModel, review_periods: int, lead_periods: int, under
         raise ModelError("review period must be at least 1 and lead time at least 0")
     return newsvendor(over_interval(dm, review_periods + lead_periods), underage_cost,
                       review_periods * holding_cost_per_period)
+
+
+def _pmf_of(dm: DemandModel) -> np.ndarray:
+    """Whole-unit pmf of any demand model (normal is discretised at half-unit edges, negative mass folded into 0)."""
+    if isinstance(dm, Normal):
+        if dm.sd <= 0:
+            k = max(int(round(dm.mean)), 0); p = np.zeros(k + 1); p[k] = 1.0
+            return p
+        K = int(math.ceil(dm.mean + 40 * dm.sd)) + 2
+        cdf = sp.norm.cdf((np.arange(K + 1) + 0.5 - dm.mean) / dm.sd)
+        p = np.diff(np.concatenate([[0.0], cdf])); p[-1] += 1.0 - p.sum()
+        return np.clip(p, 0.0, None)
+    return np.asarray(dm.pmf(), float)
+
+
+def reorder_level_random_lead(dm: DemandModel, review_periods: int, lead_pmf: dict, underage_cost: float,
+                              holding_cost_per_period: float) -> StockResult:
+    """D17: order-up-to level when the supplier lead time is itself random, L ~ lead_pmf {L: P(L)}.
+    Demand over the protection interval is the mixture  P(D <= s) = sum_L P(L) P(D_{R+L} <= s)  (Hadley-Whitin
+    style, lead time independent of demand). A one-point lead_pmf is exactly D16."""
+    if review_periods < 1 or not lead_pmf:
+        raise ModelError("review period must be at least 1 and the lead-time distribution non-empty")
+    w = {int(L): float(q) for L, q in lead_pmf.items() if q > 0}
+    if min(w) < 0 or abs(sum(w.values()) - 1.0) > 1e-9:
+        raise ModelError("lead-time probabilities must be on whole periods >= 0 and sum to 1")
+    parts = [(q, _pmf_of(over_interval(dm, review_periods + L))) for L, q in w.items()]
+    n = max(p.size for _, p in parts); mix = np.zeros(n)
+    for q, p in parts:
+        mix[:p.size] += q * p
+    cr = underage_cost / (underage_cost + review_periods * holding_cost_per_period)
+    return _discrete(mix, cr, underage_cost, review_periods * holding_cost_per_period, None, "lead_mixture")
