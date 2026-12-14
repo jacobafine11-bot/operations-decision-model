@@ -45,16 +45,17 @@
       ["C-024", "Independent simulation test of the demand-shape rule on three fresh companies built from this wholesaler's traits: 6 of 6 passed, 28% to 46% cheaper than the bell-curve rule"],
       ["C-025", "Tested whether the 2x over-promise is the model or the measurement: in six simulated companies whose own stockouts cut off sales, the true saving was 1.7 to 2.6 times the promise while the saving measured on sales was far lower or even negative. Year 2's figure is now reported as a measurement on sales, likely a floor"],
       ["C-026", "Supplier lead times added (D16): stock covers review plus lead time. Simulation with 1, 2 and 4 week lead times on three fresh companies: 27 of 27 gates passed, 17% to 24% cheaper than the textbook normal rule and 26% to 77% cheaper than ignoring lead time"],
+      ["C-027", "Supplier lead times that vary from order to order (D17): stock covers demand over a random wait. Simulation on three fresh companies: 18 of 18 gates passed; 2.5% to 12% cheaper than planning on the average lead time"],
       ["Pilot", "Reads a distributor's QuickBooks or NetSuite export and backtests the stock rule on its own past months under locked rules (17 of 17 checks)"],
     ];
     const diff = [
       ["Data", "Simulations, 160 test companies, three public datasets", "One real company end to end, year 2 sealed then opened once, plus three research-calibrated simulated companies"],
-      ["Stock rule", "Bell curve at a fixed 90% target, stock arrives at once", "Each product's real mix of small and bulk orders, target set by the cost of running short, covering supplier lead time"],
+      ["Stock rule", "Bell curve at a fixed 90% target, stock arrives at once", "Each product's real mix of small and bulk orders, target set by the cost of running short, covering supplier lead times, fixed or variable"],
       ["Arrivals", "Random arrivals assumed", "Waves (batches) handled; outside unevenness measured"],
       ["Forecast", "Average of recent weeks", "Machine learning, kept only because it saved money"],
       ["Money", "One dollar value per change", "A range over the lost-sales share, shown next to what actually happened"],
       ["Scope", "Distribution and production", "Distribution warehouses only"],
-      ["Evidence", "87 checks, change log C-001 to C-013", "195 checks plus 17 pilot checks, change log C-001 to C-026"],
+      ["Evidence", "87 checks, change log C-001 to C-013", "201 checks plus 17 pilot checks, change log C-001 to C-027"],
     ];
     el.innerHTML = `<section class="hero"><span class="eyebrow">Independent Study 3 · December 2026</span><h1>From a tested model to a real decision</h1>
       <p class="lede">The proposal: run the model on a real distributor end to end, keep the last year sealed, and see whether its recommendation holds up. Without a company to share data, the case company is a real UK wholesaler's public order history, and the model's newest pieces are tested on simulated companies built from that wholesaler's measured traits.</p></section>
@@ -70,9 +71,9 @@
       <h2>Known limits</h2>
       <ul>
         <li><b>Promise vs reality is unsettled.</b> Measured on sales, year 2 realized 10% to 46% of the promise. C-025 shows sales-based measurement is biased down, so the true figure needs stock-on-hand records and the real lost-sales share from a distributor; the pilot asks for both.</li>
-        <li><b>Lead times are fixed in the test.</b> D16 passed with fixed 1, 2 and 4 week lead times. Supplier lead times that vary add risk the test does not include, and lumpy items gained nothing over the normal rule.</li>
+        <li><b>Lead times are simulated.</b> D16 (fixed waits) and D17 (waits that vary) passed on simulated companies. Lumpy items gained little over the normal rule, and minimum order quantities are not modeled.</li>
         <li><b>Queue model on tiny sellers.</b> Not supported by Olist; it needs warehouse scan times from a real distributor.</li>
-        <li><b>Simulation tests prove the logic for demand like this wholesaler's.</b> A real distributor's own backtest is the next proof, and the pilot tooling for it is built.</li>
+        <li><b>No private distributor data.</b> The evidence is one real public wholesaler plus simulated companies built from its measured traits, so it shows the math works for demand like this wholesaler's. The pilot tool that would run the same test on any distributor's own export is built and was checked end to end on the public data.</li>
       </ul>`;
   } });
 

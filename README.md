@@ -1,30 +1,21 @@
 # Operations Decision Model
 
-## Status (December 10, 2026)
+## Status (December 14, 2026): model frozen for the paper, tag `v1.0-paper`
 
-- **Scope (Jacob, 12/08): distribution warehouses only.** Factory, call-center and restaurant work stays as
-  history (docs/SCOPE_DISTRIBUTION.md, with the ranked list of distributor gaps).
-- **One line of history.** Branches `saving-report-and-visit-kit` (C-021, C-022) and `upgrades-ca-demand`
-  (its C-021, renumbered C-023) are merged into main. Work from here goes on main only.
-- **Verification suite 195/195** (rev 0427af3); data-room 12/12; pilot 17/17; portal smoke tests pass.
-- **IS1, IS2, IS3 testing done.** Year 2 of the case company is spent (C-020, 7/7). It cannot be a blind test
-  for anything built after 12/04, including C-023.
-- **Since IS3:** C-021 saving reported as a range over the lost-sales share (reporting only); C-022 two bugs
-  fixed; C-023 measured outside-order unevenness (Year 1: 1.39) and any demand shape in the general engine.
-  Warehouse visit kit with pass rules V1-V4 committed before any data (docs/visit/).
-- **12/10:** pilot tooling (pilot/: intake for QuickBooks Online/Desktop, NetSuite and generic exports; locked
-  FREEZE.json; one-shot client backtest; runbook docs/pilot/PILOT_RUNBOOK.md). C-024 simulation test of demand
-  shapes 6/6. C-025 censored sales: hypothesis not supported as written, but in all six companies the saving
-  measured on sales ran far below the true saving, so year 2's 0.10-0.46 is a floor. C-026 supplier lead times
-  (D16, `reorder_level` in model/demand.py): 27/27 gates on three fresh companies, L = 1, 2, 4 weeks.
-- **Next for the product:** lead time inside the pilot backtest (needs an inventory simulation per client);
-  variable lead times; minimum order quantities; first distributor backtest.
-- **Equations:** `site/modelmap2/index.html` (Model Map 2.0) is current through C-026.
-  `docs/equations/model.tex` and its PDF are the 11/29 IS2 version and are out of date.
-- **Decisions (Jacob, 12/08):** C-019 is the default wave rule; automation stays a model option; research
-  question reworded to distribution warehouses (docs/SCOPE_DISTRIBUTION.md). Priority is the product: a model
-  a paying distributor can use. Still open: a new sealed holdout for work after 12/04.
-- **Write-up (parked while the product is finished):** APA 7 paper, hand derivations, AI-use statement, presentation.
+- **Decision (Jacob, 12/14):** no outside distributor case study. The paper's evidence is the real public wholesaler
+  (Online Retail II), the public bank, warehouse and factory datasets, and research-calibrated simulations. Limits
+  are stated, not hidden. Distributor outreach is paused; nothing was sent.
+- **Model is finished.** Change log C-001 to C-027. Verification suite 201/201, data room 12/12, pilot 17/17.
+- **Open items closed:**
+  - "New sealed holdout for work after 12/04": done as fresh, never-seen simulated companies under pre-registered
+    rules, each run once (C-024 demand shapes, C-026 fixed lead times, C-027 variable lead times).
+  - Real-distributor visit kit (docs/visit/) and pilot (pilot/): built, kept as future tools, not part of the paper.
+    The pilot was run end to end on the public wholesaler as if it were a NetSuite export (P1 and P2 passed).
+- **Where everything is:** docs/PAPER_EVIDENCE_MAP.md (research arc to evidence, one page per claim);
+  site/modelmap2/ (every equation, current); docs/CHANGELOG.md (every change and test, failures included);
+  docs/VERIFICATION_REPORT.md (all 201 checks).
+- **Next: the paper (Jacob writes it).** APA 7 draft, hand derivations of the core equations, AI-use statement,
+  then the 10 to 12 minute presentation.
 
 The sections below describe the IS2 build and are kept as written; counts there (87/87) are historical.
 
