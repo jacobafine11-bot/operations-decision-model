@@ -146,7 +146,7 @@ The model work is done. What is left is yours to write: the paper, the derivatio
 4. The protection interval: why stock must cover R + L weeks, and the mixture for a random L (D16, D17).
 5. The flip point: the picking time at which pick-to-light starts paying.
 
-**Sources to cite** (check each in the original before citing): Goldratt, *The Goal*; Şimşit, Günay and Vayvay (2014); Kingman (1961); Whitt (1983) on QNA; Syntetos and Boylan (2005); Panjer (1981); Silver, Pyke and Thomas on inventory; Hadley and Whitin (1963); Schuirmann (1987) on TOST; McNemar (1947); Ke et al. (2017) on LightGBM; Chen, Sain and Guo (2012) for the wholesaler data.
+**Sources to cite** (check each in the original before citing): Goldratt, *The Goal*; Şimşit, Günay and Vayvay (2014); Kingman (1961); Whitt (1983) on QNA; Syntetos, Boylan and Croston (2005); Panjer (1981); Silver, Pyke and Thomas on inventory; Hadley and Whitin (1963); Schuirmann (1987) on TOST; McNemar (1947); Ke et al. (2017) on LightGBM; Chen, Sain and Guo (2012) for the wholesaler data.
 
 **Ready-made visuals for the presentation:** the research site (benchmark charts, year-2 backtest, simulations that run live), Model Map 2.0 for the equations, and the IS3 page for the before-and-after.
 
