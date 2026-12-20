@@ -1,11 +1,11 @@
-<!-- Copy of the Claude Doc https://claude.ai/artifact/SGziYHS3UsSaTgF4zoXdit as of 2026-12-20 (frozen at commit 221d3f5). The doc is the living version. -->
+<!-- Copy of the Claude Doc https://claude.ai/artifact/SGziYHS3UsSaTgF4zoXdit as of 2026-12-20 (C-029). The doc is the living version. -->
 # Paper Evidence Map: Operations Decision Model
 
 Dec 14, 2026 · @Jacob
 
 ## Status
 
-The model is finished and frozen for the paper (GitHub commit `221d3f5`, December 20, 2026). Every equation is in Model Map 2.0, every change and test is in the change journal (C-001 to C-028, failures included), and all 206 automated verification checks pass. C-028 was added on December 20, after the freeze, to fix the stock rule’s calibration.
+The model is finished and frozen for the paper (GitHub commit `221d3f5`, December 20, 2026). Every equation is in Model Map 2.0, every change and test is in the change journal (C-001 to C-029, failures included), and all 206 automated verification checks pass. C-028 was added on December 20, after the freeze, to fix the stock rule’s calibration.
 
 Decision, December 14: there will be no outside distributor case study. The evidence is real public data (a UK wholesaler, a bank call center, a warehouse and a factory) plus simulated companies built from that real data. Every limit that follows from this is stated in the Limits section below.
 
@@ -24,7 +24,7 @@ How to use this doc: each section is one piece of the paper's argument, with the
 - Changing inventory strategy was the most valuable change whenever more than about a quarter of short units are lost sales.
 - Re-slotting fast movers wins below that.
 - Adding staff never paid.
-- Automation (pick-to-light) paid only if picking takes 15 or more minutes per order.
+- Automation (pick-to-light) was worth about £1,000 a year at 10 minutes per order and about £17,000 at 15, because its value steps with how many whole pickers it saves (C-029).
 
 The decision frozen on year 1 held on the unseen year 2 (7 of 7 pre-set checks).
 
@@ -95,7 +95,7 @@ Each row is one claim the paper can make, the result behind it, and its journal 
 | Machine learning earns its place in dollars | LightGBM 3.5% cheaper in stock cost on year 1, 4.8% on unseen year 2 | C-015 |
 | The demand-shape rule works where the truth is known | 3 simulated companies: 6 of 6, 28% to 46% cheaper than the bell-curve rule | C-024 |
 | Supplier waits are handled | Fixed waits (D16): 27 of 27 gates, 17% to 24% cheaper than the textbook rule. Varying waits (D17): 18 of 18, 2.5% to 12% cheaper than planning on the average wait | C-026, C-027 |
-| Strategy vs automation | Inventory change worth more than 25x the best floor change at 100% lost sales, about 2x at 25%; automation pays only if picking takes 15+ minutes | C-020, C-021 |
+| Strategy vs automation | Inventory change worth more than 25x the best floor change at 100% lost sales, about 2x at 25%; automation’s value steps with whole pickers saved, about £1,000 at 10 minutes and £17,000 at 15 | C-020, C-021 |
 | The in-stock promise can be made to come true | Calibrated mode (forecast error in the spread + track-record target): within 0.06 points of the promise in 3 of 3 simulated companies; 99.28% vs 99.28% on an after-the-fact look at year 2. Cost lower in only 2 of 3, so it is an option, not the default | C-028 |
 
 ## Failures kept on record
@@ -146,7 +146,7 @@ The model work is done. What is left is yours to write: the paper, the derivatio
 2. The newsvendor critical ratio p/(p+h), from "the last unit stocked is worth it only if...".
 3. Kingman's correction for uneven work (state it and explain each term).
 4. The protection interval: why stock must cover R + L weeks, and the mixture for a random L (D16, D17).
-5. The flip point: the picking time at which pick-to-light starts paying.
+5. The pick-to-light staircase: pickers = ceil(peak orders × picking time ÷ (60 × 0.85)), before and after a 30% speed-up, and why the value jumps instead of crossing one threshold.
 
 **Sources to cite** (check each in the original before citing): Goldratt, *The Goal*; Şimşit, Günay and Vayvay (2014); Kingman (1961); Whitt (1983) on QNA; Syntetos, Boylan and Croston (2005), the demand-class cutoffs; Panjer (1981); Silver, Pyke and Thomas on inventory; Hadley and Whitin (1963); Schuirmann (1987) on TOST; McNemar (1947); Ke et al. (2017) on LightGBM; Chen, Sain and Guo (2012) for the wholesaler data.
 
