@@ -1,0 +1,225 @@
+{
+ "note": "C-029: pick-to-light value broken into parts across picking times (same code and inputs as is3_backtest.py B7; year-2 order times)",
+ "rows": [
+  {
+   "minutes": 6,
+   "pickers_before": 3,
+   "pickers_after": 2,
+   "wait_hours_before": 63.59186864778555,
+   "wait_hours_after": 127.95450633722623,
+   "wait_value": -321.8131884472034,
+   "staff_saving": 16000.0,
+   "system_cost": 15000.0,
+   "net": 678.1868115527959
+  },
+  {
+   "minutes": 7,
+   "pickers_before": 4,
+   "pickers_after": 3,
+   "wait_hours_before": 21.62168915128499,
+   "wait_hours_after": 27.753916850425192,
+   "wait_value": -30.66113849570101,
+   "staff_saving": 16000.0,
+   "system_cost": 15000.0,
+   "net": 969.3388615042986
+  },
+  {
+   "minutes": 8,
+   "pickers_before": 4,
+   "pickers_after": 3,
+   "wait_hours_before": 41.05126349707822,
+   "wait_hours_after": 47.72881032778556,
+   "wait_value": -33.38773415353671,
+   "staff_saving": 16000.0,
+   "system_cost": 15000.0,
+   "net": 966.6122658464628
+  },
+  {
+   "minutes": 9,
+   "pickers_before": 5,
+   "pickers_after": 3,
+   "wait_hours_before": 15.895973093518585,
+   "wait_hours_after": 78.2469290829497,
+   "wait_value": -311.7547799471556,
+   "staff_saving": 32000.0,
+   "system_cost": 15000.0,
+   "net": 16688.245220052846
+  },
+  {
+   "minutes": 10,
+   "pickers_before": 5,
+   "pickers_after": 4,
+   "wait_hours_before": 28.198679471760116,
+   "wait_hours_after": 21.62168915128499,
+   "wait_value": 32.88495160237563,
+   "staff_saving": 16000.0,
+   "system_cost": 15000.0,
+   "net": 1032.8849516023765
+  },
+  {
+   "minutes": 11,
+   "pickers_before": 5,
+   "pickers_after": 4,
+   "wait_hours_before": 48.09760345467415,
+   "wait_hours_after": 34.10286981290145,
+   "wait_value": 69.97366820886349,
+   "staff_saving": 16000.0,
+   "system_cost": 15000.0,
+   "net": 1069.9736682088642
+  },
+  {
+   "minutes": 12,
+   "pickers_before": 6,
+   "pickers_after": 4,
+   "wait_hours_before": 20.280688853688066,
+   "wait_hours_after": 52.19704569608961,
+   "wait_value": -159.58178421200773,
+   "staff_saving": 32000.0,
+   "system_cost": 15000.0,
+   "net": 16840.41821578799
+  },
+  {
+   "minutes": 13,
+   "pickers_before": 6,
+   "pickers_after": 5,
+   "wait_hours_before": 33.206617471214784,
+   "wait_hours_after": 16.873420933372895,
+   "wait_value": 81.66598268920944,
+   "staff_saving": 16000.0,
+   "system_cost": 15000.0,
+   "net": 1081.66598268921
+  },
+  {
+   "minutes": 14,
+   "pickers_before": 7,
+   "pickers_after": 5,
+   "wait_hours_before": 15.112484903486395,
+   "wait_hours_after": 25.24053692804682,
+   "wait_value": -50.64026012280212,
+   "staff_saving": 32000.0,
+   "system_cost": 15000.0,
+   "net": 16949.359739877196
+  },
+  {
+   "minutes": 15,
+   "pickers_before": 7,
+   "pickers_after": 5,
+   "wait_hours_before": 23.97784697291243,
+   "wait_hours_after": 36.95699758584605,
+   "wait_value": -64.89575306466807,
+   "staff_saving": 32000.0,
+   "system_cost": 15000.0,
+   "net": 16935.10424693533
+  },
+  {
+   "minutes": 16,
+   "pickers_before": 8,
+   "pickers_after": 6,
+   "wait_hours_before": 11.583394679248455,
+   "wait_hours_after": 13.36811157745193,
+   "wait_value": -8.923584491017378,
+   "staff_saving": 32000.0,
+   "system_cost": 15000.0,
+   "net": 16991.076415508982
+  },
+  {
+   "minutes": 17,
+   "pickers_before": 8,
+   "pickers_after": 6,
+   "wait_hours_before": 17.919400348194607,
+   "wait_hours_after": 19.27557061822118,
+   "wait_value": -6.78085135013287,
+   "staff_saving": 32000.0,
+   "system_cost": 15000.0,
+   "net": 16993.219148649867
+  },
+  {
+   "minutes": 18,
+   "pickers_before": 9,
+   "pickers_after": 6,
+   "wait_hours_before": 9.08466662486622,
+   "wait_hours_after": 27.341195728954926,
+   "wait_value": -91.28264552044354,
+   "staff_saving": 48000.0,
+   "system_cost": 15000.0,
+   "net": 32908.71735447956
+  },
+  {
+   "minutes": 19,
+   "pickers_before": 9,
+   "pickers_after": 6,
+   "wait_hours_before": 13.762240558494026,
+   "wait_hours_after": 38.354750908580556,
+   "wait_value": -122.96255175043264,
+   "staff_saving": 48000.0,
+   "system_cost": 15000.0,
+   "net": 32877.03744824957
+  },
+  {
+   "minutes": 20,
+   "pickers_before": 10,
+   "pickers_after": 7,
+   "wait_hours_before": 7.262211760881519,
+   "wait_hours_after": 15.112484903486395,
+   "wait_value": -39.25136571302438,
+   "staff_saving": 48000.0,
+   "system_cost": 15000.0,
+   "net": 32960.748634286974
+  },
+  {
+   "minutes": 21,
+   "pickers_before": 10,
+   "pickers_after": 7,
+   "wait_hours_before": 10.807402929934872,
+   "wait_hours_after": 20.922658132564425,
+   "wait_value": -50.57627601314777,
+   "staff_saving": 48000.0,
+   "system_cost": 15000.0,
+   "net": 32949.42372398685
+  },
+  {
+   "minutes": 22,
+   "pickers_before": 10,
+   "pickers_after": 7,
+   "wait_hours_before": 15.880589208302323,
+   "wait_hours_after": 28.697685015630213,
+   "wait_value": -64.08547903663946,
+   "staff_saving": 48000.0,
+   "system_cost": 15000.0,
+   "net": 32935.91452096336
+  },
+  {
+   "minutes": 23,
+   "pickers_before": 11,
+   "pickers_after": 8,
+   "wait_hours_before": 8.645902034208286,
+   "wait_hours_after": 12.111027137943767,
+   "wait_value": -17.325625518677406,
+   "staff_saving": 48000.0,
+   "system_cost": 15000.0,
+   "net": 32982.67437448132
+  },
+  {
+   "minutes": 24,
+   "pickers_before": 11,
+   "pickers_after": 8,
+   "wait_hours_before": 12.520386106618828,
+   "wait_hours_after": 16.44607169144335,
+   "wait_value": -19.62842792412261,
+   "staff_saving": 48000.0,
+   "system_cost": 15000.0,
+   "net": 32980.37157207588
+  },
+  {
+   "minutes": 25,
+   "pickers_before": 12,
+   "pickers_after": 8,
+   "wait_hours_before": 7.026491446878137,
+   "wait_hours_after": 22.154080571080858,
+   "wait_value": -75.63794562101361,
+   "staff_saving": 64000.0,
+   "system_cost": 15000.0,
+   "net": 48924.36205437899
+  }
+ ]
+}

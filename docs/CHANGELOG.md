@@ -7,6 +7,25 @@ appear here.
 
 ---
 
+## C-029 — Reporting correction: pick-to-light's value is a staircase in whole pickers, not a 15-minute threshold
+**Date:** 2026-12-20. Code: analysis/c029_ptl_staircase.py → results/c029_ptl_staircase.json (same code and inputs as
+is3_backtest.py B7, rerun across picking times 6 to 25 minutes; no score changes).
+**Why:** Jacob asked how the model knows the difference between GBP 1,033 at 10 minutes and GBP 16,935 at 15.
+**Answer:** almost all of each figure is whole pickers. Staffing rule: enough pickers that the peak hour (23 orders an
+hour in year 2) is at most 85% busy, so pickers = ceil(23 · t / (60 · 0.85)). Pick-to-light makes picking 30% faster, so
+the same rule needs ceil(23 · 0.7t / 51) pickers. Value = (pickers saved × GBP 16,000) − GBP 15,000 a year for the
+system (GBP 60,000 over 5 years + GBP 3,000 upkeep) + wait value (GBP 5 an order-hour; tens of pounds at most).
+At 10 minutes: 5 → 4 pickers, 16,000 − 15,000 + 33 = 1,033. At 15 minutes: 7 → 5 pickers, 32,000 − 15,000 − 65 = 16,935.
+**What was wrong:** "pick-to-light pays only if picking takes 15+ minutes per order" reads as one threshold. Across 6 to
+25 minutes the value steps between about GBP 1,000 (one picker saved: 6-8, 10, 11, 13 min) and 17,000 to 49,000 (two or
+more saved: 9, 12, 14-25 min). It is never negative in that range under these assumptions. B7's pre-registered gate
+(below 5k at 10 minutes, above 5k at 15) still passes as written; only the interpretation is corrected.
+**Also worth stating:** picking time, the 30% speed-up, the wage and the system cost are all assumed (the data has
+no picking timestamps), and rounding to whole people decides the answer, so a real warehouse's own picking time
+matters more than any single figure here.
+
+---
+
 ## C-028 — Forecast error in the stock rule's spread (Fix A) and track-record calibration (Fix B): calibration fixed, cost mixed (8 of 9 gates; G3 failed in 1 company)
 **Date:** 2026-12-20. **Rules:** docs/PREREGISTRATION_C028.md (0bf9c20, committed before the sealed run; one
 development seed disclosed). Code: `forecast_error_kappa`, `recalibrated_target`, `randomized_pit` and stock variant
