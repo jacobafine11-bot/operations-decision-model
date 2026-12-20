@@ -1,11 +1,14 @@
 # Operations Decision Model
 
-## Status (December 14, 2026): model frozen for the paper at commit `2dfe539`
+## Status (December 20, 2026): model frozen for the paper (C-028 added after the 12/14 freeze)
 
 - **Decision (Jacob, 12/14):** no outside distributor case study. The paper's evidence is the real public wholesaler
   (Online Retail II), the public bank, warehouse and factory datasets, and research-calibrated simulations. Limits
   are stated, not hidden. Distributor outreach is paused; nothing was sent.
-- **Model is finished.** Change log C-001 to C-027. Verification suite 201/201, data room 12/12, pilot 17/17.
+- **Model is finished.** Change log C-001 to C-028. Verification suite 206/206, data room 12/12, pilot 17/17.
+- **12/20, C-028:** forecast error added to the stock rule's spread plus track-record calibration. The in-stock promise
+  now comes true (simulation and an after-the-fact look at year 2), but cost was mixed, so it is an optional calibrated
+  mode (`v3AB`); the default stays `v3`.
 - **Open items closed:**
   - "New sealed holdout for work after 12/04": done as fresh, never-seen simulated companies under pre-registered
     rules, each run once (C-024 demand shapes, C-026 fixed lead times, C-027 variable lead times).
@@ -13,7 +16,7 @@
     The pilot was run end to end on the public wholesaler as if it were a NetSuite export (P1 and P2 passed).
 - **Where everything is:** docs/PAPER_EVIDENCE_MAP.md (research arc to evidence, one page per claim);
   site/modelmap2/ (every equation, current); docs/CHANGELOG.md (every change and test, failures included);
-  docs/VERIFICATION_REPORT.md (all 201 checks).
+  docs/VERIFICATION_REPORT.md (all 206 checks).
 - **Next: the paper (Jacob writes it).** APA 7 draft, hand derivations of the core equations, AI-use statement,
   then the 10 to 12 minute presentation.
 

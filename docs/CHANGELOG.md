@@ -7,6 +7,46 @@ appear here.
 
 ---
 
+## C-028 — Forecast error in the stock rule's spread (Fix A) and track-record calibration (Fix B): calibration fixed, cost mixed (8 of 9 gates; G3 failed in 1 company)
+**Date:** 2026-12-20. **Rules:** docs/PREREGISTRATION_C028.md (0bf9c20, committed before the sealed run; one
+development seed disclosed). Code: `forecast_error_kappa`, `recalibrated_target`, `randomized_pit` and stock variant
+`v3AB` in analysis/is3_pipeline.py; 6 suite checks (tests/c028_calibration.py). Test: analysis/c028_forecast_spread.py
+→ results/c028_sealed.json, run once.
+**Why:** on year 2 the stock rule delivered 98.7% in stock against 99.3% promised, and about a third of the saving gap
+was the new rule running short more than it predicted. Diagnosis: v3 treats the LightGBM forecast as the true mean
+(its spread ignores forecast error) and takes its dispersion from the 12-week window, so the spread does not grow
+when the forecast ramps into the busy season.
+**Fix A:** line-count dispersion φ + κ·m, with κ = max(0, Σ[(n − m)² − φm] / Σm²) over the trailing 26 finished weeks
+(the variance of a gamma-mixed rate with squared CV κ); κ·m² grows with the forecast level.
+**Fix B:** target cr replaced by the cr-quantile of the trailing 26 finished weeks' randomized PIT values under Fix A.
+**Test:** production pipeline on three fresh simulated companies (300 products, 3 years, seasons scaled and shifted
+year to year, product levels drifting), scored on years 2 and 3.
+
+| company | v3 in-stock (gap, pts) | Fix A | Fix A + B | cost, A+B vs v3 | G3 |
+|---|---|---|---|---|---|
+| 20261228 | 98.45% (-0.83) | 98.72% (-0.57) | 99.34% (+0.06) | -17.8% | pass |
+| 20261229 | 98.41% (-0.87) | 98.75% (-0.53) | 99.27% (-0.01) | +1.8% | **fail** |
+| 20261230 | 98.32% (-0.96) | 98.65% (-0.64) | 99.33% (+0.05) | -10.4% | pass |
+
+**Result:** G1 3/3 (Fix A + B within ±0.06 points of its promise, from −0.83 to −0.96 for v3), G2 3/3, **G3 2/3**:
+cheaper by 17.8% and 10.4%, but 1.8% dearer in company 20261229. There the extra stock cut units short by 27% yet
+104,579 units stayed short: shortage cost sits in a few very large orders that no sensible stock covers, so the extra
+holding (£28,331) outweighed the shortage saved (£24,301). Fix A alone moves calibration about a third of the way.
+**Exploratory look at year 2 (spent, after the fact, not evidence):** analysis/c028_year2_lookback.py re-scored the
+110,611 year-2 product-weeks. v3 reproduces C-020 exactly (98.71% in stock, saving £401,589 a year). Fix A + B
+delivered **99.28% against 99.28% promised**, but its saving was **£378,900** (holding +£92,404, shortage −£69,716):
+the same pattern as company 20261229.
+**What it means:** both diagnosed problems are fixed. The promise now comes true, in simulation and on the real
+year. But hitting the promised stockout *frequency* is not the same as minimizing cost when shortage *size* is
+concentrated in rare bulk orders: pooled recalibration lifts every product's stock, including products that were
+already right. **Decision:** v3 stays the default (it minimizes cost on the evidence we have); v3AB is an optional
+calibrated mode for a distributor who needs a dependable in-stock promise (for example a service-level contract).
+Not attempted (would be the next step): calibrating per product or on expected units short rather than frequency.
+**Also fixed:** `pmf_nb_fft` now uses exp(−r·log1p(·)) and a measured noise floor, so dispersion barely above 1 no
+longer fails; it agrees with the independent Panjer recursion to about 10⁻¹³ (suite check).
+
+---
+
 ## C-027 — Random supplier lead times (D17): all 18 gates passed under the pre-registered rules
 **Date:** 2026-12-14. **Rules:** docs/PREREGISTRATION_C027.md (f4a3cb3, committed before the sealed run; one
 development seed disclosed there). Code: `reorder_level_random_lead` in model/demand.py; 6 suite checks (one is a

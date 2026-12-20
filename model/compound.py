@@ -168,14 +168,18 @@ def pmf_nb_fft(mean_lines: float, phi: float, f, L: int | None = None) -> np.nda
     var_x = float((np.arange(f.size) ** 2 * f).sum())
     var = mean_lines * var_x + mean_lines * (phi - 1) * float((np.arange(f.size) * f).sum()) ** 2
     L = L or int(2 ** np.ceil(np.log2(mean + 40 * np.sqrt(var) + 4 * f.size + 64)))
-    for _ in range(8):
+    for _ in range(14):                      # very spread-out demand (large phi) has a slowly decaying tail
         if L < f.size:
             L = int(2 ** np.ceil(np.log2(f.size + 1)))
+        if L > 2 ** 24:
+            break
         g = np.zeros(L); g[: f.size] = f
         Fx = np.fft.rfft(g)
-        p = np.fft.irfft((1.0 - (phi - 1.0) * (Fx - 1.0)) ** (-r), n=L)
+        # pgf (1 - (phi-1)(F-1))^(-r) via exp(-r log1p(.)): stable when phi is barely above 1 and r is huge
+        p = np.fft.irfft(np.exp(-r * np.log1p(-(phi - 1.0) * (Fx - 1.0))), n=L)
+        noise = float(-p[p < 0].sum())          # negative values can only be rounding error: the grid's noise floor
         p = np.clip(p, 0.0, None)
-        if p[int(0.9 * L):].sum() < 1e-12:
+        if p[int(0.9 * L):].sum() < 1e-12 + 10 * noise:
             return p
         L *= 2
     raise ModelError("FFT grid could not be made long enough")

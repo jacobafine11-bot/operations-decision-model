@@ -46,6 +46,7 @@
       ["C-025", "Tested whether the 2x over-promise is the model or the measurement: in six simulated companies whose own stockouts cut off sales, the true saving was 1.7 to 2.6 times the promise while the saving measured on sales was far lower or even negative. Year 2's figure is now reported as a measurement on sales, likely a floor"],
       ["C-026", "Supplier lead times added (D16): stock covers review plus lead time. Simulation with 1, 2 and 4 week lead times on three fresh companies: 27 of 27 gates passed, 17% to 24% cheaper than the textbook normal rule and 26% to 77% cheaper than ignoring lead time"],
       ["C-027", "Supplier lead times that vary from order to order (D17): stock covers demand over a random wait. Simulation on three fresh companies: 18 of 18 gates passed; 2.5% to 12% cheaper than planning on the average lead time"],
+      ["C-028", "Forecast error added to the stock rule's spread and the target recalibrated from its own track record: the in-stock promise now comes true (within 0.06 points in three simulated companies; 99.28% vs 99.28% on an after-the-fact look at year 2). Cost was mixed (cheaper in 2 of 3 companies, 5.6% less saving on year 2), so this is an optional calibrated mode and the cost-minimizing rule stays the default"],
       ["Pilot", "Reads a distributor's QuickBooks or NetSuite export and backtests the stock rule on its own past months under locked rules (17 of 17 checks)"],
     ];
     const diff = [
@@ -55,7 +56,7 @@
       ["Forecast", "Average of recent weeks", "Machine learning, kept only because it saved money"],
       ["Money", "One dollar value per change", "A range over the lost-sales share, shown next to what actually happened"],
       ["Scope", "Distribution and production", "Distribution warehouses only"],
-      ["Evidence", "87 checks, change log C-001 to C-013", "201 checks plus 17 pilot checks, change log C-001 to C-027"],
+      ["Evidence", "87 checks, change log C-001 to C-013", "206 checks plus 17 pilot checks, change log C-001 to C-028"],
     ];
     el.innerHTML = `<section class="hero"><span class="eyebrow">Independent Study 3 · December 2026</span><h1>From a tested model to a real decision</h1>
       <p class="lede">The proposal: run the model on a real distributor end to end, keep the last year sealed, and see whether its recommendation holds up. Without a company to share data, the case company is a real UK wholesaler's public order history, and the model's newest pieces are tested on simulated companies built from that wholesaler's measured traits.</p></section>

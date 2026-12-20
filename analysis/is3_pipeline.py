@@ -8,6 +8,7 @@ spread -> stock level at the target. Variants:
   v1  : D13 (target = critical ratio), sizes from the window, Poisson counts
   v2  : D13 + D14 (sizes from the product's full history before the week)
   v3  : D13 + D14 + D15 (negative-binomial counts if the window's line counts are overdispersed)
+  v3AB: v3 + forecast error in the spread + track-record calibration (C-028, optional calibrated mode)
 """
 from __future__ import annotations
 
@@ -68,8 +69,30 @@ def add_f2(D, first_week, train_rows=None):
     return D
 
 
-def stock(row, variant, margin, hold, tau_old=0.90):
-    """Returns (S, estimated pmf used) for one product-week."""
+def forecast_error_kappa(n, m, phi):
+    """C-028 Fix A: pooled squared relative error of the line-rate forecast, net of the count noise already in phi.
+    n, m, phi: arrays over finished product-weeks (observed line counts, forecast line means, window dispersions)."""
+    n, m, phi = (np.asarray(x, float) for x in (n, m, phi))
+    den = float((m * m).sum())
+    return max(0.0, float(((n - m) ** 2 - phi * m).sum()) / den) if den > 0 else 0.0
+
+
+def recalibrated_target(pits, cr, min_n=2000):
+    """C-028 Fix B: the cr-quantile of finished weeks' randomized PIT values (quantile recalibration)."""
+    pits = np.asarray(pits, float)
+    return float(np.clip(np.quantile(pits, cr), 0.5, 1 - 1e-6)) if pits.size >= min_n else cr
+
+
+def randomized_pit(cdf, y, v):
+    """u = F(y-1) + v [F(y) - F(y-1)] for a whole-unit outcome y and a uniform draw v."""
+    Fy1 = float(cdf[y - 1]) if 0 < y <= cdf.size else (0.0 if y <= 0 else 1.0)
+    Fy = float(cdf[y]) if y < cdf.size else 1.0
+    return Fy1 + v * (Fy - Fy1)
+
+
+def stock(row, variant, margin, hold, tau_old=0.90, kappa=0.0, qstar=None):
+    """Returns (S, estimated pmf used) for one product-week.
+    v3AB (C-028, calibrated mode): dispersion phi + kappa * m and target qstar (from recalibrated_target)."""
     if variant == "old":
         return int(np.ceil(row.F0 + sp.norm.ppf(tau_old) * row.sd - 1e-9)), None
     ratio = row.F2 / row.F0 if row.F0 > 0 else 0.0
@@ -77,8 +100,12 @@ def stock(row, variant, margin, hold, tau_old=0.90):
         return 0, np.array([1.0])
     f = CP.size_pmf(row.qs if variant == "v1" else row.qh)
     m = row.lam * ratio
-    pm = CP.pmf_nb_fft(m, max(1.0, row.phi), f) if variant == "v3" else CP.pmf_fft(m, f)
     cr = CP.critical_ratio(row.price, margin, hold)
+    if variant == "v3AB":
+        phi = max(1.0, row.phi)
+        pm = CP.pmf_nb_fft(m, phi + kappa * m, f) if kappa > 0 else CP.pmf_nb_fft(m, phi, f)
+        return int(np.searchsorted(np.cumsum(pm), (cr if qstar is None else qstar) - 1e-12)), pm
+    pm = CP.pmf_nb_fft(m, max(1.0, row.phi), f) if variant == "v3" else CP.pmf_fft(m, f)
     return int(np.searchsorted(np.cumsum(pm), cr - 1e-12)), pm
 
 

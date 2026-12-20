@@ -773,6 +773,8 @@ c021_upgrade1.run(check, section, op_hr)
 import c026_leadtime  # noqa: E402
 c026_leadtime.run(check, section, op_hr)
 c026_leadtime.run_d17(check, section, op_hr)
+import c028_calibration  # noqa: E402
+c028_calibration.run(check, section, op_hr)
 
 n_fail = len(FAILURES)
 elapsed = time.time() - T0

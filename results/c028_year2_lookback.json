@@ -1,0 +1,30 @@
+{
+ "label": "EXPLORATORY after-the-fact re-score of the spent year 2; not evidence for C-028",
+ "weeks": 51,
+ "old": {
+  "product_weeks": 110611,
+  "coverage": 0.8842700997188345,
+  "promised": 0.9928400954665625,
+  "cost_per_year": 801942.19125031,
+  "holding_per_year": 48721.202043200654,
+  "shortage_per_year": 753220.9892071118
+ },
+ "v3": {
+  "product_weeks": 110611,
+  "coverage": 0.9870718102177902,
+  "promised": 0.9928400954665625,
+  "cost_per_year": 400353.47196625307,
+  "holding_per_year": 196890.58167324585,
+  "shortage_per_year": 203462.8902930067
+ },
+ "v3AB": {
+  "product_weeks": 110611,
+  "coverage": 0.9928307311207746,
+  "promised": 0.9928400954665625,
+  "cost_per_year": 423041.71592250804,
+  "holding_per_year": 289294.75556074624,
+  "shortage_per_year": 133746.96036176442
+ },
+ "saving_vs_old_per_year_v3": 401588.719284057,
+ "saving_vs_old_per_year_v3AB": 378900.475327802
+}
