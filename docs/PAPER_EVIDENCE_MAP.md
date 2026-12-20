@@ -1,11 +1,11 @@
-<!-- Copy of the Claude Doc https://claude.ai/artifact/SGziYHS3UsSaTgF4zoXdit as of 2026-12-14 (frozen at commit 2dfe539). The doc is the living version. -->
+<!-- Copy of the Claude Doc https://claude.ai/artifact/SGziYHS3UsSaTgF4zoXdit as of 2026-12-20 (frozen at commit 221d3f5). The doc is the living version. -->
 # Paper Evidence Map: Operations Decision Model
 
 Dec 14, 2026 · @Jacob
 
 ## Status
 
-The model is finished and frozen for the paper (frozen at GitHub commit `2dfe539`, December 14, 2026). Every equation is in Model Map 2.0, every change and test is in the change journal (C-001 to C-027, failures included), and all 201 automated verification checks pass.
+The model is finished and frozen for the paper (GitHub commit `221d3f5`, December 20, 2026). Every equation is in Model Map 2.0, every change and test is in the change journal (C-001 to C-028, failures included), and all 206 automated verification checks pass. C-028 was added on December 20, after the freeze, to fix the stock rule’s calibration.
 
 Decision, December 14: there will be no outside distributor case study. The evidence is real public data (a UK wholesaler, a bank call center, a warehouse and a factory) plus simulated companies built from that real data. Every limit that follows from this is stated in the Limits section below.
 
@@ -60,7 +60,7 @@ The course arc, and where each step is already done.
 | Synthesize literature | Seven-source learning log: JIT, Theory of Constraints (Goldratt; Şimşit et al.), healthcare bottlenecks, logistics review, inventory forecasting, M/M/1, Erlang C | Drive "Math Research" folder |
 | Identify a gap | Existing models assume large firms; small distributors need a model built from the data they already have | Your learning log conclusion; research question |
 | Create original math | Independent Study 1: the decision framework. IS2: fixes found by testing. IS3: lumpy demand, waves, lead times | Model Map 2.0; IS1 Derivation Summaries |
-| Verify with significance tests | TOST equivalence, McNemar, pre-registered pass rules, coverage and calibration checks, sealed test sets run once | Verification report (201 checks); change journal |
+| Verify with significance tests | TOST equivalence, McNemar, pre-registered pass rules, coverage and calibration checks, sealed test sets run once | Verification report (206 checks); change journal |
 | Test on real data | Bank call center, warehouse, factory (IS2); UK wholesaler, two years, second year sealed (IS3) | Site "Real-data tests" and IS3 pages |
 | Write up in APA 7 | Not started (next step) |  |
 | Present | Not started; the site and Model Map are ready-made visuals |  |
@@ -84,7 +84,7 @@ Each row is one claim the paper can make, the result behind it, and its journal 
 
 | Claim | Result | Entry |
 | --- | --- | --- |
-| The formulas are mathematically right | 19 exact formulas equal independent simulation within ±5% (TOST); 201 of 201 automated checks pass | C-005, Verification report |
+| The formulas are mathematically right | 19 exact formulas equal independent simulation within ±5% (TOST); 206 of 206 automated checks pass | C-005, Verification report |
 | The model picks good plans | Exact best plan in 78 of 80 sealed simulated companies, near-best in 80 of 80; rule of thumb near-best in 31 of 80 | C-010 |
 | It survives broken assumptions | 40 companies built to break it (waves, rush hours, absences): near-best 33 of 40 vs 13 for the rule of thumb, McNemar p = 1.9 × 10⁻⁶ | C-018 |
 | The wave fix works on new companies | Near-best 35 of 40 vs 11 of 40, p = 8 × 10⁻⁷ | C-019 |
@@ -96,6 +96,7 @@ Each row is one claim the paper can make, the result behind it, and its journal 
 | The demand-shape rule works where the truth is known | 3 simulated companies: 6 of 6, 28% to 46% cheaper than the bell-curve rule | C-024 |
 | Supplier waits are handled | Fixed waits (D16): 27 of 27 gates, 17% to 24% cheaper than the textbook rule. Varying waits (D17): 18 of 18, 2.5% to 12% cheaper than planning on the average wait | C-026, C-027 |
 | Strategy vs automation | Inventory change worth more than 25x the best floor change at 100% lost sales, about 2x at 25%; automation pays only if picking takes 15+ minutes | C-020, C-021 |
+| The in-stock promise can be made to come true | Calibrated mode (forecast error in the spread + track-record target): within 0.06 points of the promise in 3 of 3 simulated companies; 99.28% vs 99.28% on an after-the-fact look at year 2. Cost lower in only 2 of 3, so it is an option, not the default | C-028 |
 
 ## Failures kept on record
 
@@ -109,6 +110,7 @@ These are a strength in the paper: they show the tests could fail, and each one 
 | C-015 | First lookalike rehearsal: 0 of 3 | Fixed target and short size history; fixes D13 to D15 written down before the next test |
 | C-018 | Wave companies: 11 of 15 improved, rule needed 12 | Found a blow-up for large idle crews; fixed and replicated in C-019 |
 | C-025 | Pre-registered hypothesis about censored sales: not supported as written | Still showed that savings measured on sales run low when items are out of stock, so year 2's "10% to 46% of the promise" is a floor |
+| C-028 | Cost gate: the calibrated stock rule cost 1.8% more in 1 of 3 companies, and saved 5.6% less on the year-2 look | Hitting the promised stockout frequency is not the same as lowest cost when shortages sit in rare bulk orders. Kept as an optional mode; per-product or units-short calibration would be the next step |
 
 ## Limits to state in the paper
 
@@ -146,7 +148,7 @@ The model work is done. What is left is yours to write: the paper, the derivatio
 4. The protection interval: why stock must cover R + L weeks, and the mixture for a random L (D16, D17).
 5. The flip point: the picking time at which pick-to-light starts paying.
 
-**Sources to cite** (check each in the original before citing): Goldratt, *The Goal*; Şimşit, Günay and Vayvay (2014); Kingman (1961); Whitt (1983) on QNA; Syntetos, Boylan and Croston (2005); Panjer (1981); Silver, Pyke and Thomas on inventory; Hadley and Whitin (1963); Schuirmann (1987) on TOST; McNemar (1947); Ke et al. (2017) on LightGBM; Chen, Sain and Guo (2012) for the wholesaler data.
+**Sources to cite** (check each in the original before citing): Goldratt, *The Goal*; Şimşit, Günay and Vayvay (2014); Kingman (1961); Whitt (1983) on QNA; Syntetos, Boylan and Croston (2005), the demand-class cutoffs; Panjer (1981); Silver, Pyke and Thomas on inventory; Hadley and Whitin (1963); Schuirmann (1987) on TOST; McNemar (1947); Ke et al. (2017) on LightGBM; Chen, Sain and Guo (2012) for the wholesaler data.
 
 **Ready-made visuals for the presentation:** the research site (benchmark charts, year-2 backtest, simulations that run live), Model Map 2.0 for the equations, and the IS3 page for the before-and-after.
 
